@@ -922,3 +922,18 @@ fn merged_island_is_enabled_by_default_and_can_be_disabled() {
     assert!(read("{}").menu_bar_island_merged);
     assert!(!read(r#"{"menuBarIslandMerged":false}"#).menu_bar_island_merged);
 }
+
+#[test]
+fn the_two_top_bar_modes_are_never_both_on() {
+    let read = |json: &str| {
+        serde_json::from_str::<Config>(json)
+            .unwrap_or_default()
+            .sanitized()
+    };
+    assert!(read(r#"{"menuBar":true,"islandBar":true}"#).island_bar);
+    assert!(!read(r#"{"menuBar":true,"islandBar":true}"#).menu_bar);
+    assert!(read(r#"{"menuBar":true,"islandBar":false}"#).menu_bar);
+    assert!(!read(r#"{"menuBar":true,"islandBar":false}"#).island_bar);
+    assert!(!read(r#"{"menuBar":false,"islandBar":false}"#).menu_bar);
+    assert!(!read(r#"{"menuBar":false,"islandBar":false}"#).island_bar);
+}

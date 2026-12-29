@@ -9,6 +9,7 @@
 
 mod desktop_date;
 mod diagnostics;
+mod island_ai;
 mod mascot_gallery;
 mod mascot_maker;
 mod mascot_reference;
@@ -256,6 +257,17 @@ fn open_release_notes(url: String) -> Result<(), String> {
         return Err("enlace no permitido".into());
     }
     launcher::open(&url).map_err(|error| error.to_string())
+}
+
+/// Opens the island top bar's data folder, inside Muelle's own AppData.
+#[tauri::command]
+async fn open_island_data() -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(|| {
+        let dir = muelle_config::island_data_dir();
+        muelle_shell::launcher::open(&dir.to_string_lossy()).map_err(|error| error.to_string())
+    })
+    .await
+    .map_err(|error| error.to_string())?
 }
 
 /// A fixed destination: this command cannot launch arbitrary frontend input.
@@ -567,6 +579,14 @@ fn main() {
             install_update,
             open_release_notes,
             open_repository,
+            open_island_data,
+            island_ai::open_island_config,
+            island_ai::island_ai_state,
+            island_ai::island_ai_toggle,
+            island_ai::island_ai_remove,
+            island_ai::island_ai_add,
+            island_ai::island_ai_paste_link,
+            island_ai::island_music_players,
             diagnostics::diagnostics,
             diagnostics::import_settings,
             weather::locate_weather,

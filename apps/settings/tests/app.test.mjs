@@ -41,6 +41,20 @@ const base = {
   language: "en",
   menuBar: true,
   smartHide: false,
+  islandBar: false,
+  islandBarSettings: {
+    general: { follow: "follow", fixed_monitor: null, language: "system", windows_accent: false },
+    island: { shape: "hanging", collapsed_w: 200, collapsed_h: 34, expanded_w: 560, expanded_h: 260, radius_collapsed: 17, radius_expanded: 28, top_offset: 8, collapse_delay_ms: 350, open_on: "hover", key: "off", hover_delay_ms: 250, hide_in_fullscreen: true, fullscreen_clock: false, dodge: "slim", idle: "clock", clock_date: "day", slim_w: 120, slim_h: 6, solid: false, opacity: null, music_line: false, music_title: false, reserve: false, clock_size: 100 },
+    theme: "glass",
+    panels: ["music","ai","todo","notes","wallpapers","tools","shelf","screentime","notifications","controls"],
+    panels_version: 0,
+    popups: { volume: true, mic: true, caps_lock: true, brightness: true, bluetooth: true, bluetooth_gone: false, notifications: true, wifi: false, duration_ms: 1500 },
+    music: { lyrics: false, closed_lyrics: false, tint: false, player: "", icons_only: false, clock: false },
+    notifications: { enabled: true, without_banners: false, muted_apps: [] },
+    wallpapers: { daily: false, from: "calm" },
+    screenshots: { key: "ctrl+printscreen", copy: true },
+    ai: { hidden: [], order: [], apps: [] }
+  },
   iconSize: 48,
   magnifiedSize: 77,
   magnification: true,
@@ -150,6 +164,8 @@ function fixture(
   const weather = section === "weather";
   const making = section === "mascotMaker";
   const weatherCalls = [];
+  const islandAiCalls = [],
+    islandDataCalls = [];
   const wallpaperCalls = [],
     wallpaperPreviews = [],
     slideshowCalls = [],
@@ -340,6 +356,20 @@ function fixture(
             return galleryNative.clockTarget ?? null;
           case "default_config":
             return { ...base, autoHide: false, smartHide: true };
+          case "island_ai_state":
+            return galleryNative.aiState ?? { assistants: [], found: [], loading: false, hasRoom: true };
+          case "island_ai_toggle":
+          case "island_ai_add":
+          case "island_ai_remove":
+          case "island_ai_paste_link":
+            islandAiCalls.push({ command, args });
+            return galleryNative.aiState ?? { assistants: [], found: [], loading: false, hasRoom: true };
+          case "island_music_players":
+            return galleryNative.players ?? [{ id: "", name: texts[loaded.language].islandBarAutomatic }];
+          case "open_island_data":
+          case "open_island_config":
+            islandDataCalls.push(command);
+            return;
           case "set_config":
             calls.push({ ...args.patch });
             mascotPreviews.push(args.previewMascot ?? false);
@@ -373,6 +403,7 @@ function fixture(
         if (
           id === "react" &&
           (filename === path.join(source, "App.tsx") ||
+            filename === path.join(source, "IslandBarSettings.tsx") ||
             (making && filename === path.join(source, "MascotMaker.tsx")) ||
             (gallery &&
               filename === path.join(source, "WallpaperGallery.tsx")) ||
@@ -458,6 +489,8 @@ function fixture(
     mascotPreviews,
     iconPicks,
     weatherCalls,
+    islandAiCalls,
+    islandDataCalls,
     external(patch) {
       Object.assign(loaded, patch);
     },
@@ -476,6 +509,12 @@ function fixture(
     },
     async mount() {
       render();
+      if (loaded.islandBar) {
+        // The fixture calls child views directly rather than through React, so
+        // mount the island settings view too to run its native-read effects.
+        const island = [...elements(render())].find((node) => node.type?.name === "IslandBarSettingsView");
+        if (island) island.type(island.props);
+      }
       const cleanup = effects.map((effect) => effect());
       await settle();
       return () => cleanup.forEach((fn) => fn?.());
@@ -486,6 +525,15 @@ function fixture(
           node.props.label === label &&
           typeof node.props.onChange === "function",
       ).props.onChange(value);
+    },
+    islandChange(label, value) {
+      const viewNode = [...elements(render())].find((node) => node.type?.name === "IslandBarSettingsView");
+      assert.ok(viewNode, "island settings view");
+      const control = [...elements(viewNode.type(viewNode.props))].find(
+        (node) => node.props.label === label && typeof node.props.onChange === "function"
+      );
+      assert.ok(control, label);
+      control.props.onChange(value);
     },
     button(text) {
       find(
@@ -1043,6 +1091,7 @@ test("retired Windows status-item overrides expose no controls and create no sav
           controls.map((node) => node.props.label),
           [
             texts[language].menuBarShow,
+            texts[language].islandBarShow,
             texts[language].menuBarMusic,
             texts[language].aiUsage,
             texts[language].accessoryBattery,
@@ -1124,6 +1173,180 @@ test("menu bar extras keep their defaults and each saves only its own choice", a
   } finally {
     unmount();
   }
+});
+
+test("toggling island bar shows island settings and hides menubar-only cards", async () => {
+  const view = fixture("menubar");
+  const unmount = await view.mount();
+  try {
+    // Toggling island bar on turns the classic menu bar off.
+    view.change(texts.en.islandBarShow, true);
+    view.fire(32);
+    await settle();
+    assert.deepEqual(view.calls.at(-1), { islandBar: true, menuBar: false });
+    // Island settings should be visible
+    const body = renderToStaticMarkup(view.body());
+    assert.ok(body.includes(texts.en.islandBarCardAppearance), "Appearance card should be visible");
+    assert.ok(body.includes(texts.en.islandBarCardBehaviour), "Behaviour card should be visible");
+    // Menubar-only cards are unmounted, and its subrows close.
+    assert.ok(!body.includes(texts.en.menuBarLook), "Menu bar look should be hidden");
+    const content = [...elements(view.body())].find((node) => node.props.label === texts.en.menuBarContent);
+    assert.equal(content?.props.open, false, "Menu bar content should be collapsed");
+  } finally { unmount(); }
+});
+
+test("toggling menu bar back hides island and shows menubar-only cards", async () => {
+  const view = fixture("menubar", { islandBar: true, menuBar: false });
+  const unmount = await view.mount();
+  try {
+    // Toggling menu bar on turns the island bar off.
+    view.change(texts.en.menuBarShow, true);
+    view.fire(32);
+    await settle();
+    assert.deepEqual(view.calls.at(-1), { menuBar: true, islandBar: false });
+    // Menubar-only cards should be visible again
+    const body = renderToStaticMarkup(view.body());
+    assert.ok(body.includes(texts.en.menuBarLook), "Menu bar look should be visible");
+    assert.ok(body.includes(texts.en.menuBarMusic), "Menu bar music should be visible");
+    assert.ok(body.includes(texts.en.aiUsage), "AI usage should be visible");
+    // Island settings should be hidden
+    assert.ok(!body.includes(texts.en.islandBarCardAppearance), "Appearance card should be hidden");
+    assert.ok(!body.includes(texts.en.islandBarCardBehaviour), "Behaviour card should be hidden");
+  } finally { unmount(); }
+});
+
+test("turning off the island does not turn the classic menu bar on", async () => {
+  const view = fixture("menubar", { islandBar: true, menuBar: false });
+  const unmount = await view.mount();
+  try {
+    view.change(texts.en.islandBarShow, false);
+    view.fire(32);
+    await settle();
+    assert.deepEqual(view.calls.at(-1), { islandBar: false });
+  } finally { unmount(); }
+});
+
+test("turning off the classic menu bar does not turn the island on", async () => {
+  const view = fixture("menubar");
+  const unmount = await view.mount();
+  try {
+    view.change(texts.en.menuBarShow, false);
+    view.fire(32);
+    await settle();
+    assert.deepEqual(view.calls.at(-1), { menuBar: false });
+  } finally { unmount(); }
+});
+
+test("changing an island setting sends only the islandBarSettings patch", async () => {
+  const view = fixture("menubar", { islandBar: true, menuBar: false });
+  const unmount = await view.mount();
+  try {
+    view.islandChange(texts.en.islandBarClockDate, "day");
+    view.fire(32);
+    await settle();
+    const lastCall = view.calls.at(-1);
+    assert.ok(lastCall, "Should have a save call");
+    assert.deepEqual(Object.keys(lastCall), ["islandBarSettings"]);
+    assert.strictEqual(lastCall.islandBarSettings.island.clock_date, "day", "clock_date should be day");
+    // Other island settings should remain unchanged
+    assert.strictEqual(lastCall.islandBarSettings.general.follow, "follow");
+  } finally { unmount(); }
+});
+
+test("island settings use Muelle's own startup, tray and language and no invented controls", async () => {
+  for (const language of Object.keys(texts)) {
+    const t = texts[language];
+    const view = fixture("menubar", { islandBar: true, menuBar: false, language });
+    const unmount = await view.mount();
+    try {
+      const node = [...elements(view.body())].find((n) => n.type?.name === "IslandBarSettingsView");
+      assert.ok(node, "island settings view");
+      const body = renderToStaticMarkup(node.type(node.props));
+      assert.ok(!body.includes("text-input"), language);
+      for (const invented of [
+        t.islandBarStartWithWindows, t.islandBarShowTrayIcon, t.islandBarLanguage,
+        t.islandBarFixedMonitor, t.islandBarSlimW, t.islandBarWallpapersFrom,
+        t.islandBarAiOrder, t.islandBarAiHidden, t.islandBarAiAppsAdd,
+      ]) assert.ok(!body.includes(invented), `${language}: ${invented}`);
+      for (const control of [t.islandBarAssistants, t.islandBarAddYourOwn, t.islandBarPasteLink,
+        t.islandBarMusicPlayer, t.islandBarNotificationsMutedApps, t.islandBarOpenConfig]) {
+        assert.ok(body.includes(control), `${language}: ${control}`);
+      }
+    } finally { unmount(); }
+  }
+});
+
+test("island AI, player, muted apps and data use the original controls", async () => {
+  const t = texts.en;
+  const aiState = {
+    assistants: [
+      { id: "chatgpt", name: "ChatGPT", shown: true, own: false, index: null, kind: "" },
+      { id: "jan", name: "Jan", shown: true, own: true, index: 0, kind: t.islandBarApp },
+    ],
+    found: [{ name: "Claude", target: "shell:AppsFolder!Claude" }],
+    loading: false,
+    hasRoom: true,
+  };
+  const view = fixture("menubar", {
+    islandBar: true, menuBar: false,
+    islandBarSettings: {
+      ...base.islandBarSettings,
+      music: { ...base.islandBarSettings.music, player: "Spotify.exe" },
+      notifications: { ...base.islandBarSettings.notifications, muted_apps: ["Mail"] },
+    },
+  }, async () => { }, { aiState, players: [
+    { id: "", name: t.islandBarAutomatic },
+    { id: "Spotify.exe", name: "Spotify" },
+  ] });
+  const unmount = await view.mount();
+  try {
+    const body = () => {
+      const node = [...elements(view.body())].find((n) => n.type?.name === "IslandBarSettingsView");
+      return node.type(node.props);
+    };
+    const html = renderToStaticMarkup(body());
+    assert.ok(html.includes("ChatGPT") && html.includes("Jan") && html.includes("Claude"));
+    assert.ok(html.includes("Spotify") && html.includes("Mail"));
+    assert.ok(html.includes(t.islandBarTheOnePlaying));
+    const buttons = [...elements(body())].filter((n) => n.type === "button" && typeof n.props.onClick === "function");
+    buttons.find((n) => n.props.children === "ChatGPT").props.onClick();
+    buttons.find((n) => n.props.children === "Claude").props.onClick();
+    buttons.find((n) => n.props.children === t.islandBarPasteLink).props.onClick();
+    buttons.find((n) => n.props["aria-label"] === `${t.searchRemove} Jan`).props.onClick();
+    buttons.find((n) => n.props.children === "Spotify").props.onClick();
+    buttons.find((n) => Array.isArray(n.props.children) && n.props.children.join("") === "Mail ×").props.onClick();
+    buttons.find((n) => n.props.children === `${t.islandBarOpenData}`).props.onClick();
+    buttons.find((n) => n.props.children === `${t.islandBarOpenConfig}`).props.onClick();
+    view.fire(32);
+    await settle();
+    assert.deepEqual(view.islandAiCalls.map((c) => c.command), [
+      "island_ai_toggle", "island_ai_add", "island_ai_paste_link", "island_ai_remove",
+    ]);
+    assert.deepEqual(view.islandAiCalls[0].args, { id: "chatgpt", show: false });
+    assert.deepEqual(view.islandAiCalls[1].args, { app: aiState.found[0] });
+    assert.deepEqual(view.islandAiCalls[3].args, { index: 0 });
+    assert.deepEqual(view.islandDataCalls, ["open_island_data", "open_island_config"]);
+    const last = view.calls.at(-1);
+    assert.deepEqual(Object.keys(last), ["islandBarSettings"]);
+    assert.equal(last.islandBarSettings.music.player, "Spotify.exe");
+    assert.deepEqual(last.islandBarSettings.notifications.muted_apps, []);
+  } finally { unmount(); }
+});
+
+test("the menubar island checkbox appears after menu bar show checkbox", async () => {
+  const view = fixture("menubar");
+  const unmount = await view.mount();
+  try {
+    const body = renderToStaticMarkup(view.body());
+    const islandBarShowIndex = [...elements(view.body())].findIndex(
+      (node) => node.props.label === texts.en.islandBarShow
+    );
+    const menuBarShowIndex = [...elements(view.body())].findIndex(
+      (node) => node.props.label === texts.en.menuBarShow
+    );
+    assert.ok(islandBarShowIndex > menuBarShowIndex, "islandBarShow should appear after menuBarShow");
+    assert.ok(islandBarShowIndex !== -1, "islandBarShow should be found in the body");
+  } finally { unmount(); }
 });
 
 test("the Island section explains what it needs instead of going blank", () => {

@@ -108,6 +108,7 @@ import { UpdateBanner } from "./UpdateBanner";
 import { WallpaperGallery } from "./WallpaperGallery";
 import { MascotMaker } from "./MascotMaker";
 import { DockQuoteRows, QuotesCard } from "./QuotesCard";
+import { IslandBarSettingsView } from "./IslandBarSettings";
 import { WeatherSettings } from "./WeatherSettings";
 import {
   type FeatureAnnouncement,
@@ -171,6 +172,7 @@ export function App() {
   >(() => loadDismissedAnnouncements());
   const [announcementIndex, setAnnouncementIndex] = useState(0);
   const [spotlightPaused, setSpotlightPaused] = useState(false);
+  const [focusTick, setFocusTick] = useState(0);
   const [failed, setFailed] = useState<string | null>(null);
   const [version, setVersion] = useState("");
   const [updateState, setUpdateState] = useState<UpdateState>({
@@ -290,6 +292,7 @@ export function App() {
     const onFocus = () => {
       refreshWallpaper();
       readTarget();
+      setFocusTick((n) => n + 1);
       void refreshOnFocus().catch(logError("refresh on focus"));
     };
     readWindowsPreferences();
@@ -2039,7 +2042,14 @@ export function App() {
                   <Toggle
                     label={t.menuBarShow}
                     checked={config.menuBar}
-                    onChange={(menuBar) => update({ menuBar })}
+                    onChange={(menuBar) => update(menuBar ? { menuBar: true, islandBar: false } : { menuBar: false })}
+                  />
+                </Row>
+                <Row icon={<SettingIcon name="indicators" />} label={t.islandBarShow} hint={t.islandBarHint}>
+                  <Toggle
+                    label={t.islandBarShow}
+                    checked={config.islandBar}
+                    onChange={(islandBar) => update(islandBar ? { islandBar: true, menuBar: false } : { islandBar: false })}
                   />
                 </Row>
                 <SubRow
@@ -2248,6 +2258,15 @@ export function App() {
                   </div>
                 </SubRow>
               </Card>
+              {config.islandBar ? (
+                <IslandBarSettingsView
+                  config={config}
+                  texts={t}
+                  update={update}
+                  wallpaper={wallpaper}
+                  focusTick={focusTick}
+                />
+              ) : null}
               {config.menuBar ? (
                 <>
                   <Card title={t.menuBarLook}>
