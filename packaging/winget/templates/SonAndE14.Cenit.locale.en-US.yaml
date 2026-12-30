@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+PackageIdentifier: SonAndE14.Cenit
+PackageVersion: '{{VERSION}}'
+PackageLocale: en-US
+Publisher: Cenit
+PublisherUrl: https://github.com/SonAndE14
+PublisherSupportUrl: https://github.com/SonAndE14/Cenit/issues
+PrivacyUrl: https://cenit.crafter.run/privacy
+PackageName: Cenit
+PackageUrl: https://cenit.crafter.run
+License: MIT
+LicenseUrl: https://github.com/SonAndE14/Cenit/blob/main/LICENSE
+ShortDescription: A macOS-style dock and menu bar for Windows 10 and 11.
+Description: Cenit replaces the Windows taskbar with a customizable dock, window previews and animations, and an optional menu bar. Quitting or uninstalling restores the Windows taskbar.
+Moniker: cenit
+Tags:
+  - dock
+  - taskbar
+  - macos
+  - launcher
+ReleaseNotesUrl: https://github.com/SonAndE14/Cenit/releases/tag/v{{VERSION}}
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

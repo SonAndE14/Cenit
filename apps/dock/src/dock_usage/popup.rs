@@ -2,7 +2,7 @@
 //! (`UsageCanvas`), whether that bar is on or not.
 
 use anyhow::Result;
-use muelle_core::frame::DockEdge;
+use cenit_core::frame::DockEdge;
 use windows::{
     UI::Composition::{ContainerVisual, Desktop::DesktopWindowTarget, Visual},
     Win32::{
@@ -112,11 +112,7 @@ impl UsagePopup {
 
     /// The panel on screen, without taking the keyboard.
     pub(super) fn show(gfx: &Gfx, context: Context, reading: Reading) -> Result<Self> {
-        let hwnd = create_window(
-            w!("MuelleDockUsagePopup"),
-            w!("Muelle AI"),
-            Some(popup_proc),
-        )?;
+        let hwnd = create_window(w!("CenitDockUsagePopup"), w!("Cenit AI"), Some(popup_proc))?;
         // SAFETY: `hwnd` is the live window created above.
         let target = unsafe {
             gfx.compositor

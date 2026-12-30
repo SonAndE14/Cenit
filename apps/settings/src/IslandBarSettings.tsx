@@ -69,7 +69,7 @@ interface Player {
     name: string;
 }
 
-/** All settings of the island used as an alternative top bar, in Muelle's style. */
+/** All settings of the island used as an alternative top bar, in Cenit's style. */
 export function IslandBarSettingsView({
     config,
     texts,

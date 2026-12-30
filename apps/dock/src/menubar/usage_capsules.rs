@@ -2,8 +2,8 @@
 //! each plan's percentage.
 
 use anyhow::Result;
-use muelle_config::{IslandPosition, UsageGauge, UsageGrouping};
-use muelle_shell::system;
+use cenit_config::{IslandPosition, UsageGauge, UsageGrouping};
+use cenit_shell::system;
 use windows::{
     UI::{
         Color,

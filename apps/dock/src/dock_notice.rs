@@ -29,8 +29,8 @@ impl NoticePopup {
     pub fn open(gfx: &Gfx, context: Context, notice: Notice) -> Result<Self> {
         let popup = Popup::new(
             gfx,
-            w!("MuelleDockNotice"),
-            w!("Muelle Claude Code"),
+            w!("CenitDockNotice"),
+            w!("Cenit Claude Code"),
             Some(procedure),
         )?;
         let mut shown = Self {

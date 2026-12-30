@@ -186,11 +186,7 @@ fn hit_test(hwnd: HWND, origin: POINT) {
         let verdict = if ours == expect_ours { "OK" } else { "FALLO" };
         println!(
             "[{verdict}] {name}: el clic llega a {}",
-            if ours {
-                "Muelle"
-            } else {
-                "la ventana de abajo"
-            }
+            if ours { "Cenit" } else { "la ventana de abajo" }
         );
     }
 }
@@ -249,7 +245,7 @@ fn main() -> Result<()> {
             })?;
 
         let instance = GetModuleHandleW(None)?;
-        let class = w!("MuelleSpikeGlass");
+        let class = w!("CenitSpikeGlass");
         RegisterClassW(&WNDCLASSW {
             lpfnWndProc: Some(wndproc),
             hInstance: instance.into(),
@@ -262,7 +258,7 @@ fn main() -> Result<()> {
             // NOACTIVATE keeps the dock from stealing focus while the glass remains active.
             WS_EX_NOREDIRECTIONBITMAP | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
             class,
-            w!("Muelle spike"),
+            w!("Cenit spike"),
             WS_POPUP,
             origin.x,
             origin.y,

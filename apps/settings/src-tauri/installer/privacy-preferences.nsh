@@ -1,11 +1,11 @@
-!ifndef MUELLE_PRIVACY_PREFERENCES_INCLUDED
-!define MUELLE_PRIVACY_PREFERENCES_INCLUDED
+!ifndef CENIT_PRIVACY_PREFERENCES_INCLUDED
+!define CENIT_PRIVACY_PREFERENCES_INCLUDED
 
-Var MuellePrivacyOffline
+Var CenitPrivacyOffline
 
 ; Stack argument: the config directory. CREATE_NEW preserves any existing
 ; configuration, including one written after the installer page was shown.
-Function MuelleApplyPrivacyPreferences
+Function CenitApplyPrivacyPreferences
   Exch $0
   Push $1
   Push $2

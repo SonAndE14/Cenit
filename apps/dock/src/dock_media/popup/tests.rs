@@ -1,6 +1,6 @@
 use super::Layout;
-use muelle_config::PlayerStyle;
-use muelle_core::frame::DockEdge;
+use cenit_config::PlayerStyle;
+use cenit_core::frame::DockEdge;
 use windows::Win32::Foundation::RECT;
 
 #[test]

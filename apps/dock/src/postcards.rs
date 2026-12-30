@@ -5,8 +5,8 @@
 use std::{collections::BTreeMap, fs, path::PathBuf};
 
 use anyhow::{Context, Result};
-use muelle_config::MascotCharacter;
-use muelle_shell::icons::IconImage;
+use cenit_config::MascotCharacter;
+use cenit_shell::icons::IconImage;
 use serde::{Deserialize, Serialize};
 
 pub mod album;
@@ -179,7 +179,7 @@ impl Card {
     }
 }
 
-/// `%LOCALAPPDATA%\Muelle\postcards.json`: the day the last card was opened,
+/// `%LOCALAPPDATA%\Cenit\postcards.json`: the day the last card was opened,
 /// how many times each has come, and the last day it did.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -191,7 +191,7 @@ pub struct Mailbox {
 
 impl Mailbox {
     fn path() -> Option<PathBuf> {
-        Some(PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join("Muelle\\postcards.json"))
+        Some(PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join("Cenit\\postcards.json"))
     }
 
     pub fn load() -> Self {

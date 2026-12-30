@@ -324,9 +324,9 @@ function fontFaces(fonts: DateFonts): string {
   const face = (name: string, uri: string) =>
     `@font-face{font-family:"${name}";src:url("${uri}")}`;
   return (
-    face("Muelle Date Display", fonts.display) +
-    face("Muelle Date Text", fonts.text) +
-    (fonts.own ? face("Muelle Date Own", fonts.own) : "")
+    face("Cenit Date Display", fonts.display) +
+    face("Cenit Date Text", fonts.text) +
+    (fonts.own ? face("Cenit Date Own", fonts.own) : "")
   );
 }
 

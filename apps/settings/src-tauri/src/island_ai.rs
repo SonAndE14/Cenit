@@ -1,8 +1,8 @@
-//! Bridge from Muelle Settings to the island's AI and music logic: assistant
+//! Bridge from Cenit Settings to the island's AI and music logic: assistant
 //! chips, installed-app discovery, clipboard paste, and the music player /
 //! muted-app pickers.
 
-use muelle_island::{
+use cenit_island::{
     ai::{self, Entry},
     config::{self, AiApp, Config as IslandConfig},
     i18n::tr,
@@ -10,7 +10,7 @@ use muelle_island::{
     settings::apps,
     shell::clip,
 };
-use muelle_shell::dock_link;
+use cenit_shell::dock_link;
 use serde::{Deserialize, Serialize};
 use windows_101::Win32::Foundation::HWND;
 
@@ -53,13 +53,13 @@ pub struct Player {
     pub name: String,
 }
 
-/// Reads Muelle's config through the island's config parser.
+/// Reads Cenit's config through the island's config parser.
 fn island_config() -> Result<IslandConfig, String> {
-    let saved = muelle_config::load(&muelle_config::default_path())
+    let saved = cenit_config::load(&cenit_config::default_path())
         .ok()
         .flatten()
         .unwrap_or_default();
-    muelle_island::i18n::apply(muelle_config::island_language_code(saved.language));
+    cenit_island::i18n::apply(cenit_config::island_language_code(saved.language));
     let toml = saved
         .island_bar_settings
         .to_toml()
@@ -113,9 +113,9 @@ fn state_from(island: &IslandConfig, loading: bool) -> AiState {
     }
 }
 
-/// Saves only `[ai]` through Muelle's own config store and tells the dock.
+/// Saves only `[ai]` through Cenit's own config store and tells the dock.
 fn save_ai(hidden: Vec<String>, own: Vec<AiApp>) -> Result<(), String> {
-    let saved = muelle_config::load(&muelle_config::default_path())
+    let saved = cenit_config::load(&cenit_config::default_path())
         .ok()
         .flatten()
         .unwrap_or_default();
@@ -123,7 +123,7 @@ fn save_ai(hidden: Vec<String>, own: Vec<AiApp>) -> Result<(), String> {
     settings.ai.hidden = hidden;
     settings.ai.apps = own
         .into_iter()
-        .map(|app| muelle_config::IslandAiApp {
+        .map(|app| cenit_config::IslandAiApp {
             name: app.name,
             target: app.target,
         })
@@ -133,7 +133,7 @@ fn save_ai(hidden: Vec<String>, own: Vec<AiApp>) -> Result<(), String> {
         "islandBarSettings".into(),
         serde_json::to_value(settings).map_err(|error| error.to_string())?,
     );
-    muelle_config::update_preferences(&muelle_config::default_path(), patch)
+    cenit_config::update_preferences(&cenit_config::default_path(), patch)
         .map_err(|error| error.to_string())?;
     dock_link::notify_config_changed();
     Ok(())
@@ -249,13 +249,13 @@ pub fn island_music_players() -> Result<Vec<Player>, String> {
     Ok(list)
 }
 
-/// Opens the island's config.toml, written by Muelle in its AppData folder.
+/// Opens the island's config.toml, written by Cenit in its AppData folder.
 #[tauri::command]
 pub fn open_island_config() -> Result<(), String> {
-    let dir = muelle_config::island_data_dir();
+    let dir = cenit_config::island_data_dir();
     let path = dir.join("config.toml");
     if !path.exists() {
-        let saved = muelle_config::load(&muelle_config::default_path())
+        let saved = cenit_config::load(&cenit_config::default_path())
             .ok()
             .flatten()
             .unwrap_or_default();
@@ -265,5 +265,5 @@ pub fn open_island_config() -> Result<(), String> {
             .map_err(|error| error.to_string())?;
         std::fs::write(&path, toml).map_err(|error| error.to_string())?;
     }
-    muelle_shell::launcher::open(&path.to_string_lossy()).map_err(|error| error.to_string())
+    cenit_shell::launcher::open(&path.to_string_lossy()).map_err(|error| error.to_string())
 }

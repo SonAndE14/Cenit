@@ -13,10 +13,10 @@ use std::{
 };
 
 use anyhow::Result;
-use muelle_config::PlayerStyle;
-use muelle_core::frame::DockEdge;
-use muelle_search::input::{Edit, Typing, edit_key};
-use muelle_shell::{
+use cenit_config::PlayerStyle;
+use cenit_core::frame::DockEdge;
+use cenit_search::input::{Edit, Typing, edit_key};
+use cenit_shell::{
     status::{AudioWatch, Volume},
     system,
 };
@@ -199,7 +199,7 @@ pub struct MediaPopup {
     track: Track,
     library: media::LibrarySnapshot,
     library_open: bool,
-    library_search: muelle_search::textfield::TextField,
+    library_search: cenit_search::textfield::TextField,
     library_typing: Typing,
     library_search_focused: bool,
     library_search_hit: Option<LibrarySearchHit>,
@@ -238,8 +238,8 @@ impl MediaPopup {
         track: Track,
     ) -> Result<Self> {
         let hwnd = create_window(
-            w!("MuelleDockMediaPopup"),
-            w!("Muelle Media"),
+            w!("CenitDockMediaPopup"),
+            w!("Cenit Media"),
             Some(popup_proc),
         )?;
         let target = unsafe {
@@ -279,7 +279,7 @@ impl MediaPopup {
             track,
             library,
             library_open: auto_library,
-            library_search: muelle_search::textfield::TextField::default(),
+            library_search: cenit_search::textfield::TextField::default(),
             library_typing: Typing::default(),
             library_search_focused: false,
             library_search_hit: None,

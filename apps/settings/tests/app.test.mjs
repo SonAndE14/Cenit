@@ -309,7 +309,7 @@ function fixture(
           }
           case "read_mascot":
             return {
-              design: args.text.startsWith("muelle:")
+              design: args.text.startsWith("cenit:")
                 ? { name: "Linked" }
                 : JSON.parse(args.text),
               art: { src: "data:,", width: 26, height: 19 },
@@ -1253,7 +1253,7 @@ test("changing an island setting sends only the islandBarSettings patch", async 
   } finally { unmount(); }
 });
 
-test("island settings use Muelle's own startup, tray and language and no invented controls", async () => {
+test("island settings use Cenit's own startup, tray and language and no invented controls", async () => {
   for (const language of Object.keys(texts)) {
     const t = texts[language];
     const view = fixture("menubar", { islandBar: true, menuBar: false, language });
@@ -2099,7 +2099,7 @@ test("the user's own mascot is made before it is chosen, and stays saved when an
 });
 
 test("a mascot chosen on the site is shown before it is used, also with the mascot off", async () => {
-  const link = "muelle://mascot/0b9c1f7e-5a43-4d1c-9f0e-2a6b7c8d9e0f";
+  const link = "cenit://mascot/0b9c1f7e-5a43-4d1c-9f0e-2a6b7c8d9e0f";
   const view = fixture(
     "system",
     { mascot: false, mascotCharacter: "cat" },

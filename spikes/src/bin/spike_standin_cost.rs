@@ -92,14 +92,14 @@ fn main() {
         RegisterClassW(&WNDCLASSW {
             lpfnWndProc: Some(proc),
             hInstance: instance.into(),
-            lpszClassName: w!("MuelleSpikeStandInCost"),
+            lpszClassName: w!("CenitSpikeStandInCost"),
             ..Default::default()
         });
         let make = |ex, x, y, cx, cy| {
             CreateWindowExW(
                 ex,
-                w!("MuelleSpikeStandInCost"),
-                w!("Muelle stand-in cost"),
+                w!("CenitSpikeStandInCost"),
+                w!("Cenit stand-in cost"),
                 WS_POPUP,
                 x,
                 y,

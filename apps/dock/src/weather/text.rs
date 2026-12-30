@@ -1,6 +1,6 @@
 //! Weather-specific text, with the same resolved language as the Dock.
-use muelle_config::Language;
-use muelle_weather::Condition;
+use cenit_config::Language;
+use cenit_weather::Condition;
 pub struct Text {
     pub conditions: [&'static str; 11],
     pub title: &'static str,

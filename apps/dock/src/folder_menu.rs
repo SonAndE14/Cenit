@@ -5,8 +5,8 @@
 
 use std::{cell::RefCell, ffi::c_void, ptr};
 
-use muelle_config::FolderSort;
-use muelle_shell::{
+use cenit_config::FolderSort;
+use cenit_shell::{
     folder::{self, FolderItem},
     icons::IconImage,
     system,

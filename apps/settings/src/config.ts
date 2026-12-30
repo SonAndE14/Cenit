@@ -42,7 +42,7 @@ export type DockWidget =
   | "quote"
   | "accessories"
   | "status";
-/** The user's own mascot, as `muelle_config::MascotDesign` saves it. */
+/** The user's own mascot, as `cenit_config::MascotDesign` saves it. */
 export type MascotDesign = { name: string } & Record<string, unknown>;
 export type MascotMaker = "claude" | "codex";
 /** Mirrors `mascot_maker::Problem`. */
@@ -122,7 +122,7 @@ export interface SearchKeyword {
   url: string;
 }
 
-/** Mirrors `muelle_config::SearchConfig`. */
+/** Mirrors `cenit_config::SearchConfig`. */
 export interface SearchConfig {
   enabled: boolean;
   hotkey: string;
@@ -166,7 +166,7 @@ export interface SearchConfig {
   keywords: SearchKeyword[];
 }
 
-/** The ranges `muelle_config` keeps these settings within. */
+/** The ranges `cenit_config` keeps these settings within. */
 export const SEARCH_LIMITS = {
   width: { min: 520, max: 960 },
   opacity: { min: 30, max: 95 },
@@ -176,12 +176,12 @@ export const SEARCH_LIMITS = {
   contentResults: { min: 1, max: 6 },
 } as const;
 
-/** Mirrors `muelle_config::MenuBarIcon`. */
+/** Mirrors `cenit_config::MenuBarIcon`. */
 export type MenuBarIcon = "ring" | "windows" | "macos" | "custom";
-/** Why a picture was refused: `muelle_shell::menu_icon::Problem` codes. */
+/** Why a picture was refused: `cenit_shell::menu_icon::Problem` codes. */
 export type IconProblem = "format" | "size" | "square" | "dimensions" | "save";
 
-/** `muelle-config`'s `DesktopDate`. */
+/** `cenit-config`'s `DesktopDate`. */
 export interface DesktopDate {
   enabled: boolean;
   size: number;
@@ -217,7 +217,7 @@ export interface DateFonts {
   own: string | null;
 }
 
-/** Mirrors `muelle_config::IslandGeneral`. */
+/** Mirrors `cenit_config::IslandGeneral`. */
 export interface IslandGeneral {
   start_with_windows: boolean;
   show_tray_icon: boolean;
@@ -227,7 +227,7 @@ export interface IslandGeneral {
   windows_accent: boolean;
 }
 
-/** Mirrors `muelle_config::IslandGeometry`. */
+/** Mirrors `cenit_config::IslandGeometry`. */
 export interface IslandGeometry {
   shape: string;
   collapsed_w: number;
@@ -256,7 +256,7 @@ export interface IslandGeometry {
   clock_size: number;
 }
 
-/** Mirrors `muelle_config::IslandPopups`. */
+/** Mirrors `cenit_config::IslandPopups`. */
 export interface IslandPopups {
   volume: boolean;
   mic: boolean;
@@ -269,7 +269,7 @@ export interface IslandPopups {
   duration_ms: number;
 }
 
-/** Mirrors `muelle_config::IslandMusic`. */
+/** Mirrors `cenit_config::IslandMusic`. */
 export interface IslandMusic {
   lyrics: boolean;
   closed_lyrics: boolean;
@@ -279,39 +279,39 @@ export interface IslandMusic {
   clock: boolean;
 }
 
-/** Mirrors `muelle_config::IslandNotifications`. */
+/** Mirrors `cenit_config::IslandNotifications`. */
 export interface IslandNotifications {
   enabled: boolean;
   without_banners: boolean;
   muted_apps: string[];
 }
 
-/** Mirrors `muelle_config::IslandWallpapers`. */
+/** Mirrors `cenit_config::IslandWallpapers`. */
 export interface IslandWallpapers {
   daily: boolean;
   from: string;
 }
 
-/** Mirrors `muelle_config::IslandScreenshots`. */
+/** Mirrors `cenit_config::IslandScreenshots`. */
 export interface IslandScreenshots {
   key: string;
   copy: boolean;
 }
 
-/** Mirrors `muelle_config::IslandAiApp`. */
+/** Mirrors `cenit_config::IslandAiApp`. */
 export interface IslandAiApp {
   name: string;
   target: string;
 }
 
-/** Mirrors `muelle_config::IslandAi`. */
+/** Mirrors `cenit_config::IslandAi`. */
 export interface IslandAi {
   hidden: string[];
   order: string[];
   apps: IslandAiApp[];
 }
 
-/** Mirrors `muelle_config::IslandBarSettings`. */
+/** Mirrors `cenit_config::IslandBarSettings`. */
 export interface IslandBarSettings {
   general: IslandGeneral;
   island: IslandGeometry;
@@ -326,7 +326,7 @@ export interface IslandBarSettings {
   ai: IslandAi;
 }
 
-/** Mirrors `muelle_config::Config`. */
+/** Mirrors `cenit_config::Config`. */
 export interface Config {
   version: number;
   pinned: string[];
@@ -520,7 +520,7 @@ export const MAX_MAGNIFIED_SIZE = 160;
 
 export const loadConfig = () => invoke<Config>("get_config");
 /** A `.catch` handler for failures the window recovers from on its own:
- * nothing is shown, but the error is written to muelle.log. */
+ * nothing is shown, but the error is written to cenit.log. */
 export const logError = (context: string) => (error: unknown) => {
   void invoke<void>("log_frontend_error", {
     context,
@@ -619,7 +619,7 @@ export const createMascot = (
 export const cancelMascot = () => invoke<void>("cancel_mascot");
 export const readMascot = (text: string) =>
   invoke<MadeMascot>("read_mascot", { text });
-/** How a mascot is doing in the gallery, and whether this Muelle sent it. */
+/** How a mascot is doing in the gallery, and whether this Cenit sent it. */
 export interface MascotPlace {
   id: string;
   mine: boolean;
@@ -635,7 +635,7 @@ export const publishedMascot = (design: MascotDesign) =>
   invoke<MascotPlace | null>("published_mascot", { design });
 export const openMascotGallery = (id?: string) =>
   invoke<void>("open_mascot_gallery", { id: id ?? null });
-/** The link of "Use in Muelle" on the site, once. */
+/** The link of "Use in Cenit" on the site, once. */
 export const linkedMascot = () => invoke<string | null>("linked_mascot");
 export const mascotInstructions = (description: string) =>
   invoke<string>("mascot_instructions", { description });

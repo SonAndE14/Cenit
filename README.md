@@ -4,10 +4,10 @@
 
 ### A lightweight, macOS-inspired dock for Windows 10 and 11
 
-  Muelle replaces the Windows taskbar with a customizable dock and an optional
+  Cenit replaces the Windows taskbar with a customizable dock and an optional
   macOS-style menu bar.
 
-  Linux support is under development. Read [our letter to Linux users](https://github.com/crafter-station/Muelle/blob/linux-port/LINUX.md).
+  Linux support is under development. Read [our letter to Linux users](https://github.com/SonAndE14/Cenit/blob/linux-port/LINUX.md).
 
   **English** · [Español](README.es.md) · [Français](README.fr.md) · [فارسی](README.fa.md) · [Deutsch](README.de.md)
 
@@ -97,35 +97,35 @@
   organization can be verified and its saved quota is at most 20 minutes old.
   A web-only sign-in is not read.
 - A shelf on the island: drop files on the menu bar to keep a copy, then drag
-  them into any app. Up to 512 MB per file; it empties when Muelle quits.
+  them into any app. Up to 512 MB per file; it empties when Cenit quits.
 - Separate Settings app with live changes and a configurable Genie animation.
   Fifteen languages: English, Spanish, French, German, Simplified Chinese, Traditional Chinese, Hindi,
   Arabic, Bengali, Portuguese, Russian, Korean, Persian, Turkish and Italian. Pick a language or follow Windows automatically.
 
 The Genie effect is **on by default** and can be turned off in Settings → Windows.
-While enabled, Muelle temporarily disables Windows window transitions for
+While enabled, Cenit temporarily disables Windows window transitions for
 tracked windows so its minimize animation can run; those transitions are
-restored when Muelle exits.
+restored when Cenit exits.
 
 ## Install
 
-**[Download Muelle-Setup.exe](https://github.com/crafter-station/Muelle/releases/latest/download/Muelle-Setup.exe)**
+**[Download Cenit-Setup.exe](https://github.com/SonAndE14/Cenit/releases/latest/download/Cenit-Setup.exe)**
 (Windows 10 version 1903 or later, or Windows 11; 64-bit) or pick a version from
-[Releases](https://github.com/crafter-station/Muelle/releases).
+[Releases](https://github.com/SonAndE14/Cenit/releases).
 
-1. Run `Muelle-Setup.exe`. It installs for your user only: no administrator
+1. Run `Cenit-Setup.exe`. It installs for your user only: no administrator
    rights, no wizard, about two seconds.
-2. Muelle is new, so Windows SmartScreen may not recognize it yet and say it
+2. Cenit is new, so Windows SmartScreen may not recognize it yet and say it
    protected your PC. Choose **More info → Run anyway**. See the
-   [code-signing policy](https://muelle.crafter.run/code-signing-policy).
-3. Open **Muelle** from the Start menu, then choose **Dock** to
+   [code-signing policy](https://cenit.crafter.run/code-signing-policy).
+3. Open **Cenit** from the Start menu, then choose **Dock** to
    personalize the dock and top menu bar.
 
 ## Try it on Windows
 
 ### Prerequisites
 
-- Windows 10 (version 1903 or later) or Windows 11. On Windows 10, Muelle uses
+- Windows 10 (version 1903 or later) or Windows 11. On Windows 10, Cenit uses
   the system host backdrop blur when Windows Transparency effects are on and
   falls back to solid panels otherwise.
 - Rust with the MSVC toolchain and Visual Studio C++ Build Tools
@@ -136,15 +136,15 @@ restored when Muelle exits.
 From the repository root:
 
 ```powershell
-cargo run -p muelle
+cargo run -p cenit
 ```
 
 The dock hides the taskbar while it is running. Press **Ctrl+C** in the
-terminal to exit; Muelle should restore the taskbar automatically. If you need
+terminal to exit; Cenit should restore the taskbar automatically. If you need
 to restore it manually:
 
 ```powershell
-cargo run -p muelle -- --restore
+cargo run -p cenit -- --restore
 ```
 
 ### Run Settings
@@ -185,34 +185,34 @@ pnpm build
 |---|---|
 | `apps/dock` | Native Windows dock |
 | `apps/settings` | Tauri desktop settings app |
-| `crates/muelle-core` | Platform-independent layout and animation logic |
-| `crates/muelle-shell` | Windows shell integration |
-| `crates/muelle-config` | Shared settings and persistence |
-| `crates/muelle-search` | Search window, run by the dock as a process of its own |
-| `muelle` | Astro website |
+| `crates/cenit-core` | Platform-independent layout and animation logic |
+| `crates/cenit-shell` | Windows shell integration |
+| `crates/cenit-config` | Shared settings and persistence |
+| `crates/cenit-search` | Search window, run by the dock as a process of its own |
+| `cenit` | Astro website |
 
 ## Privacy
 
-Muelle collects no data and has no telemetry. The only thing it can send to
+Cenit collects no data and has no telemetry. The only thing it can send to
 the project is a mascot you choose to publish. Its network features are
 optional:
 
 - **Updates:** Settings asks GitHub Releases for a newer version when it
   opens, and once a day, a couple of minutes after you turn on the computer,
-  Muelle does the same in the background and installs what it finds. Turn off
+  Cenit does the same in the background and installs what it finds. Turn off
   the installing in Settings → System
   → *Install updates automatically*, or everything with *Check for updates
   automatically*.
-- **AI provider usage:** while a supported client is running, Muelle reads its
+- **AI provider usage:** while a supported client is running, Cenit reads its
   existing local sign-in and asks that provider for available plan limits
   every five minutes while visible, or when you press Refresh. For Gemini CLI
   and Antigravity, Gemini Pro and Flash quotas are shown separately when
   available; Antigravity is queried through its local service. Credentials stay
-  in memory and are never stored by Muelle.
+  in memory and are never stored by Cenit.
   Claude Desktop's optional fallback reads only local account metadata and
   saved quota observations; it never decrypts Desktop credentials or adds HTTP
   requests. Missing, ambiguous or expired observations are not displayed.
-  For Z.ai Coding Plan, Muelle reads
+  For Z.ai Coding Plan, Cenit reads
   the key from OpenCode's local `auth.json` or `ZAI_API_KEY` /
   `ZHIPU_API_KEY`, then sends it to Z.ai's quota service. Turn usage queries
   off in Settings → Menu bar → *Show AI provider usage*.
@@ -227,7 +227,7 @@ optional:
   requests.
 
 - **Mascot gallery:** pressing *Publish* sends your mascot's drawing and its
-  name to [muelle.crafter.run/mascots](https://muelle.crafter.run/mascots),
+  name to [cenit.crafter.run/mascots](https://cenit.crafter.run/mascots),
   without an account, to be reviewed; you can remove it later. Using one from there downloads
   its drawing.
 
@@ -239,7 +239,7 @@ Automatic city names: [BigDataCloud](https://www.bigdatacloud.com/docs/free-api/
 
 Search happens on your PC: what you type is not sent anywhere, and a web search
 opens your browser only when you choose that result. What you open from it is
-remembered in `%APPDATA%\Muelle\search-history.tsv` to rank it higher; turn that
+remembered in `%APPDATA%\Cenit\search-history.tsv` to rank it higher; turn that
 off, or clear it, in Settings → Search.
 
-Details: [muelle.crafter.run/privacy](https://muelle.crafter.run/privacy).
+Details: [cenit.crafter.run/privacy](https://cenit.crafter.run/privacy).

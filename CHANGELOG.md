@@ -12,7 +12,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - **Island as top bar**: Settings → Menu bar now offers *Island as top bar* next
   to *Show the menu bar*; the two are mutually exclusive and both can be off.
-  Muelle runs the island inside its own process and single tray icon, with one
+  Cenit runs the island inside its own process and single tray icon, with one
   startup entry, one language and one Settings window. Its controls appear in
   the same Settings window under General, Appearance, Behaviour, Popups, Tabs,
   AI, Music, Notifications and Data. Five AI shortcuts come built in (ChatGPT,
@@ -23,7 +23,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - **Isla como barra superior**: Ajustes → Barra superior ofrece *Isla como barra
   superior* junto a *Mostrar la barra superior*; son excluyentes y ambos pueden
-  estar desactivados. Muelle ejecuta la isla en su mismo proceso y único icono
+  estar desactivados. Cenit ejecuta la isla en su mismo proceso y único icono
   de bandeja, con un solo arranque con Windows, un solo idioma y una sola
   ventana de Ajustes. Sus controles aparecen en esa misma ventana bajo General,
   Apariencia, Comportamiento, Avisos, Pestañas, IA, Música, Notificaciones y
@@ -43,7 +43,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   plugged in again or swapped, and after a restart (#292).
 - If the Dock ever stops responding, its log now says what it was doing and what it
   was waiting for (#387).
-- Muelle is available in Italian: the Dock, the menu bar, Search and Launchpad,
+- Cenit is available in Italian: the Dock, the menu bar, Search and Launchpad,
   the weather, the postcards and Settings.
 - Closing a Windows panel now ends its previous menu bar placement request.
 - The Dock keeps its scene when the Recycle Bin fills or empties.
@@ -52,7 +52,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - The desktop date takes its new place, color and letters at once when another
   setting changes with it, instead of up to a minute later.
 - The Recycle Bin in the Dock follows its contents again after Windows Explorer
-  restarts. Until Muelle was reopened, it kept its full icon after being emptied.
+  restarts. Until Cenit was reopened, it kept its full icon after being emptied.
 - Quick Settings opens under the menu bar, not at the bottom of the display.
 - Settings now queues repeat launches and logs window creation failures.
 - The Dock keeps jump lists for up to 64 apps to limit memory use over long sessions.
@@ -61,7 +61,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Group Steam and registered Squirrel apps with their launchers and skip Windows dialog hosts.
 - Claude Code's notices can play a sound, one when it finishes and another when it
   needs you. Off by default, and silent in Do Not Disturb (#404).
-- The bell shows Do Not Disturb when it was already on as Muelle started.
+- The bell shows Do Not Disturb when it was already on as Cenit started.
 - **Per-app volume in the menu bar and the Dock**: click the small tab beside
   the volume slider to adjust or mute individual apps without changing the
   slider's size (#367).
@@ -77,7 +77,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   un monitor externo, y también después de reiniciar (#292).
 - Si el Dock deja de responder, su registro dice ahora qué estaba haciendo y a qué
   esperaba (#387).
-- Muelle está disponible en italiano: el Dock, la barra superior, Búsqueda y
+- Cenit está disponible en italiano: el Dock, la barra superior, Búsqueda y
   Launchpad, el clima, las postales y Ajustes.
 - Los ajustes rápidos se abren bajo la barra superior, no abajo en la pantalla.
 - Al cerrar un panel de Windows se cancela su solicitud de posición anterior.
@@ -87,7 +87,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - La fecha del escritorio cambia de sitio, color y letra al momento cuando se
   cambia junto con otro ajuste, y no hasta un minuto después.
 - La Papelera del Dock vuelve a seguir su contenido después de que se reinicie el
-  Explorador de Windows. Hasta reabrir Muelle, seguía llena al vaciarla.
+  Explorador de Windows. Hasta reabrir Cenit, seguía llena al vaciarla.
 - Ajustes pone en cola las aperturas repetidas y registra los fallos al crear la ventana.
 - El Dock guarda listas de hasta 64 aplicaciones para limitar el uso de memoria.
 - Al pasar el cursor por la bandeja se actualizan los iconos y se muestra su estado.
@@ -95,7 +95,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Agrupamos Steam y las aplicaciones Squirrel registradas con sus lanzadores y omitimos los procesos de los diálogos de Windows.
 - Los avisos de Claude Code pueden sonar, con un sonido cuando termina y otro
   cuando te necesita. Desactivado por defecto, y en silencio con No molestar (#404).
-- La campana muestra No molestar si ya estaba activado al iniciar Muelle.
+- La campana muestra No molestar si ya estaba activado al iniciar Cenit.
 - **Volumen por aplicación en la barra superior y el Dock**: pulsa la pequeña
   pestaña junto al deslizador de volumen para ajustar o silenciar cada
   aplicación sin cambiar el tamaño del deslizador (#367).
@@ -106,7 +106,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - **The date on your desktop**: the day, the date and the time over your wallpaper, under every window. Drag it anywhere, on any display. A new Desktop section in Settings has its letters (or a font of your own), size, spacing, alignment, opacity and shadow, and a color that follows your wallpaper. Off by default.
 - Your own mascot can be made from a logo: write a link in its description and
-  Muelle shows that site's logo to the AI. An AI that cannot see the logo asks
+  Cenit shows that site's logo to the AI. An AI that cannot see the logo asks
   for its picture instead of making one up.
 - Mascots made with an AI look better, also with the simpler ones: they start
   from a ready figure, a head split in two is sent back to be corrected, and
@@ -121,13 +121,13 @@ copia la sección de la versión que se publica a la release de GitHub.
   (#376). The answer about one mascot no longer shows on another (#377).
 - In Intelligent mode the menu bar and the Dock no longer cover desktop icons:
   Windows arranges them in the space between the two, and in the whole screen
-  again when Muelle quits. Maximized windows still use the whole screen. With
+  again when Cenit quits. Maximized windows still use the whole screen. With
   Windows' *Auto arrange icons* off, yours stay exactly where you put them.
 - The menu bar can show the weather: the sky and the temperature, with the
   forecast on click. Turn it on in Settings → Menu bar; it uses the place and
   unit chosen in Settings → Dock, and works with the Dock's card off.
 - The menu bar and its popups no longer stay black, without the glass, when
-  Muelle starts behind the lock screen as you turn the PC on.
+  Cenit starts behind the lock screen as you turn the PC on.
 - Claude Code's notices show on every display with a menu bar, and opening one
   closes it on all of them. One that arrives while a full-screen app hides the
   bar waits up to ten minutes for it to come back, instead of being lost (#379).
@@ -136,7 +136,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - **La fecha en tu escritorio**: el día, la fecha y la hora sobre tu fondo, debajo de todas las ventanas. Arrástrala a cualquier lugar, en cualquier pantalla. La nueva sección Escritorio de Ajustes permite elegir su letra (o una fuente tuya), tamaño, espacio, alineación, opacidad y sombra, y un color que sigue a tu fondo. Desactivada por defecto.
 - Tu propia mascota puede salir de un logo: escribe un enlace en su descripción
-  y Muelle le enseña a la IA el logo de esa web. Si la IA no puede ver el logo,
+  y Cenit le enseña a la IA el logo de esa web. Si la IA no puede ver el logo,
   pide la imagen en vez de inventarse otra cosa.
 - Las mascotas hechas con una IA salen mejor, también con las más sencillas:
   parten de una figura ya hecha, si la cabeza sale partida en dos se devuelve
@@ -151,14 +151,14 @@ copia la sección de la versión que se publica a la release de GitHub.
   puede guardar (#376). La respuesta de una mascota ya no sale en otra (#377).
 - En el modo Inteligente, la barra superior y el Dock ya no tapan los iconos del
   escritorio: Windows los coloca en el espacio entre ambos, y de nuevo en toda
-  la pantalla al cerrar Muelle. Las ventanas maximizadas siguen usando toda la
+  la pantalla al cerrar Cenit. Las ventanas maximizadas siguen usando toda la
   pantalla. Si *Organizar iconos automáticamente* está desactivado en Windows,
   los tuyos se quedan justo donde los pusiste.
 - La barra superior puede mostrar el clima: el cielo y la temperatura, con el
   pronóstico al hacer clic. Se activa en Ajustes → Barra superior; usa el lugar
   y la unidad elegidos en Ajustes → Dock, y funciona sin la tarjeta del Dock.
 - La barra superior y sus popups ya no se quedan en negro, sin el cristal,
-  cuando Muelle arranca detrás de la pantalla de bloqueo al encender el PC.
+  cuando Cenit arranca detrás de la pantalla de bloqueo al encender el PC.
 - Los avisos de Claude Code salen en todas las pantallas con barra superior, y
   al abrir uno se cierra en todas. El que llega mientras una app a pantalla
   completa oculta la barra la espera hasta diez minutos, en vez de perderse
@@ -181,7 +181,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   brings postcards like the built-in ones. With any other AI, copy the
   instructions into its chat and paste the answer (#359).
 - Mascot gallery: send your mascot with one click, without an account, or from
-  the website with any AI. Each one is reviewed before it appears. At muelle.crafter.run/mascots, “Use in Muelle”
+  the website with any AI. Each one is reviewed before it appears. At cenit.crafter.run/mascots, “Use in Cenit”
   brings anyone's to your Dock (#359).
 
 ### Español
@@ -201,7 +201,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   postales como las demás. Con cualquier otra IA, copia las instrucciones en su
   chat y pega la respuesta (#359).
 - Galería de mascotas: envía la tuya con un clic, sin cuenta, o desde la web
-  con cualquier IA. Cada una se revisa antes de aparecer. En muelle.crafter.run/mascots, «Use in Muelle» trae a tu Dock
+  con cualquier IA. Cada una se revisa antes de aparecer. En cenit.crafter.run/mascots, «Use in Cenit» trae a tu Dock
   la de cualquiera (#359).
 
 ## [0.1.53]
@@ -269,7 +269,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   from Launchpad, Search or Start (#341).
 - A tray icon in the menu bar no longer shows as an empty space when Windows
   keeps a blank picture of it: the app's own icon takes its place (#340).
-- Searching for "System Settings", in any of Muelle's languages, finds the
+- Searching for "System Settings", in any of Cenit's languages, finds the
   Windows settings (#345).
 - A Dock folder set to Fan opens as a fan with any number of items: the last
   one says how many more there are and opens the folder. With the Dock at a
@@ -306,7 +306,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   desde Launchpad, la búsqueda o Inicio (#341).
 - Un icono de la bandeja ya no sale como un hueco en la barra superior cuando
   Windows guarda una imagen vacía de él: lo sustituye el de la app (#340).
-- Buscar «Configuración del sistema», en cualquiera de los idiomas de Muelle,
+- Buscar «Configuración del sistema», en cualquiera de los idiomas de Cenit,
   encuentra la configuración de Windows (#345).
 - Una carpeta del Dock en Abanico se abre así con cualquier número de elementos:
   el último dice cuántos faltan y abre la carpeta. Con el Dock a un lado, donde
@@ -345,9 +345,9 @@ copia la sección de la versión que se publica a la release de GitHub.
   play and next stay; the player still has all three.
 - In Settings → Dock, every Dock card shows what it looks like beside its
   switch, so you can tell them apart at a glance.
-- Desktop icons no longer split across two displays when Muelle starts or
+- Desktop icons no longer split across two displays when Cenit starts or
   quits after you gathered them on one. Windows brought back the layout it
-  remembered from before, and Muelle returned only some of the icons; now it
+  remembered from before, and Cenit returned only some of the icons; now it
   returns them all, and checks that they stay (#292).
 - The notification bell, in the menu bar and in the Dock's status card, is
   crossed out while Windows is on do not disturb or has notifications off. On
@@ -385,7 +385,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   the time is up it celebrates and a break of 5 or 10 minutes starts.
 - The genie no longer makes VALORANT and other games crash as they close. The
   previous fix had its helper refuse to stay in a game, but the anti-cheat
-  crashed the game while Windows was still loading it. Muelle now gives it
+  crashed the game while Windows was still loading it. Cenit now gives it
   only to the apps shown in the Dock, one by one, and never to a game
   installed by a launcher (#306).
 - For the holidays, the Dock wears a Santa hat. Beside it snow falls, and there
@@ -406,16 +406,16 @@ copia la sección de la versión que se publica a la release de GitHub.
 - En Ajustes → Dock, cada tarjeta del Dock muestra cómo es junto a su
   interruptor, para reconocerlas de un vistazo.
 - Los iconos del escritorio ya no se reparten entre dos pantallas al abrir o
-  cerrar Muelle después de juntarlos en una. Windows recuperaba la colocación
-  que recordaba de antes y Muelle solo devolvía algunos; ahora los devuelve
+  cerrar Cenit después de juntarlos en una. Windows recuperaba la colocación
+  que recordaba de antes y Cenit solo devolvía algunos; ahora los devuelve
   todos y comprueba que se quedan (#292).
 - La campana de notificaciones, en la barra superior y en la tarjeta de estado
   del Dock, aparece tachada mientras Windows está en «No molestar» o tiene las
   notificaciones apagadas. En Windows 10 solo se ve lo segundo. Idea de
   @PaulCopet (#225).
 - Se puede escribir en el buscador de música, y usar las teclas de los demás
-  paneles de Muelle, con Configuración rápida u otro panel de Windows abierto:
-  ese panel se cierra y el de Muelle recibe el teclado. Ahí también se abre ya
+  paneles de Cenit, con Configuración rápida u otro panel de Windows abierto:
+  ese panel se cierra y el de Cenit recibe el teclado. Ahí también se abre ya
   el panel del tiempo y los menús no se cierran solos.
 - La lista de música se abre y su buscador recibe el teclado en la barra
   superior de todas las pantallas, no solo en la principal.
@@ -449,7 +449,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   de 5 o 10 minutos.
 - El genio ya no hace que VALORANT y otros juegos fallen al cerrarse. Con la
   corrección anterior, su ayudante se negaba a quedarse en un juego, pero el
-  antitrampas lo hacía fallar mientras Windows aún lo cargaba. Ahora Muelle se
+  antitrampas lo hacía fallar mientras Windows aún lo cargaba. Ahora Cenit se
   lo da solo a las aplicaciones que salen en el Dock, una a una, y nunca a un
   juego instalado por un lanzador (#306).
 - Por las fiestas, el Dock lleva un gorro de Papá Noel. A su lado cae nieve, y
@@ -501,7 +501,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   longer cut off on a display with a different scale from the main one. The
   0.1.49 fix only moved them; now they also get the size they need there
   (#308).
-- Muelle starts sooner after signing in: the apps pinned to the Windows
+- Cenit starts sooner after signing in: the apps pinned to the Windows
   taskbar are read in the background, so a busy disk no longer delays or
   freezes the Dock. Thanks to @daniloofrs for finding and measuring it (#321).
 - In Settings → Dock, the File Explorer and Start icon choices show only the
@@ -548,7 +548,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   barra superior ya no salen cortados en una pantalla con otra escala que la
   principal. El arreglo de la 0.1.49 sólo los movía; ahora también reciben el
   tamaño que necesitan allí (#308).
-- Muelle arranca antes al iniciar sesión: las apps fijadas en la barra de
+- Cenit arranca antes al iniciar sesión: las apps fijadas en la barra de
   Windows se leen en segundo plano, así que un disco ocupado ya no retrasa ni
   congela el Dock. Gracias a @daniloofrs por encontrarlo y medirlo (#321).
 - En Ajustes → Dock, las opciones del icono del Explorador y de Inicio muestran
@@ -571,9 +571,9 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Going back to a virtual desktop no longer replays the Genie effect for the
   windows that were already minimized there. Thanks to @daniloofrs (#311).
 
-- Desktop icons stay on their own display when Muelle starts, quits or
+- Desktop icons stay on their own display when Cenit starts, quits or
   changes the space it reserves. With two displays, Windows moved the icons
-  that no longer fit to the other display; Muelle now notes where they were
+  that no longer fit to the other display; Cenit now notes where they were
   and puts those back on their own display, in the nearest free spot (#292).
 
 - The media island no longer shows a song from your music library at every
@@ -609,9 +609,9 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Al volver a un escritorio virtual, las ventanas que ya estaban minimizadas
   en él no repiten el efecto Genie. Gracias a @daniloofrs (#311).
 
-- Los iconos del escritorio se quedan en su pantalla cuando Muelle se abre,
+- Los iconos del escritorio se quedan en su pantalla cuando Cenit se abre,
   se cierra o cambia el espacio que reserva. Con dos pantallas, Windows
-  pasaba a la otra los iconos que ya no cabían; ahora Muelle anota dónde
+  pasaba a la otra los iconos que ya no cabían; ahora Cenit anota dónde
   estaban y los devuelve a su pantalla, en el hueco libre más cercano (#292).
 
 - La isla multimedia ya no muestra al arrancar una canción de tu biblioteca
@@ -639,7 +639,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
-- Telegram Desktop and AyuGram open from the Dock again. Muelle started apps
+- Telegram Desktop and AyuGram open from the Dock again. Cenit started apps
   with their path in lowercase, and apps that tell their running copy by its
   exact path, as Telegram does, took it for another one and failed to start.
   Apps now start with their path as it is on disk (#300, #302).
@@ -650,11 +650,11 @@ copia la sección de la versión que se publica a la release de GitHub.
   as its window opens (#301).
 
 - Typing in Start no longer moves the search panel far to the right. With
-  Start aligned to the left, Muelle centred Windows Search on the display;
+  Start aligned to the left, Cenit centred Windows Search on the display;
   it now opens where Windows puts it, next to Start.
 
 - The menu bar no longer stays a flat dark colour after signing in. When the
-  lock screen still covered the desktop as Muelle started, the bar's glass
+  lock screen still covered the desktop as Cenit started, the bar's glass
   sampled nothing; it is sampled again once the desktop shows.
 
 - The reversible scene in the website is clearer on phones: fewer Dock icons
@@ -666,7 +666,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### Español
 
-- Telegram Desktop y AyuGram vuelven a abrirse desde el Dock. Muelle abría
+- Telegram Desktop y AyuGram vuelven a abrirse desde el Dock. Cenit abría
   las apps con su ruta en minúsculas, y las apps que reconocen su copia
   abierta por la ruta exacta, como Telegram, la tomaban por otra y no
   llegaban a abrirse. Ahora se abren con la ruta tal como está en el disco
@@ -678,11 +678,11 @@ copia la sección de la versión que se publica a la release de GitHub.
   de rebotar en cuanto se abre su ventana (#301).
 
 - Escribir en Inicio ya no desplaza el panel de búsqueda muy a la derecha.
-  Con Inicio alineado a la izquierda, Muelle centraba la Búsqueda de Windows
+  Con Inicio alineado a la izquierda, Cenit centraba la Búsqueda de Windows
   en la pantalla; ahora se abre donde la pone Windows, junto a Inicio.
 
 - La barra superior ya no se queda de un color oscuro plano al iniciar
-  sesión. Si la pantalla de bloqueo aún tapaba el escritorio cuando Muelle
+  sesión. Si la pantalla de bloqueo aún tapaba el escritorio cuando Cenit
   arrancaba, el cristal de la barra no captaba el fondo; ahora vuelve a
   captarlo en cuanto se ve el escritorio.
 
@@ -704,10 +704,10 @@ copia la sección de la versión que se publica a la release de GitHub.
   one: the search results stay on Start's display.
 
 - The menu bar's hidden icons arrow opens them on the first click again.
-  Muelle could not find Windows' own arrow and fell back to keyboard
+  Cenit could not find Windows' own arrow and fell back to keyboard
   shortcuts, which often did nothing the first time (#291).
 
-- Desktop icons no longer move to another display when Muelle starts or
+- Desktop icons no longer move to another display when Cenit starts or
   updates. The dock reserved its space while the Windows taskbar still held
   the bottom edge, and Windows moved the icons that no longer fit (#292).
 
@@ -730,11 +730,11 @@ copia la sección de la versión que se publica a la release de GitHub.
   principal: los resultados de búsqueda se quedan en la pantalla de Inicio.
 
 - La flecha de iconos ocultos de la barra superior vuelve a abrirlos al
-  primer clic. Muelle no encontraba la flecha de Windows y recurría a atajos
+  primer clic. Cenit no encontraba la flecha de Windows y recurría a atajos
   de teclado, que a menudo no hacían nada la primera vez (#291).
 
 - Los iconos del escritorio ya no se pasan a otra pantalla al iniciar o
-  actualizar Muelle. El Dock reservaba su espacio mientras la barra de
+  actualizar Cenit. El Dock reservaba su espacio mientras la barra de
   Windows aún ocupaba el borde inferior, y Windows movía los iconos que ya no
   cabían (#292).
 
@@ -760,7 +760,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - The dock starts much sooner after signing in to Windows. Checking that
   pinned Store apps are still installed asked the Windows shell, which can
   take seconds per app while it starts; it now asks Windows' package list,
-  which answers at once. Icons also appear right away from what Muelle
+  which answers at once. Icons also appear right away from what Cenit
   saved last time, and are checked afterwards: they no longer stay grey
   while the first app reads the Start menu's shortcuts.
 
@@ -777,7 +777,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   las apps de la Store fijadas siguen instaladas preguntaba al shell de
   Windows, que mientras arranca puede tardar segundos por app; ahora se
   pregunta a la lista de paquetes de Windows, que responde al instante. Los
-  iconos también salen enseguida con lo que Muelle guardó la última vez y
+  iconos también salen enseguida con lo que Cenit guardó la última vez y
   se comprueban después: ya no se quedan grises mientras la primera app
   lee los accesos directos del menú Inicio.
 
@@ -788,7 +788,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
-- Updating no longer fails with "Failed to kill Muelle" when Settings is
+- Updating no longer fails with "Failed to kill Cenit" when Settings is
   still running: the installer now closes it itself, right after the dock
   (issue #286, thanks @ShreecharanDhandapani for the diagnosis).
 
@@ -806,7 +806,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - The menu bar shows the battery of the Razer DeathAdder V3 HyperSpeed. Its
   battery report sits on the last of its 12 USB connections Windows lists,
-  and Muelle only looked at the first 8 (issue #263, thanks @nishantawasthi
+  and Cenit only looked at the first 8 (issue #263, thanks @nishantawasthi
   for finding it).
 
 - The island has a shelf: drop files on the menu bar and it keeps a copy of
@@ -814,13 +814,13 @@ copia la sección de la versión que se publica a la release de GitHub.
   many it holds and the newest one's thumbnail; click it to see them all.
   Click a file to open it, drag it out to copy it somewhere else, or remove
   it with its ×. Files up to 512 MB each, 2 GB and 16 files in all; folders
-  are not kept. The copies live in `%LOCALAPPDATA%\Muelle\Shelf` and are
-  deleted when Muelle quits. It can be turned off in Settings → Island →
+  are not kept. The copies live in `%LOCALAPPDATA%\Cenit\Shelf` and are
+  deleted when Cenit quits. It can be turned off in Settings → Island →
   Shelf.
 
 ### Español
 
-- Actualizar ya no falla con «Failed to kill Muelle» cuando Ajustes sigue
+- Actualizar ya no falla con «Failed to kill Cenit» cuando Ajustes sigue
   abierto: el instalador ahora lo cierra él mismo, justo después del dock
   (issue #286, gracias a @ShreecharanDhandapani por el diagnóstico).
 
@@ -839,7 +839,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - La barra superior muestra la batería del Razer DeathAdder V3 HyperSpeed.
   Su informe de batería está en la última de las 12 conexiones USB que
-  Windows anuncia, y Muelle solo miraba las 8 primeras (issue #263, gracias
+  Windows anuncia, y Cenit solo miraba las 8 primeras (issue #263, gracias
   a @nishantawasthi por encontrarlo).
 
 - La isla tiene una estantería: suelta archivos sobre la barra superior y
@@ -848,8 +848,8 @@ copia la sección de la versión que se publica a la release de GitHub.
   del último; haz clic en ella para verlos todos. Haz clic en un archivo para
   abrirlo, arrástralo fuera para copiarlo a otro sitio o quítalo con su ×.
   Hasta 512 MB por archivo, 2 GB y 16 archivos en total; las carpetas no se
-  guardan. Las copias se guardan en `%LOCALAPPDATA%\Muelle\Shelf` y se borran
-  al salir de Muelle. Se puede desactivar en Ajustes → Isla → Estantería.
+  guardan. Las copias se guardan en `%LOCALAPPDATA%\Cenit\Shelf` y se borran
+  al salir de Cenit. Se puede desactivar en Ajustes → Isla → Estantería.
 
 ## [0.1.44]
 
@@ -862,7 +862,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   before the animation starts, on any refresh rate (#249). Thanks to
   @ManojMharana for the approach and to the testers who confirmed it. The dock now hears
   of a minimize before Windows hides the window, through a small hook
-  (`muelle_hook.dll`) that Windows loads into the programs on the desktop
+  (`cenit_hook.dll`) that Windows loads into the programs on the desktop
   while the genie is on: the window waits a few milliseconds for its
   stand-in. Turning the genie off removes the hook. Programs run as
   administrator are not hooked and keep the earlier behavior.
@@ -891,7 +891,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   antes de que empiece la animación, con cualquier frecuencia de pantalla
   (#249). Gracias a @ManojMharana por el enfoque y a quienes lo probaron. El dock
   se entera de la minimización antes de que Windows oculte la ventana,
-  mediante un pequeño gancho (`muelle_hook.dll`) que Windows carga en los
+  mediante un pequeño gancho (`cenit_hook.dll`) que Windows carga en los
   programas del escritorio mientras el genio está activado: la ventana espera
   unos milisegundos a su sustituta. Al desactivar el genio se quita el
   gancho. Los programas ejecutados como administrador no llevan el gancho y
@@ -1023,7 +1023,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   appearances.
 - The Start menu is positioned relative to the menu bar without overlapping it
   on Windows 10.
-- Weather and clock cards remain visible while Muelle recovers the desktop
+- Weather and clock cards remain visible while Cenit recovers the desktop
   backdrop (#242).
 
 ### Español
@@ -1046,7 +1046,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   claras y oscuras ajustadas por separado.
 - El menú Inicio se posiciona respecto a la barra superior sin superponerse
   con ella en Windows 10.
-- Las tarjetas del clima y del reloj siguen visibles mientras Muelle recupera
+- Las tarjetas del clima y del reloj siguen visibles mientras Cenit recupera
   el fondo de escritorio (#242).
 
 ## [0.1.40]
@@ -1071,19 +1071,19 @@ copia la sección de la versión que se publica a la release de GitHub.
   detected city appears in Settings, the Dock and the forecast.
 - With "All displays" selected, the Dock appears on each display. Secondary
   Docks now hide around full-screen apps and reveal from their own screen edge.
-- A small target in the bottom-right corner shows the desktop while Muelle hides
+- A small target in the bottom-right corner shows the desktop while Cenit hides
   the Windows taskbar (#211).
 - The Windows taskbar no longer stays on screen beside the Dock after a cold
   start, which happened now and then on slower Windows 10 sign-ins until
-  Muelle was restarted (#230). As soon as it shows, by taking the focus or
+  Cenit was restarted (#230). As soon as it shows, by taking the focus or
   sliding in, the Dock hides it again, with no timers or polling.
 - With the Dock on "All displays" and automatic or intelligent hiding, the
   Docks on the other displays hide as the main one does and come out at their edge.
   They stayed out and covered the windows under them, which could not be
   reached (#235).
-- Quitting or uninstalling Muelle gives the Windows taskbar back as you had
+- Quitting or uninstalling Cenit gives the Windows taskbar back as you had
   it. If the Dock had to hide it again while running, its own auto-hide could
-  be kept as yours, and the taskbar stayed set to hide on its own after Muelle
+  be kept as yours, and the taskbar stayed set to hide on its own after Cenit
   was gone.
 
 ### Español
@@ -1110,20 +1110,20 @@ copia la sección de la versión que se publica a la release de GitHub.
   secundarios ahora se ocultan ante aplicaciones a pantalla completa y vuelven
   a aparecer desde el borde de su propia pantalla.
 - Una pequeña zona en la esquina inferior derecha muestra el escritorio cuando
-  Muelle oculta la barra de tareas de Windows (#211).
+  Cenit oculta la barra de tareas de Windows (#211).
 - La barra de tareas de Windows ya no se queda a la vista junto al Dock tras un
   arranque en frío, lo que pasaba de vez en cuando en inicios de sesión lentos
-  de Windows 10 hasta reiniciar Muelle (#230). En cuanto aparece, porque toma
+  de Windows 10 hasta reiniciar Cenit (#230). En cuanto aparece, porque toma
   el foco o se desliza, el Dock la vuelve a ocultar, sin temporizadores ni
   sondeos.
 - Con el Dock en «Todas las pantallas» y la ocultación automática o
   inteligente, los Docks de las otras pantallas se ocultan como el principal y salen en su
   borde. Se quedaban a la vista y tapaban las ventanas de debajo, que no se
   podían usar (#235).
-- Al salir de Muelle o desinstalarlo, la barra de tareas de Windows vuelve
+- Al salir de Cenit o desinstalarlo, la barra de tareas de Windows vuelve
   como la tenías. Si el Dock tenía que volver a ocultarla mientras funcionaba,
   su propia ocultación automática podía guardarse como la tuya, y la barra
-  seguía ocultándose sola cuando Muelle ya no estaba.
+  seguía ocultándose sola cuando Cenit ya no estaba.
 
 ## [0.1.39]
 
@@ -1175,16 +1175,16 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Launchpad opens over your wallpaper, animated ones such as Wallpaper
   Engine's included, blurred or sharp and dimmed to taste: Settings → Search.
 - Programs opened from the Dock or its jump lists, and uninstallers started
-  from Launchpad, start in their own folder, as from the Windows taskbar, instead of in Muelle's. Programs
-  that look for their files where they start now find them, and Muelle's
+  from Launchpad, start in their own folder, as from the Windows taskbar, instead of in Cenit's. Programs
+  that look for their files where they start now find them, and Cenit's
   folder is no longer kept in use by everything it opened.
-- Copy diagnostics, in Settings next to Updates: copies the Muelle version,
+- Copy diagnostics, in Settings next to Updates: copies the Cenit version,
   Windows build, displays and settings, without your location or user name,
   to paste into a bug report. Import settings takes such a report, or a
   config.json, and applies its settings; pinned and recent apps stay, and the
   previous settings are kept in config.json.before-import.
 - When Windows blocks location, the Weather settings name the switch to turn on,
-  “Let desktop apps access your location” (Muelle has no entry of its own
+  “Let desktop apps access your location” (Cenit has no entry of its own
   there), and points to choosing a city instead.
 - The menu bar clock shows seconds when Windows shows them in the taskbar
   clock (Settings → Time & language → Date & time, or Taskbar behaviors on
@@ -1253,19 +1253,19 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - Los programas que se abren desde el Dock o sus listas de accesos, y los
   desinstaladores que se inician desde Launchpad, empiezan en su propia carpeta, como desde la barra de tareas de
-  Windows, en lugar de en la de Muelle. Los programas que buscan sus archivos
-  donde empiezan ya los encuentran, y la carpeta de Muelle deja de quedar en
+  Windows, en lugar de en la de Cenit. Los programas que buscan sus archivos
+  donde empiezan ya los encuentran, y la carpeta de Cenit deja de quedar en
   uso por todo lo que abrió.
   
 - Copiar diagnóstico, en Ajustes junto a Actualizaciones: copia la versión de
-  Muelle, la compilación de Windows, las pantallas y los ajustes, sin tu
+  Cenit, la compilación de Windows, las pantallas y los ajustes, sin tu
   ubicación ni tu nombre de usuario, para pegarlos en un reporte de error.
   Importar ajustes toma un reporte así, o un config.json, y aplica sus ajustes;
   las aplicaciones ancladas y recientes se mantienen y los ajustes anteriores
   quedan en config.json.before-import.
 - Cuando Windows bloquea la ubicación, los ajustes de Clima nombran el
   interruptor que hay que activar, «Permitir que las aplicaciones de escritorio accedan a tu
-  ubicación» (Muelle no tiene una entrada propia allí), y sugiere elegir una
+  ubicación» (Cenit no tiene una entrada propia allí), y sugiere elegir una
   ciudad.
 - El reloj de la barra de menús muestra los segundos cuando Windows los
   muestra en el reloj de la barra de tareas (Configuración → Hora e idioma →
@@ -1376,12 +1376,12 @@ copia la sección de la versión que se publica a la release de GitHub.
   notch as one piece with the top row, each side shows its own content (player or
   AI usage) and the music takes the predominant colour of the cover art.
 - AI usage keeps showing the last reading when a quota query is rejected or
-  Muelle restarts, until that period resets or you sign out.
+  Cenit restarts, until that period resets or you sign out.
 - An AI indicator only appears while it has a percentage to show; without one
   the island stands alone.
 - New option "Claude notices" in Settings → Island, off by default: while you
   are in another application, the bar shows when Claude Code finishes or needs
-  your answer, with a button to open it. Turning it on adds Muelle's hooks to
+  your answer, with a button to open it. Turning it on adds Cenit's hooks to
   Claude Code's settings (a backup is kept); turning it off removes them.
 
 ### Español
@@ -1426,13 +1426,13 @@ copia la sección de la versión que se publica a la release de GitHub.
   arriba, cada lado muestra su propio contenido (reproductor o uso de IA) y la
   música toma el color predominante de la carátula.
 - El uso de IA sigue mostrando la última lectura si se rechaza una consulta o
-  si Muelle se reinicia, hasta que el período se renueve o cierres sesión.
+  si Cenit se reinicia, hasta que el período se renueve o cierres sesión.
 - Cada indicador de IA aparece solo cuando tiene un porcentaje que mostrar;
   sin él, la isla queda sola.
 - Nueva opción «Avisos de Claude» en Ajustes → Isla, desactivada por defecto:
   si estás en otra aplicación, la barra muestra cuando Claude Code termina o
   necesita tu respuesta, con un botón para abrirlo. Al activarla agrega los
-  avisos de Muelle a la configuración de Claude Code (guarda una copia); al
+  avisos de Cenit a la configuración de Claude Code (guarda una copia); al
   apagarla los quita.
 
 ## [0.1.36]
@@ -1531,10 +1531,10 @@ copia la sección de la versión que se publica a la release de GitHub.
   right-clicking a tray icon, and roughly halved its opening delay (with
   instant reveal when Windows animations are off) (#169).
 - Detached the watchdog (`--guard`) from the dock's process tree and job object
-  so ending Muelle from Task Manager still restores the Windows taskbar, and
+  so ending Cenit from Task Manager still restores the Windows taskbar, and
   flushed cleared layered window styles on restore (#169).
-- Prevented internal `muelle.exe` helper dialogs (such as Recycle Bin or file
-  operations) from spawning a separate Muelle icon in the Dock (#170).
+- Prevented internal `cenit.exe` helper dialogs (such as Recycle Bin or file
+  operations) from spawning a separate Cenit icon in the Dock (#170).
 
 ### Español
 
@@ -1561,11 +1561,11 @@ copia la sección de la versión que se publica a la release de GitHub.
   apertura (apertura inmediata si las animaciones de Windows están
   desactivadas) (#169).
 - El guardián (`--guard`) ahora se lanza desacoplado del árbol de procesos y
-  del Job Object del dock para que finalizar Muelle desde el Administrador de
+  del Job Object del dock para que finalizar Cenit desde el Administrador de
   tareas siga restaurando la barra de tareas de Windows, aplicando además
   `SWP_FRAMECHANGED` al limpiar los estilos de ventana (#169).
-- Los diálogos auxiliares internos de `muelle.exe` (como la Papelera o cuadros
-  de archivos) ya no crean un icono fantasma de Muelle en el Dock (#170).
+- Los diálogos auxiliares internos de `cenit.exe` (como la Papelera o cuadros
+  de archivos) ya no crean un icono fantasma de Cenit en el Dock (#170).
 
 ## [0.1.34]
 
@@ -1616,16 +1616,16 @@ copia la sección de la versión que se publica a la release de GitHub.
   (#152): right-click a pinned app or group → Add Separator After. Drag a
   separator to move it, like an app, and drag it out of the Dock or
   right-click it → Remove from Dock to remove it.
-- Releases include an SBOM (CycloneDX) of the packages Muelle is built from,
+- Releases include an SBOM (CycloneDX) of the packages Cenit is built from,
   and the installer can be checked with
-  `gh attestation verify Muelle-Setup.exe --repo crafter-station/Muelle`
-  to confirm it was built by Muelle's release workflow from the tagged
+  `gh attestation verify Cenit-Setup.exe --repo SonAndE14/Cenit`
+  to confirm it was built by Cenit's release workflow from the tagged
   commit (#149).
 - Settings → Dock → Distance from windows sets the space between the Dock and
   maximized windows (0–32 px, 8 by default). At 0, windows reach the Dock, as
   on macOS.
 
-- Muelle has its own search window, opened with Alt+Space or the menu bar's
+- Cenit has its own search window, opened with Alt+Space or the menu bar's
   search button: apps, Windows settings, files by name and by content, a
   calculator, web and keyword searches, and offline definitions once the
   dictionary is added. It follows the dock's theme and language, and Settings →
@@ -1651,7 +1651,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   off, or remove the icon.
 - Menu-bar system panels receive the clicked display's origin (#145); new
   supported native flyouts are anchored there, while existing windows keep their
-  position. New Muelle Settings windows open on the requesting display. Fixed
+  position. New Cenit Settings windows open on the requesting display. Fixed
   early/stale anchoring and hidden-instance selection in the `^` flyout.
 
 - Fixed weather remaining on “Checking weather…” after startup: the glass
@@ -1683,7 +1683,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Window moves that arrive while the dock is busy, in bursts when the PC wakes,
   unlocks or changes displays, are no longer dropped. With Apps shown set to
   "From the Dock’s display", a window moved to another display then still
-  leaves this dock, and muelle.log gets far fewer "el dock estaba ocupado"
+  leaves this dock, and cenit.log gets far fewer "el dock estaba ocupado"
   lines.
 - The menu bar's app name is centred on the icon before it; it sat a little
   low.
@@ -1702,15 +1702,15 @@ copia la sección de la versión que se publica a la release de GitHub.
   separador después. Se mueven arrastrándolos, como una app, y se quitan
   sacándolos del Dock o con clic derecho → Quitar del Dock.
 - Cada versión incluye un SBOM (CycloneDX) de los paquetes con los que se
-  compila Muelle, y el instalador se puede comprobar con
-  `gh attestation verify Muelle-Setup.exe --repo crafter-station/Muelle`
-  para confirmar que lo compiló el flujo de publicación de Muelle desde el
+  compila Cenit, y el instalador se puede comprobar con
+  `gh attestation verify Cenit-Setup.exe --repo SonAndE14/Cenit`
+  para confirmar que lo compiló el flujo de publicación de Cenit desde el
   commit de la etiqueta (#149).
 - Configuración → Dock → Distancia a las ventanas ajusta el espacio entre el Dock
   y las ventanas maximizadas (0–32 px, 8 por defecto). En 0, las ventanas llegan
   hasta el Dock, como en macOS.
 
-- Muelle tiene su propia ventana de búsqueda, que se abre con Alt+Espacio o con
+- Cenit tiene su propia ventana de búsqueda, que se abre con Alt+Espacio o con
   el botón de búsqueda de la barra superior: aplicaciones, configuración de
   Windows, archivos por nombre y por contenido, calculadora, búsquedas web y por
   palabra clave, y definiciones sin conexión una vez añadido el diccionario.
@@ -1733,7 +1733,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   1 MB), desactivar el menú o el movimiento, o quitar el icono.
 - Los paneles del sistema reciben la pantalla del clic en la barra superior
   (#145); los paneles nativos nuevos compatibles se colocan allí y las ventanas
-  existentes conservan su posición. Ajustes de Muelle se abre en la pantalla de
+  existentes conservan su posición. Ajustes de Cenit se abre en la pantalla de
   origen. Corregidos el anclaje anticipado y la selección de paneles ocultos de `^`.
 
 - Corregido el clima atascado en «Consultando clima…» tras arrancar: el
@@ -1766,7 +1766,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Los movimientos de ventanas que llegan mientras el dock está ocupado, en
   ráfagas al reanudar, desbloquear o cambiar de pantallas, ya no se descartan.
   Con Apps que se muestran en "De la pantalla del Dock", una ventana movida a
-  otra pantalla sale de este dock, y muelle.log tiene muchas menos líneas "el
+  otra pantalla sale de este dock, y cenit.log tiene muchas menos líneas "el
   dock estaba ocupado".
 - El nombre de la aplicación en la barra superior queda centrado con el icono
   que lo precede; estaba un poco más bajo.
@@ -1916,10 +1916,10 @@ copia la sección de la versión que se publica a la release de GitHub.
   with a different routine for each character. They use the Dock's own artwork,
   including its hand-aligned lifting rig, pause outside the visible area and respect reduced motion.
 
-- Fixed Muelle closing by itself every few minutes or hours with a heap
+- Fixed Cenit closing by itself every few minutes or hours with a heap
   corruption error (0xC0000374, issue #114). Every crash happened inside
   Windows' UI Automation, while it delivered a property change of a taskbar
-  icon to Muelle. Muelle no longer subscribes to those changes: the menu bar's
+  icon to Cenit. Cenit no longer subscribes to those changes: the menu bar's
   tray icons still follow icons being added, removed, hidden or changed,
   through the taskbar's structure changes and Windows' icon settings.
 
@@ -1974,7 +1974,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   4 seconds instead of closing the popup and emptying the bar.
 
 - Appearance's wallpaper gallery offers an opt-in automatic rotation switch
-  and a 1–10 minute interval selector. Windows schedules changes even with Muelle closed,
+  and a 1–10 minute interval selector. Windows schedules changes even with Cenit closed,
   using verified originals downloaded once. Disabling keeps the visible image;
   selecting a still image stops rotation. No background polling is added.
   Preparation now reports verified-image progress; retry resumes the failed
@@ -1990,7 +1990,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   paused in a debugger is never closed.
 
 - Clicks or animation ends discarded while the Dock was busy are now written
-  to muelle.log with a running count, instead of only to a console a release
+  to cenit.log with a running count, instead of only to a console a release
   build doesn't have.
 
 - Russian now works everywhere: choosing Русский in Settings no longer falls
@@ -2004,7 +2004,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - At startup the Dock checks whether each pinned app still exists once
   instead of twice.
 
-- Settings writes errors it recovers from quietly to muelle.log, so bug
+- Settings writes errors it recovers from quietly to cenit.log, so bug
   reports include them.
 
 - The code-signing guide referenced by the release and WinGet workflows is
@@ -2026,10 +2026,10 @@ copia la sección de la versión que se publica a la release de GitHub.
   fuera del área visible y respetan la opción de reducir movimiento. Las pesas
   usan la misma animación del Dock, con las manos alineadas sobre la barra.
 
-- Se corrigió que Muelle se cerrara solo cada pocos minutos u horas con un
+- Se corrigió que Cenit se cerrara solo cada pocos minutos u horas con un
   error de corrupción del heap (0xC0000374, issue #114). Todos los cierres
-  ocurrían dentro de UI Automation de Windows, mientras entregaba a Muelle un
-  cambio de propiedad de un icono de la barra de tareas. Muelle ya no se
+  ocurrían dentro de UI Automation de Windows, mientras entregaba a Cenit un
+  cambio de propiedad de un icono de la barra de tareas. Cenit ya no se
   suscribe a esos cambios: los iconos de la bandeja en la barra superior
   siguen reflejando los que se añaden, quitan, ocultan o cambian, a través de
   los cambios de estructura de la barra de tareas y de los ajustes de iconos
@@ -2091,7 +2091,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - La galería de Apariencia incluye cambio automático opcional cada 1–10 minutos.
   Windows alterna los originales verificados descargados una vez, incluso con
-  Muelle cerrado. Apagarlo conserva la imagen visible; elegir un fondo fijo
+  Cenit cerrado. Apagarlo conserva la imagen visible; elegir un fondo fijo
   detiene la rotación. No se añaden consultas periódicas.
   La preparación muestra el progreso de imágenes verificadas y Reintentar
   reanuda la operación desde la caché. Un fallo al leer la previsualización ya
@@ -2107,7 +2107,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   Dock detenido en un depurador nunca se cierra.
 
 - Los clics o finales de animación descartados mientras el Dock estaba ocupado
-  se anotan en muelle.log con un recuento, no solo en una consola que la
+  se anotan en cenit.log con un recuento, no solo en una consola que la
   versión publicada no tiene.
 
 - El ruso funciona en todas partes: elegir Русский en Ajustes ya no vuelve al
@@ -2121,7 +2121,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Al iniciar, el Dock comprueba una sola vez, no dos, si cada app anclada
   sigue instalada.
 
-- Ajustes anota en muelle.log los errores de los que se recupera sin avisar,
+- Ajustes anota en cenit.log los errores de los que se recupera sin avisar,
   para que los informes de errores los incluyan.
 
 - La guía de firma de código que citan los flujos de publicación y WinGet
@@ -2155,7 +2155,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   while Windows signs in. The Windows taskbar is still hidden only once the
   watchdog is watching. Windows' own input, Start and Search hosts no longer
   count as a full-screen app; their empty screen-sized window hid the Dock for
-  12 s after sign-in. The log now notes how long Windows took to run Muelle
+  12 s after sign-in. The log now notes how long Windows took to run Cenit
   and which program was in front when the Dock hid.
 
 - Weather temperatures can be displayed in Celsius or Fahrenheit from
@@ -2228,7 +2228,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   de Windows de entrada de texto, Inicio y Búsqueda ya no cuentan como app a
   pantalla completa; su ventana vacía del tamaño de la pantalla ocultaba el
   Dock 12 s tras iniciar sesión. El registro anota ahora cuánto tardó Windows
-  en ejecutar Muelle y qué programa estaba al frente cuando el Dock se ocultó.
+  en ejecutar Cenit y qué programa estaba al frente cuando el Dock se ocultó.
 
 - El clima permite elegir Celsius o Fahrenheit en Ajustes → Dock → Clima.
   La unidad se aplica a la tarjeta, popup, horas, días y sensación térmica con
@@ -2353,7 +2353,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   preserving existing settings. Public policies describe weather, city lookup and
   wallpaper downloads. Production signing still requires SignPath activation.
 
-- Windows-visible tray icons appear beside Muelle’s caret and keep their native
+- Windows-visible tray icons appear beside Cenit’s caret and keep their native
   left/right-click actions. Windows controls visibility; no extra setting.
   The caret keeps its overflow popup without revealing the Windows taskbar.
   Background event handling and shared snapshots avoid periodic tray polling.
@@ -2511,13 +2511,13 @@ copia la sección de la versión que se publica a la release de GitHub.
   apps installed from Edge, and of apps such as Telegram (Unigram) or
   WhatsApp. A count shows in a red pill (99+ past 99), a glyph as a red dot.
   Unlike the overlay icons of Teams or Slack, these never reach the Dock as
-  calls: Muelle reads them, read-only and without notification text, with
+  calls: Cenit reads them, read-only and without notification text, with
   the SQLite that ships with Windows, and checks for changes once a second
   in microseconds. They follow Windows' "Show badges on taskbar apps"
   (issue #74).
 - Firefox web apps (Firefox 143+) get their own Dock icon, as on the taskbar,
   instead of joining Firefox: their shortcuts open Firefox itself with
-  `-taskbar-tab`, which Muelle now recognizes. A Firefox window that gets its
+  `-taskbar-tab`, which Cenit now recognizes. A Firefox window that gets its
   private-browsing identity after it opens moves to the Private Browsing icon
   when focused, instead of staying under Firefox. Clicking Firefox no longer
   brings up a web app window. Also for LibreWolf, Waterfox, Floorp and Zen
@@ -2536,7 +2536,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   instalación nueva, conservando los ajustes existentes. Las políticas describen clima,
   ciudad y fondos. La firma de producción sigue pendiente de activación por SignPath.
 
-- Los iconos visibles de la bandeja de Windows aparecen junto al caret de Muelle
+- Los iconos visibles de la bandeja de Windows aparecen junto al caret de Cenit
   y conservan sus acciones de clic izquierdo/derecho. Windows controla cuáles
   aparecen, sin ajustes adicionales. El caret mantiene su popup de iconos
   ocultos sin mostrar la barra nativa; eventos y lectura compartida evitan sondeos periódicos.
@@ -2704,13 +2704,13 @@ copia la sección de la versión que se publica a la release de GitHub.
   Telegram (Unigram) o WhatsApp. Un número va en una píldora roja (99+ a
   partir de 99) y un glifo, como un punto rojo. A diferencia de los iconos
   superpuestos de Teams o Slack, estas nunca llegan al Dock como llamadas:
-  Muelle las lee, solo lectura y sin el texto de las notificaciones, con el
+  Cenit las lee, solo lectura y sin el texto de las notificaciones, con el
   SQLite que trae Windows, y comprueba si cambian una vez por segundo en
   microsegundos. Siguen el ajuste de Windows «Mostrar distintivos en las
   aplicaciones de la barra de tareas» (issue #74).
 - Las apps web de Firefox (Firefox 143+) tienen su propio icono en el Dock,
   como en la barra de tareas, en vez de unirse a Firefox: sus accesos directos
-  abren el propio Firefox con `-taskbar-tab`, que Muelle ahora reconoce. Una
+  abren el propio Firefox con `-taskbar-tab`, que Cenit ahora reconoce. Una
   ventana de Firefox que recibe su identidad de navegación privada después de
   abrirse pasa al icono de Navegación privada al enfocarla, en vez de quedarse
   en Firefox. Pulsar Firefox ya no trae una ventana de app web. También para
@@ -2745,7 +2745,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   existing cached workers, without Explorer interception or background polling.
 - Uninstall now waits for the Dock and watchdog to stop, restores the original
   Windows taskbar autohide preference and checks the result before deleting its
-  backup. The uninstaller can restore it even if muelle.exe is missing. Failed
+  backup. The uninstaller can restore it even if cenit.exe is missing. Failed
   verification stops uninstall before removing recovery data; an existing user
   preference for autohide remains enabled.
 - Four more selectable wallpapers: a lakeside sunset, the Golden Gate Bridge,
@@ -2777,7 +2777,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   Explorer ni añadir sondeos periódicos.
 - La desinstalación espera al cierre del Dock y su guardián, restaura el autohide
   original de Windows y comprueba el resultado antes de borrar el respaldo.
-  Puede restaurarlo aunque falte muelle.exe. Si no se confirma, se detiene antes
+  Puede restaurarlo aunque falte cenit.exe. Si no se confirma, se detiene antes
   de eliminar datos de recuperación; conserva el autohide si el usuario ya lo tenía.
 - Cuatro fondos más para elegir: un atardecer junto al lago, el puente Golden
   Gate, colinas verdes con niebla y ondas abstractas azules. Se incluyen
@@ -2805,14 +2805,14 @@ copia la sección de la versión que se publica a la release de GitHub.
   moves to another display, and why it did not when the pointer rested on
   another display's edge.
 - Store apps show their logo without the coloured square behind it, as their
-  taskbar button does (issue #73): Muelle uses the package's own logo, its light
+  taskbar button does (issue #73): Cenit uses the package's own logo, its light
   form on a light taskbar, and the shell's image only for apps without one.
 - Apps' unread indicators show on their Dock icons, as on the taskbar (issue
   #65): the red dot or count Slack, Zoom or Teams put on their taskbar button
-  appears at the top right of their icon, in place of the attention dot. Muelle
+  appears at the top right of their icon, in place of the attention dot. Cenit
   follows Windows' "Show badges on taskbar apps" setting, without a separate
   switch in Settings, and returns overlay handling to Explorer when badges are
-  disabled or Muelle exits. An app already open when Muelle starts may need a
+  disabled or Cenit exits. An app already open when Cenit starts may need a
   restart to show it.
 - Release verification now also checks the final installer with Windows
   Attachment Services using its HTTPS download origin. Rejection, unavailable
@@ -2837,17 +2837,17 @@ copia la sección de la versión que se publica a la release de GitHub.
   pantallas, cuándo el Dock pasa a otra y por qué no lo hizo al dejar el
   puntero en el borde de otra pantalla.
 - Las apps de la Tienda muestran su logo sin el cuadrado de color detrás, como
-  su botón de la barra de tareas (issue #73): Muelle usa el logo del paquete,
+  su botón de la barra de tareas (issue #73): Cenit usa el logo del paquete,
   su forma clara con la barra clara y la imagen del shell solo para las apps
   que no tienen logo propio.
 - Los indicadores de mensajes sin leer de las apps se ven en sus iconos del
   Dock, como en la barra de tareas (issue #65): el punto rojo o el número que
   Slack, Zoom o Teams ponen en su botón aparece arriba a la derecha de su
-  icono, en lugar del punto de atención. Muelle sigue la configuración de
+  icono, en lugar del punto de atención. Cenit sigue la configuración de
   Windows «Mostrar distintivos en las aplicaciones de la barra de tareas», sin
   un interruptor separado en Ajustes, y devuelve a Explorer la gestión de las
-  insignias al desactivarlas o cerrar Muelle. Una app ya abierta al iniciar
-  Muelle puede necesitar reiniciarse para mostrarlo.
+  insignias al desactivarlas o cerrar Cenit. Una app ya abierta al iniciar
+  Cenit puede necesitar reiniciarse para mostrarlo.
 - La verificación de releases comprueba además el instalador final con Windows
   Attachment Services y su origen HTTPS de descarga. Un rechazo, una comprobación
   no disponible o bytes cambiados/eliminados detienen la publicación antes de
@@ -3136,7 +3136,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
-- Removed Muelle's custom notification cards, notification CLI/IPC and banner
+- Removed Cenit's custom notification cards, notification CLI/IPC and banner
   settings. Windows notifications remain managed by Windows; native dock
   attention indicators and bounce are retained.
 - Added optional intelligent Dock hiding, disabled by default. When enabled,
@@ -3211,7 +3211,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   speeds. Existing appearance and edge activation delays remain the defaults.
 - Start, Downloads and Recycle Bin can also be hidden with "Remove from Dock"
   in their context menus. Settings refreshes their saved visibility on focus.
-- Removed Muelle's moon shortcut from the menu bar. Do Not Disturb remains in
+- Removed Cenit's moon shortcut from the menu bar. Do Not Disturb remains in
   Settings and clears queued banners while keeping unread badges.
 - Fixed the dock appearing over full-screen playback controls (#33). Full-screen
   detection now follows owned controls, distinguishes custom-frame maximized
@@ -3229,7 +3229,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Added red unread notification count badges on dock icons, cleared automatically when the app is focused or dismissed.
 - Added dock icon attention bounce on shell alert events (`HSHELL_FLASH`), respecting Windows reduced-motion settings.
 - Added Do Not Disturb (Focus) toggle in the menu bar to silence banners while preserving dock badges.
-- Added local notification CLI and IPC: `muelle notify --title <TITLE> --body <BODY> [--app <APP>] [--icon <PATH>] [--duration <SECS>]` via lightweight zero-polling `WM_COPYDATA`.
+- Added local notification CLI and IPC: `cenit notify --title <TITLE> --body <BODY> [--app <APP>] [--icon <PATH>] [--duration <SECS>]` via lightweight zero-polling `WM_COPYDATA`.
 - New Settings → Notifications section with toggles for banners, position, duration, badges, attention bounce, and Do Not Disturb.
 - Hover previews on dock icons now display a close button ("✕") at the top-left
   corner on hover, allowing individual windows to close gracefully via WM_CLOSE
@@ -3242,7 +3242,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - New setting in Settings → Windows: "Show close button on previews" (on by default).
 - Added macOS-style traffic light symbols (close ✕, minimize −, and zoom opposing diagonal expand triangles) to the Settings window controls, smoothly revealed upon hovering the buttons.
 - Notification banners now trigger automatically when desktop applications (such as WhatsApp, Slack, Telegram, or Discord) request attention in the background, smoothly displaying macOS glass banners with click-to-activate.
-- Suppressed redundant native Windows toast rectangular popups while Muelle is running, restoring Windows toast settings on exit.
+- Suppressed redundant native Windows toast rectangular popups while Cenit is running, restoring Windows toast settings on exit.
 
 ### Español
 
@@ -3272,7 +3272,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Incorporadas insignias rojas de contador de notificaciones pendientes en los iconos del dock, eliminadas automáticamente al enfocar la app o descartar sus avisos.
 - Incorporada animación de rebote de atención en el dock cuando una app solicita atención (`HSHELL_FLASH`), respetando las preferencias de movimiento reducido de Windows.
 - Incorporado conmutador de concentración / «No molestar» en la barra superior para silenciar avisos manteniendo las insignias en el dock.
-- Incorporada interfaz local por línea de comandos e IPC: `muelle notify --title <TÍTULO> --body <CUERPO> [--app <APP>] [--icon <RUTA>] [--duration <SEGS>]` mediante `WM_COPYDATA` ligero y sin sondeos.
+- Incorporada interfaz local por línea de comandos e IPC: `cenit notify --title <TÍTULO> --body <CUERPO> [--app <APP>] [--icon <RUTA>] [--duration <SEGS>]` mediante `WM_COPYDATA` ligero y sin sondeos.
 - Nueva sección Ajustes → Notificaciones con opciones de banners, posición, duración, insignias, rebote de atención y No molestar.
 - Las previsualizaciones al pasar el cursor sobre los iconos del dock ahora muestran
   un botón de cerrar («✕») en la esquina superior izquierda al posarse sobre ellas,
@@ -3286,7 +3286,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   (activado por defecto).
 - Incorporados símbolos estilo macOS en los botones de semáforo de la ventana de Ajustes (cerrar ✕, minimizar − y ampliar con triángulos opuestos en diagonal), mostrados con suavidad al posar el cursor.
 - Las alertas en banners ahora se activan automáticamente cuando las aplicaciones de escritorio (como WhatsApp, Slack, Telegram o Discord) solicitan atención en segundo plano, mostrando banners de cristal estilo macOS que se activan al hacer clic.
-- Supresión de los avisos rectangulares nativos de Windows mientras Muelle está en ejecución, restaurando el ajuste de Windows al salir.
+- Supresión de los avisos rectangulares nativos de Windows mientras Cenit está en ejecución, restaurando el ajuste de Windows al salir.
 
 ## [0.1.18]
 
@@ -3310,7 +3310,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   options and sliders have fewer icons, and the GitHub star is filled yellow.
 - Settings now illustrate Dock placement, island styles and Genie speeds, with
   native keyboard-selectable options, clearer icons and shorter descriptions.
-  A permanent sidebar link opens Muelle on GitHub to explore and star the project.
+  A permanent sidebar link opens Cenit on GitHub to explore and star the project.
 - Settings → Dock → Position on screen: Left, Bottom or Right, as on macOS.
   Bottom stays the default. On a side the dock runs top to bottom below the
   menu bar, icons grow and show their names inward, menus, groups and window
@@ -3323,7 +3323,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   Test-certificate trust is temporary and restricted to GitHub-hosted runners.
 - Settings → Menu bar → Show what's playing (issue #28). The music half of
   the island could not be turned off; now it can, and with AI usage off too
-  the menu bar shows no island at all. Off, Muelle also stops following media
+  the menu bar shows no island at all. Off, Cenit also stops following media
   sessions. On by default, as before.
 - Added "End task" beside "Quit" in a running app's context menu, including apps
   inside dock groups (issue #26). Force termination runs outside the UI thread
@@ -3365,7 +3365,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   saved Zen keys are not queried.
 - Fixed a blocking "Ordinal 381 Not Found" system dialog when launching applications
   with Uninstall Tool (`utshellext.dll`) or other third-party shell extensions installed
-  (issue #23). `muelle.exe` now embeds an application manifest declaring a dependency on
+  (issue #23). `cenit.exe` now embeds an application manifest declaring a dependency on
   `Microsoft.Windows.Common-Controls` 6.0.0.0 (along with PerMonitorV2 DPI awareness and
   Windows 10/11 compatibility), enabling shell extensions to resolve modern ComCtl32 exports
   such as `LoadIconWithScaleDown`.
@@ -3398,7 +3398,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   Se quitan iconos de subopciones y sliders; la estrella de GitHub es amarilla.
 - Ajustes incorpora vistas de la posición del Dock, los estilos de isla y la
   velocidad del genio, con selección por teclado, iconos y textos más breves.
-  Un enlace fijo al pie del sidebar abre Muelle en GitHub para conocer y apoyar
+  Un enlace fijo al pie del sidebar abre Cenit en GitHub para conocer y apoyar
   el proyecto con una estrella.
 - Ajustes → Dock → Posición en la pantalla: Izquierda, Abajo o Derecha, como
   en macOS. Abajo sigue siendo la predeterminada. En un lateral el dock va de
@@ -3413,7 +3413,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   de prueba es temporal y se limita a runners alojados de GitHub.
 - Ajustes → Barra superior → Mostrar lo que se reproduce (issue #28). La parte
   de música de la isla no se podía apagar; ahora sí, y si también desactivas el
-  uso de IA la barra superior no muestra ninguna isla. Apagado, Muelle deja
+  uso de IA la barra superior no muestra ninguna isla. Apagado, Cenit deja
   además de seguir las sesiones multimedia. Activado por defecto, como antes.
 - Añadido «Finalizar tarea» junto a «Salir» en el menú de una app abierta, también
   dentro de grupos del dock (issue #26). La finalización forzada se ejecuta fuera
@@ -3449,7 +3449,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   receptor lo sigue borrando al instante.
 - Corregido un diálogo de error bloqueante ("No se encuentra el ordinal 381") al abrir
   aplicaciones con Uninstall Tool (`utshellext.dll`) u otras extensiones del shell de
-  terceros instaladas (issue #23). `muelle.exe` ahora incrusta un manifiesto de aplicación
+  terceros instaladas (issue #23). `cenit.exe` ahora incrusta un manifiesto de aplicación
   que declara la dependencia de `Microsoft.Windows.Common-Controls` 6.0.0.0 (junto con
   reconocimiento DPI PerMonitorV2 y compatibilidad con Windows 10/11), permitiendo a las
   extensiones resolver funciones modernas de ComCtl32 como `LoadIconWithScaleDown`.
@@ -3485,7 +3485,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   future stable releases, with manual retries, native validation, final installer
   checksum checks, duplicate detection and explicit missing-token failures.
 - Added bounded graphics-device recovery and recovery of an existing dock when
-  Muelle is opened again. The watchdog closes the old instance before restarting;
+  Cenit is opened again. The watchdog closes the old instance before restarting;
   a blocked recovery close has an eight-second deadline. Repeated device loss
   within the first minute after recovery stops automatic restarts and restores
   the Windows taskbar. Graphics health reuses the existing watchdog heartbeat.
@@ -3510,7 +3510,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   publicación y las próximas releases estables, con reintentos manuales, validación
   nativa, comprobación del hash final, detección de duplicados y error si falta el token.
 - Añadida recuperación limitada ante pérdida del dispositivo gráfico y al abrir
-  Muelle de nuevo cuando ya existe una instancia. El guardián cierra la anterior
+  Cenit de nuevo cuando ya existe una instancia. El guardián cierra la anterior
   antes de reiniciarla; si el cierre de recuperación se bloquea, tiene un plazo de
   ocho segundos. Un nuevo fallo gráfico durante el primer minuto tras recuperar
   detiene los reinicios automáticos y devuelve la barra de Windows. La revisión
@@ -3546,7 +3546,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   Hardware compatibility still needs validation.
 - The menu bar now follows Windows' Battery percentage setting, showing the
   charge next to the battery icon when enabled. Preference changes apply
-  without restarting Muelle, through registry notifications rather than polling.
+  without restarting Cenit, through registry notifications rather than polling.
 - Fixed icons remaining over the desktop after dragging an app out of a dock
   group. Drag tracking now recovers missed pointer messages without taking
   focus, stops on release or Escape, and rejects late clicks after cancellation.
@@ -3554,7 +3554,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   horizontally. Recovered or collapsed groups no longer duplicate pinned apps
   in recent apps.
 - Fixed (issue #15): the Recycle Bin could keep its full icon after being
-  emptied, even after restarting Muelle. Right after a change, Explorer may
+  emptied, even after restarting Cenit. Right after a change, Explorer may
   still draw the previous state, and that icon was cached for the day under
   the other state. The empty and full icons now come from where Windows names
   them (`DefaultIcon`, including an icon you chose in Desktop icon settings),
@@ -3575,7 +3575,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   La compatibilidad con hardware real queda pendiente de validar.
 - La barra superior respeta la opción Porcentaje de batería de Windows y
   muestra la carga junto al icono cuando está activada. Los cambios se aplican
-  sin reiniciar Muelle, mediante notificaciones del registro, sin sondeo.
+  sin reiniciar Cenit, mediante notificaciones del registro, sin sondeo.
 - Corregido el icono que quedaba flotando sobre el escritorio al sacar una app
   de un grupo del dock. El arrastre recupera mensajes del puntero perdidos sin
   tomar el foco, termina al soltar o pulsar Escape y descarta clics tardíos tras
@@ -3583,7 +3583,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Agrupar requiere soltar sobre el icono también en vertical. Recuperar o
   reducir un grupo ya no duplica apps fijadas en las apps recientes.
 - Corregido (issue #15): la Papelera podía seguir con el icono de llena tras
-  vaciarla, incluso al reiniciar Muelle. Justo después de un cambio, Explorer
+  vaciarla, incluso al reiniciar Cenit. Justo después de un cambio, Explorer
   puede dibujar aún el estado anterior, y ese icono se guardaba en caché todo
   el día bajo el otro estado. Los iconos de vacía y llena se leen ahora de
   donde Windows los define (`DefaultIcon`, incluido un icono elegido en la
@@ -3610,7 +3610,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   open the folder, change it or remove it.
 - French: the dock, Settings and the installer are now also in French. Choose
   it in Settings → System, or leave Automatic to follow Windows. A language
-  Muelle does not know in the settings file now reads as Automatic instead of
+  Cenit does not know in the settings file now reads as Automatic instead of
   making the file invalid.
 - Mascot showcase: the website now previews the crab's reactions to AI limits,
   charging and energy saver, and the hero crab moves between the Notes window
@@ -3643,7 +3643,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   abrir la carpeta, cambiarla o quitarla.
 - Francés: el dock, Ajustes y el instalador también están en francés.
   Elígelo en Ajustes → Sistema, o deja Automático para seguir a Windows. Un
-  idioma que Muelle no conoce en el archivo de ajustes ahora se lee como
+  idioma que Cenit no conoce en el archivo de ajustes ahora se lee como
   Automático en lugar de invalidar el archivo.
 - Vista previa de la mascota: la web muestra las reacciones del cangrejo ante
   los límites de IA, la carga y el ahorro de energía; además, en la portada se
@@ -3668,7 +3668,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Automatic startup retries up to three times after a failed launch. Existing
   enabled tasks receive the recovery policy without enabling disabled tasks or
   changing the installation they launch. Settings checks the real registration.
-- If Explorer has not created its taskbar yet, Muelle retries taking it over
+- If Explorer has not created its taskbar yet, Cenit retries taking it over
   without blocking the interface or saving a false original taskbar setting.
 - Startup failures before graphics initialization are now recorded in the log.
 - Dock window previews keep their positions when switching or minimizing
@@ -3685,7 +3685,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - El inicio automático reintenta hasta tres veces si falla el arranque. Las
   tareas activadas reciben esta recuperación sin reactivar tareas deshabilitadas
   ni cambiar la instalación que ejecutan. Ajustes consulta el registro real.
-- Si Explorer todavía no ha creado su barra, Muelle vuelve a intentar ocultarla
+- Si Explorer todavía no ha creado su barra, Cenit vuelve a intentar ocultarla
   sin bloquear la interfaz ni guardar un estado original incorrecto.
 - El registro también recoge fallos anteriores a la inicialización gráfica.
 
@@ -3700,7 +3700,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - The menu bar's keyboard indicator opens a themed layout menu with the
   current keyboard marked and a link to Windows language settings. Changes
   are requested for the original typing window instead of simulating Win+Space.
-- Changing Muelle's language refreshes menu bar text even when its data has
+- Changing Cenit's language refreshes menu bar text even when its data has
   not changed. Menu bar controls retain the standard arrow cursor.
 - Menus return focus after a selection without overriding another app the
   user switched to while dismissing them. Auto-hide keeps the menu bar open
@@ -3729,10 +3729,10 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### Español
 
-- El indicador de teclado de la barra abre un menú con el estilo de Muelle,
+- El indicador de teclado de la barra abre un menú con el estilo de Cenit,
   marca el teclado activo y permite abrir los ajustes de idioma de Windows.
   El cambio se solicita a la ventana donde se escribía, sin simular Win+Espacio.
-- Cambiar el idioma de Muelle actualiza los textos de la barra aunque no
+- Cambiar el idioma de Cenit actualiza los textos de la barra aunque no
   cambien sus datos. Los controles de la barra mantienen el cursor de flecha.
 - Los menús devuelven el foco tras una selección sin imponerse a otra app
   elegida al cerrarlos. La barra permanece visible mientras se usa su
@@ -3768,14 +3768,14 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Unplugging the charger now plays a short mascot reaction above the dock,
   including when unplugging also enables energy saver. It replaces an ongoing
   charging reaction and temporarily reveals an auto-hidden dock.
-- The first interactive installation opens Muelle Settings when it completes.
+- The first interactive installation opens Cenit Settings when it completes.
 
 ### Español
 
 - Al desconectar el cargador, la mascota también aparece sobre el dock,
   incluso si se activa el ahorro de energía a la vez. Sustituye la reacción
   de carga si todavía está en curso y muestra temporalmente el dock oculto.
-- La primera instalación interactiva abre Ajustes de Muelle al terminar.
+- La primera instalación interactiva abre Ajustes de Cenit al terminar.
 
 ## [0.1.11]
 
@@ -3801,7 +3801,7 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Energy-saver notifications now update the dock and menu bar directly from
   the state sent by Windows. Standard and high-savings modes both disable
   glass, and turning the saver off restores the transparency preference.
-- Muelle uses an interactive logon task to avoid Windows' discretionary delay
+- Cenit uses an interactive logon task to avoid Windows' discretionary delay
   of `Run` entries. Windows still controls when the process can start.
   Registration uses the Task Scheduler API with normal priority, battery
   support and a `Run` fallback. Enabled registrations migrate only for the
@@ -3815,7 +3815,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   Search or the text input host), and the dock took it for a full-screen app.
   Hidden and cloaked windows no longer count as full screen.
 - Diagnostics are written off the UI thread through a bounded queue.
-  `%LOCALAPPDATA%\Muelle\muelle.log` and its rotated backup each hold up to
+  `%LOCALAPPDATA%\Cenit\cenit.log` and its rotated backup each hold up to
   256 KB. The log records errors, full-screen transitions and initialization
   time measured from entering the dock initialization routine.
 
@@ -3844,7 +3844,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   superior con el estado enviado por Windows. Tanto el modo estándar como
   el ahorro máximo desactivan el cristal. Al desactivarlos, se recupera la
   preferencia de transparencia del sistema.
-- Muelle usa una tarea de inicio de sesión interactiva para evitar el retraso
+- Cenit usa una tarea de inicio de sesión interactiva para evitar el retraso
   que Windows puede aplicar a las entradas `Run`. Windows sigue decidiendo
   cuándo puede arrancar el proceso. La tarea se registra con la API del
   Programador, prioridad normal, soporte para batería y respaldo mediante
@@ -3859,7 +3859,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   pantalla (Inicio, Búsqueda o el host de entrada de texto), y el dock la
   tomaba por una app a pantalla completa. Las ventanas ocultas ya no cuentan.
 - El registro de diagnóstico se escribe fuera del hilo de la interfaz mediante
-  una cola acotada. `%LOCALAPPDATA%\Muelle\muelle.log` y su copia anterior
+  una cola acotada. `%LOCALAPPDATA%\Cenit\cenit.log` y su copia anterior
   ocupan hasta 256 KB cada uno. Guarda errores, cambios de pantalla completa
   y el tiempo medido desde que comienza la inicialización del dock.
 
@@ -3886,7 +3886,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   as `wscript.exe "script.vbs"`, a browser profile or a web app, opened the
   program alone. They now open through their shortcut, exactly as from
   Explorer or the taskbar, and show the shortcut's name and icon. A shortcut
-  dropped on the dock is kept in `%APPDATA%\Muelle\Pins`, so the pin survives
+  dropped on the dock is kept in `%APPDATA%\Cenit\Pins`, so the pin survives
   deleting the original; shortcuts to scripts or documents can be pinned too.
 - Dragging a file over the dock reads a dropped shortcut once, not on every
   mouse move.
@@ -3915,7 +3915,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   app web, abrían solo el programa. Ahora se abren a través de su acceso
   directo, igual que desde el Explorador o la barra de tareas, y muestran su
   nombre e icono. Un acceso directo soltado en el dock se guarda en
-  `%APPDATA%\Muelle\Pins`, así que la app fijada sigue funcionando aunque se
+  `%APPDATA%\Cenit\Pins`, así que la app fijada sigue funcionando aunque se
   borre el original; también se pueden fijar accesos a scripts o documentos.
 - Al arrastrar un archivo sobre el dock, un acceso directo se lee una sola vez,
   no en cada movimiento del ratón.
@@ -3930,18 +3930,18 @@ copia la sección de la versión que se publica a la release de GitHub.
   Windows then places it behind the active window.
 - GitHub Copilot usage was removed from the menu bar island. Its sign-in is
   only stored encrypted, and decrypting another app's secrets is what made
-  antivirus programs flag Muelle; Muelle no longer reads the Windows
+  antivirus programs flag Cenit; Cenit no longer reads the Windows
   Credential Manager either.
-- Fixed: some antivirus programs flagged Muelle 0.1.6–0.1.8 as a trojan and
+- Fixed: some antivirus programs flagged Cenit 0.1.6–0.1.8 as a trojan and
   deleted it, often right after updating. Two things looked like malware: to
-  show GitHub Copilot and Cursor usage, Muelle decrypted VS Code's stored
+  show GitHub Copilot and Cursor usage, Cenit decrypted VS Code's stored
   secrets and read Cursor's database (what password stealers do), and since
   0.1.7 it set itself up to start with Windows by running `schtasks.exe`
-  hidden. Muelle no longer does either: it starts from the usual `Run`
+  hidden. Cenit no longer does either: it starts from the usual `Run`
   registry entry (an existing startup task is moved there once), Copilot
   usage comes only from the Copilot CLI sign-in or `GH_TOKEN`/`GITHUB_TOKEN`,
   and Cursor usage was removed. The dock is also 28% smaller.
-- Fixed: after choosing an item in the dock's menu (Muelle Settings, for
+- Fixed: after choosing an item in the dock's menu (Cenit Settings, for
   one), the dock could stay magnified and stop reacting to the pointer.
 - Alt+Tab: the hidden dock shows only for Alt+Tab, no longer for Task View,
   whose virtual desktops it covered at the bottom of the screen; and it no
@@ -3949,9 +3949,9 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Alt+Tab: moving the mouse or clicking an empty spot no longer stops the
   dock's magnifier from following the selection, and closing a window from
   the switcher keeps it on the right app. Only the arrow keys, which move the
-  selection in ways Muelle cannot see, make it step aside.
+  selection in ways Cenit cannot see, make it step aside.
 - Automatic updates: once a day, a couple of minutes after you turn on the
-  computer (or every 24 hours if it stays on), Muelle installs new versions by
+  computer (or every 24 hours if it stays on), Cenit installs new versions by
   itself; the dock restarts in a moment. Never while an app is full screen. It can be turned off in Settings → System → "Install
   updates automatically". The dock itself still never uses the network.
 - Windows 10: the menu bar no longer shows a Widgets button, which Windows
@@ -3968,29 +3968,29 @@ copia la sección de la versión que se publica a la release de GitHub.
   antes el foco, y Windows la coloca entonces detrás de la ventana activa.
 - Se quitó el uso de GitHub Copilot de la isla de la barra superior. Su sesión
   solo se guarda cifrada, y descifrar los secretos de otra app es lo que hacía
-  que los antivirus marcaran Muelle; Muelle tampoco lee ya el Administrador de
+  que los antivirus marcaran Cenit; Cenit tampoco lee ya el Administrador de
   credenciales de Windows.
-- Corregido: algunos antivirus marcaban Muelle 0.1.6–0.1.8 como troyano y lo
+- Corregido: algunos antivirus marcaban Cenit 0.1.6–0.1.8 como troyano y lo
   borraban, a menudo justo al actualizar. Dos cosas parecían malware: para
-  mostrar el uso de GitHub Copilot y Cursor, Muelle descifraba los secretos
+  mostrar el uso de GitHub Copilot y Cursor, Cenit descifraba los secretos
   guardados de VS Code y leía la base de datos de Cursor (lo que hacen los
   ladrones de contraseñas), y desde la 0.1.7 se configuraba para iniciar con
-  Windows ejecutando `schtasks.exe` oculto. Muelle ya no hace ninguna de las
+  Windows ejecutando `schtasks.exe` oculto. Cenit ya no hace ninguna de las
   dos: arranca desde la entrada habitual `Run` del registro (una tarea de
   inicio existente se traslada ahí una vez), el uso de Copilot sale solo de la
   sesión de Copilot CLI o de `GH_TOKEN`/`GITHUB_TOKEN`, y se quitó el uso de
   Cursor. Además, el dock ocupa un 28 % menos.
 - Corregido: tras elegir una opción del menú del dock (por ejemplo, Ajustes
-  de Muelle), el dock podía quedarse ampliado y dejar de responder al puntero.
+  de Cenit), el dock podía quedarse ampliado y dejar de responder al puntero.
 - Alt+Tab: el dock oculto aparece solo con Alt+Tab, ya no con la Vista de
   tareas, cuyos escritorios virtuales tapaba abajo; y ya no parpadea un
   momento después de cancelar Alt+Tab con Esc.
 - Alt+Tab: mover el ratón o hacer clic en un hueco ya no impide que la lupa
   del dock siga la selección, y cerrar una ventana desde el selector la
   mantiene en la app correcta. Solo las flechas, que mueven la selección de
-  formas que Muelle no ve, hacen que se aparte.
+  formas que Cenit no ve, hacen que se aparte.
 - Actualizaciones automáticas: una vez al día, un par de minutos después de
-  encender el ordenador (o cada 24 horas si sigue encendido), Muelle instala
+  encender el ordenador (o cada 24 horas si sigue encendido), Cenit instala
   las versiones nuevas por sí solo; el dock se reinicia en un momento. Nunca
   con una app a pantalla completa. Se puede desactivar en Ajustes →
   Sistema → «Instalar actualizaciones automáticamente». El dock en sí sigue
@@ -4097,9 +4097,9 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
-- Faster startup: Muelle now uses a Windows sign-in task instead of the Run
+- Faster startup: Cenit now uses a Windows sign-in task instead of the Run
   key, and keeps the taskbar hidden when Windows shuts down or restarts.
-- Taskbar pins stay in sync with the dock, including changes made while Muelle
+- Taskbar pins stay in sync with the dock, including changes made while Cenit
   is closed. Imported pins keep their order and include Store apps; removed
   apps no longer remain as broken dock icons.
 - The dock menu can import apps pinned to the Windows taskbar. Unchecking
@@ -4115,11 +4115,11 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### Español
 
-- Inicio más rápido: Muelle ahora usa una tarea de Windows al iniciar sesión
+- Inicio más rápido: Cenit ahora usa una tarea de Windows al iniciar sesión
   en lugar de la clave Run y mantiene oculta la barra de tareas al apagar o
   reiniciar Windows.
 - Las apps fijadas en la barra de tareas se sincronizan con el dock, incluso
-  si el cambio ocurre mientras Muelle está cerrado. Las apps importadas
+  si el cambio ocurre mientras Cenit está cerrado. Las apps importadas
   conservan su orden e incluyen las de la Store; las desinstaladas ya no quedan
   como iconos rotos.
 - El menú del dock permite importar las apps fijadas en la barra de tareas.
@@ -4151,7 +4151,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   thumbnails on the right side of the dock remain available as an option.
 - The active-app click option was removed: clicking the app in front minimizes
   it, as on the Windows taskbar.
-- The dock's Muelle icon is sharper, and the Start button uses the Windows
+- The dock's Cenit icon is sharper, and the Start button uses the Windows
   logo.
 - Settings can turn off automatic update checks. The website adds privacy and
   code-signing policy pages.
@@ -4173,7 +4173,7 @@ copia la sección de la versión que se publica a la release de GitHub.
   dock. Las miniaturas en vivo a la derecha siguen disponibles como opción.
 - Se quitó la opción de clic en la app activa: al hacer clic en la app que está
   delante, se minimiza, como en la barra de Windows.
-- El icono de Muelle se ve más nítido en el dock y el botón Inicio usa el logo
+- El icono de Cenit se ve más nítido en el dock y el botón Inicio usa el logo
   de Windows.
 - Ajustes permite desactivar la búsqueda automática de actualizaciones. La web
   incorpora páginas de privacidad y firma de código.

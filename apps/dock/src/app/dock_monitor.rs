@@ -6,9 +6,9 @@
 //! fullscreen drops the `Sampler` and kills the timer for 0 % idle cost.
 
 use anyhow::Result;
-use muelle_config::DockWidget;
-use muelle_core::frame::DockEdge;
-use muelle_shell::monitor::Sampler;
+use cenit_config::DockWidget;
+use cenit_core::frame::DockEdge;
+use cenit_shell::monitor::Sampler;
 use windows::Win32::{
     Foundation::{HWND, POINT},
     UI::WindowsAndMessaging::{KillTimer, SetTimer},
@@ -101,7 +101,7 @@ impl App {
             revision: self.dock_monitor.revision,
             language: strings::language(),
             temperature_unit: self.config.weather_temperature_unit,
-            style: muelle_config::WeatherStyle::Glass,
+            style: cenit_config::WeatherStyle::Glass,
         };
         if key.visible_bounds().is_none() {
             self.suspend_dock_monitor();
@@ -122,7 +122,7 @@ impl App {
             if let Err(error) = card.reposition(key) {
                 self.suspend_dock_monitor();
                 crate::recovery::graphics_error(&error);
-                muelle_shell::log::line(&format!("posición monitor del dock: {error:#}"));
+                cenit_shell::log::line(&format!("posición monitor del dock: {error:#}"));
             }
             return;
         }
@@ -137,7 +137,7 @@ impl App {
         if let Err(error) = result {
             self.suspend_dock_monitor();
             crate::recovery::graphics_error(&error);
-            muelle_shell::log::line(&format!("tarjeta monitor del dock: {error:#}"));
+            cenit_shell::log::line(&format!("tarjeta monitor del dock: {error:#}"));
             return;
         }
         self.queue_weather_graphics_trim();
@@ -289,8 +289,8 @@ impl App {
                 point,
             }),
             CMD_HIDE => {
-                muelle_config::update_preferences(
-                    &muelle_config::default_path(),
+                cenit_config::update_preferences(
+                    &cenit_config::default_path(),
                     serde_json::Map::from_iter([("dockSystemMonitor".to_owned(), false.into())]),
                 )?;
                 self.config.dock_system_monitor = false;

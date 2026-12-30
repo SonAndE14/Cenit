@@ -4,7 +4,7 @@
 
 use std::{fs::File, io::Read, path::Path, sync::Arc};
 
-use muelle_shell::{icons::IconImage, imagery};
+use cenit_shell::{icons::IconImage, imagery};
 
 const MAX_TAG_READ: usize = 128 * 1024;
 const MAX_COVER_READ: usize = 2 * 1024 * 1024;

@@ -2,8 +2,8 @@
 use super::text;
 use crate::gfx::WeatherGlyph;
 use anyhow::Result;
-use muelle_config::Language;
-use muelle_weather::Forecast;
+use cenit_config::Language;
+use cenit_weather::Forecast;
 use windows::{
     Foundation::DateTime, Globalization::DateTimeFormatting::DateTimeFormatter, core::HSTRING,
 };
@@ -11,7 +11,7 @@ use windows_collections::IIterable;
 
 #[derive(Default)]
 pub struct Status {
-    pub temperature_unit: muelle_config::WeatherTemperatureUnit,
+    pub temperature_unit: cenit_config::WeatherTemperatureUnit,
     pub stale: bool,
     pub has_location: bool,
     pub failed: bool,
@@ -370,9 +370,9 @@ mod tests {
     #[test]
     fn fahrenheit_converts_every_temperature_without_changing_cached_data_or_other_units()
     -> Result<()> {
-        use muelle_config::WeatherTemperatureUnit::{Celsius, Fahrenheit};
-        let mut forecast = muelle_weather::decode(include_bytes!(
-            "../../../../../crates/muelle-weather/tests/forecast.json"
+        use cenit_config::WeatherTemperatureUnit::{Celsius, Fahrenheit};
+        let mut forecast = cenit_weather::decode(include_bytes!(
+            "../../../../../crates/cenit-weather/tests/forecast.json"
         ))?;
         forecast.current.temperature_c = 20.3;
         forecast.current.feels_like_c = Some(-40.0);
@@ -464,8 +464,8 @@ mod tests {
     }
     #[test]
     fn backup_without_today_extrema_still_opens_on_current_conditions() -> Result<()> {
-        let mut forecast = muelle_weather::decode(include_bytes!(
-            "../../../../../crates/muelle-weather/tests/forecast.json"
+        let mut forecast = cenit_weather::decode(include_bytes!(
+            "../../../../../crates/cenit-weather/tests/forecast.json"
         ))?;
         let now = forecast.current.time;
         forecast.days.remove(0);
@@ -489,9 +489,9 @@ mod tests {
     }
     #[test]
     fn current_and_selected_hours_never_take_the_daily_weather_code() -> Result<()> {
-        use muelle_weather::Condition;
-        let mut forecast = muelle_weather::decode(include_bytes!(
-            "../../../../../crates/muelle-weather/tests/forecast.json"
+        use cenit_weather::Condition;
+        let mut forecast = cenit_weather::decode(include_bytes!(
+            "../../../../../crates/cenit-weather/tests/forecast.json"
         ))?;
         let now = forecast.current.time;
         forecast.current.condition = Condition::Clear;
@@ -558,19 +558,19 @@ mod tests {
     }
     #[test]
     fn day_selection_updates_details_pages_and_never_reuses_current_values() -> Result<()> {
-        let mut forecast = muelle_weather::decode(include_bytes!(
-            "../../../../../crates/muelle-weather/tests/forecast.json"
+        let mut forecast = cenit_weather::decode(include_bytes!(
+            "../../../../../crates/cenit-weather/tests/forecast.json"
         ))?;
         let selected = forecast.days[1].time;
         forecast.days[1].wind_max_kmh = Some(25.0);
         forecast.days[1].precipitation_percent = Some(65);
         forecast.hours = (0..24)
-            .map(|hour| muelle_weather::Hour {
+            .map(|hour| cenit_weather::Hour {
                 time: selected + hour * 3600,
                 temperature_c: hour as f32,
                 feels_like_c: Some(hour as f32 - 1.0),
                 wind_kmh: Some(hour as f32 + 3.0),
-                condition: muelle_weather::Condition::Rain,
+                condition: cenit_weather::Condition::Rain,
                 precipitation_percent: Some(hour as u8),
                 is_day: Some((6..18).contains(&hour)),
             })
@@ -639,8 +639,8 @@ mod tests {
     }
     #[test]
     fn presentation_is_bounded_omits_past_hours_and_marks_old_data() -> Result<()> {
-        let forecast = muelle_weather::decode(include_bytes!(
-            "../../../../../crates/muelle-weather/tests/forecast.json"
+        let forecast = cenit_weather::decode(include_bytes!(
+            "../../../../../crates/cenit-weather/tests/forecast.json"
         ))?;
         let now = forecast.current.time;
         let data = Data::new(

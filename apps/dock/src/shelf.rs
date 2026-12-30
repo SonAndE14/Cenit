@@ -1,7 +1,7 @@
 //! The shelf: copies of files dropped on the menu bar or on the Dock's card,
 //! kept there to be dragged into another app later.
 //!
-//! Each copy lives in `%LOCALAPPDATA%\Muelle\Shelf\<id>\`, under its own
+//! Each copy lives in `%LOCALAPPDATA%\Cenit\Shelf\<id>\`, under its own
 //! name, so a file dragged out keeps it. The copies are deleted when they are
 //! removed, when the shelf is turned off and when the dock quits; a dock that
 //! crashed deletes what was left when it starts again (`reset`).
@@ -19,7 +19,7 @@ use std::{
     thread,
 };
 
-use muelle_shell::icons::IconImage;
+use cenit_shell::icons::IconImage;
 use windows::Win32::{
     Foundation::{HWND, LPARAM, WPARAM},
     System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx, CoUninitialize},
@@ -110,7 +110,7 @@ fn state() -> MutexGuard<'static, State> {
 }
 
 fn root() -> Option<PathBuf> {
-    Some(PathBuf::from(env::var_os("LOCALAPPDATA")?).join("Muelle\\Shelf"))
+    Some(PathBuf::from(env::var_os("LOCALAPPDATA")?).join("Cenit\\Shelf"))
 }
 
 /// Who shows the shelf.
@@ -269,10 +269,10 @@ pub fn add(paths: Vec<String>) {
     if !jobs.is_empty() {
         let ids: Vec<u64> = jobs.iter().map(|job| job.id).collect();
         let spawned = thread::Builder::new()
-            .name("muelle-shelf".into())
+            .name("cenit-shelf".into())
             .spawn(move || copy_all(jobs));
         if let Err(error) = spawned {
-            muelle_shell::log::line(&format!("estantería: no se pudo copiar: {error}"));
+            cenit_shell::log::line(&format!("estantería: no se pudo copiar: {error}"));
             let mut state = state();
             state.entries.retain(|entry| !ids.contains(&entry.item.id));
             state.skipped = Some(Skipped::Failed);
@@ -292,15 +292,13 @@ fn copy_all(jobs: Vec<Job>) {
             .map_or(Ok(()), fs::create_dir_all)
             .and_then(|()| fs::copy(&job.source, &job.target));
         if let Err(error) = &copied {
-            muelle_shell::log::line(&format!(
+            cenit_shell::log::line(&format!(
                 "estantería: no se pudo copiar `{}`: {error}",
                 job.source.display()
             ));
         }
         let thumbnail = (copied.is_ok() && com.is_ok())
-            .then(|| {
-                muelle_shell::icons::thumbnail(&job.target.to_string_lossy(), THUMBNAIL_PIXELS)
-            })
+            .then(|| cenit_shell::icons::thumbnail(&job.target.to_string_lossy(), THUMBNAIL_PIXELS))
             .flatten()
             .map(|image| Thumbnail(Arc::new(image)));
         let stale = {
@@ -405,8 +403,8 @@ pub fn drag_out(id: u64) {
         return;
     };
     DRAGGING.store(true, Ordering::Relaxed);
-    if let Err(error) = muelle_shell::folder::drag_copy(&path.to_string_lossy()) {
-        muelle_shell::log::line(&format!(
+    if let Err(error) = cenit_shell::folder::drag_copy(&path.to_string_lossy()) {
+        cenit_shell::log::line(&format!(
             "estantería: arrastrar `{}`: {error}",
             path.display()
         ));

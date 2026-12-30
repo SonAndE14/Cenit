@@ -304,7 +304,7 @@ export function App() {
         setConfig(loaded);
         autostartConfirmed.current = starts;
         setAutostartState(starts);
-        // The only network access in Muelle, and the user can turn it off.
+        // The only network access in Cenit, and the user can turn it off.
         if (!loaded.checkUpdates) {
           setUpdateState({ kind: "off" });
           return;
@@ -364,7 +364,7 @@ export function App() {
         if (alive) readTarget();
         return () => {};
       });
-    // "Use in Muelle" on the site: it is shown first, and used if they want.
+    // "Use in Cenit" on the site: it is shown first, and used if they want.
     const readMascotLink = () => {
       void linkedMascot()
         .then((link) => {
@@ -860,7 +860,7 @@ export function App() {
             </p>
           ) : null}
           <div className="sidebar-version">
-            <span>Muelle</span>
+            <span>Cenit</span>
             <span>{version ? `v${version}` : ""}</span>
           </div>
         </footer>

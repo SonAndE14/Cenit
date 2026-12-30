@@ -3,14 +3,14 @@
   "bundle": {
     "active": true,
     "targets": ["nsis"],
-    "publisher": "Muelle",
-    "copyright": "Copyright (c) 2026 Muelle contributors",
-    "homepage": "https://github.com/crafter-station/Muelle",
+    "publisher": "Cenit",
+    "copyright": "Copyright (c) 2026 Cenit contributors",
+    "homepage": "https://github.com/SonAndE14/Cenit",
     "shortDescription": "Dock estilo macOS para Windows",
     "category": "Utility",
-    "externalBin": ["binaries/muelle"],
+    "externalBin": ["binaries/cenit"],
     "resources": {
-      "binaries/muelle_hook.dll": "muelle_hook.dll"
+      "binaries/cenit_hook.dll": "cenit_hook.dll"
     },
     "windows": {
       "nsis": {
