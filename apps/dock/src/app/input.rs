@@ -427,13 +427,9 @@ impl App {
             && self.show_windows_on_click(&id)
         {
             None
-        } else if self
-            .flights
-            .iter()
-            .any(|flight| !flight.is_settling() && windows.contains(&flight.hwnd))
-        {
-            // Ignore rapid repeated clicks while this window's genie flight is
-            // still in motion so it does not abort mid-air and flash.
+        } else if self.reverse_flight(&windows) {
+            // A rapid repeated click turns this window's genie around instead
+            // of waiting for it to land and then restoring without a flight.
             None
         } else if group_is_foreground(&windows, tracker::foreground_window()) {
             match cycle_target(&windows, self.config.click_shows_windows) {

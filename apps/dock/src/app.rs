@@ -1076,7 +1076,7 @@ pub(crate) struct App {
     /// Genie animations in progress.
     flights: Vec<Flight>,
     /// What the windows minimized with the genie looked like, oldest first.
-    snapshots: Vec<(isize, Snapshot)>,
+    snapshots: Vec<(isize, std::sync::Arc<Snapshot>)>,
     menubar: Option<MenuBar>,
     /// Alternative top bar: the island, mutually exclusive with `menubar`.
     island_bar: Option<cenit_island::IslandBar>,

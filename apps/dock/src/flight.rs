@@ -350,7 +350,14 @@ enum Phase {
         commit_deadline: Instant,
     },
     Flying {
+        /// Start of this segment (take-off or the last reversal).
         start: Instant,
+        /// Genie progress at `start` (0 = window, 1 = dock slot).
+        from: f32,
+        /// Genie progress at the end of this segment.
+        to: f32,
+        /// Duration of this segment, proportional to its distance.
+        duration: Duration,
         /// Kept alive: the strips' animations read it.
         _drive: CompositionPropertySet,
     },
@@ -392,6 +399,9 @@ pub struct Flight {
     /// A restore's full-resolution copy, unpacked on a worker while it flies,
     /// for its last frame.
     unpacking: Option<Receiver<Option<IconImage>>>,
+    /// Snapshot a restore is flying from, kept so it can fly back into the
+    /// dock and still leave a snapshot for the next restore.
+    snapshot: Option<Arc<Snapshot>>,
 }
 
 unsafe extern "system" fn overlay_proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LRESULT {
@@ -572,29 +582,28 @@ fn cut(
 }
 
 /// Hands the flight to the compositor: every strip follows `genie` for the
-/// flight's duration, into the slot or (`reverse`) out of it.
+/// flight's duration, into the slot or out of it.
 ///
 /// The expressions are `Genie::frame` written for the compositor: a strip's
 /// top is its resting row plus `shift`, its bottom stops at the slot, and its
 /// sides follow the cosine funnel scaled by `bend`.
 /// Ties every strip to two shared values, `bend` and `shift`, set to the
-/// first frame of the flight (the window, or the slot when `reverse`); the
-/// strips stay still until [`launch`] animates those values.
+/// given genie progress (`0` = window, `1` = slot); the strips stay still
+/// until [`launch_segment`] animates those values.
 fn bind(
     gfx: &Gfx,
     genie: &Genie,
     pieces: &[Piece],
     image: (f32, f32),
-    reverse: bool,
+    initial: f32,
 ) -> Result<CompositionPropertySet> {
     let compositor = &gfx.compositor;
     let (window, slot) = (genie.window, genie.slot);
     let travel = (slot.bottom - window.top).max(0.0);
-    let at = |progress: f32| if reverse { 1.0 - progress } else { progress };
 
     let drive = compositor.CreatePropertySet()?;
-    drive.InsertScalar(h!("bend"), Genie::bend(at(0.0)))?;
-    drive.InsertScalar(h!("shift"), Genie::slide(at(0.0)) * travel)?;
+    drive.InsertScalar(h!("bend"), Genie::bend(initial))?;
+    drive.InsertScalar(h!("shift"), Genie::slide(initial) * travel)?;
 
     // How far along the funnel the middle of the strip is, eased by a cosine.
     let curve = format!(
@@ -637,30 +646,33 @@ fn bind(
     Ok(drive)
 }
 
-/// Starts the flight bound by [`bind`]: the compositor animates `bend` and
-/// `shift` for `seconds` at the display's refresh rate.
-fn launch(
+/// Starts (or turns around) the flight bound by [`bind`]: the compositor
+/// animates `bend` and `shift` from `from` to `to` genie progress over
+/// `|to - from| * seconds` at the display's refresh rate. Reversing at the
+/// current progress keeps the speed continuous instead of restarting.
+fn launch_segment(
     gfx: &Gfx,
     genie: &Genie,
     drive: &CompositionPropertySet,
-    reverse: bool,
+    from: f32,
+    to: f32,
     seconds: f32,
 ) -> Result<()> {
     let compositor = &gfx.compositor;
     let travel = (genie.slot.bottom - genie.window.top).max(0.0);
-    let at = |progress: f32| if reverse { 1.0 - progress } else { progress };
     let linear = compositor.CreateLinearEasingFunction()?;
     let duration = TimeSpan {
-        Duration: (seconds * 1e7) as i64,
+        Duration: (((to - from).abs() * seconds).max(0.016) * 1e7) as i64,
     };
     let animate = |name: &HSTRING, curve: fn(f32) -> f32, amount: f32| -> Result<()> {
         let animation = compositor.CreateScalarKeyFrameAnimation()?;
         animation.SetDuration(duration)?;
         for step in 0..=KEYFRAMES {
-            let progress = step as f32 / KEYFRAMES as f32;
+            let fraction = step as f32 / KEYFRAMES as f32;
+            let progress = from + (to - from) * fraction;
             animation.InsertKeyFrameWithEasingFunction(
-                progress,
-                curve(at(progress)) * amount,
+                fraction,
+                curve(progress) * amount,
                 &linear,
             )?;
         }
@@ -869,7 +881,80 @@ impl Flight {
             captured: None,
             packing: Some(packing),
             unpacking: None,
+            snapshot: None,
         })
+    }
+
+    /// Turns a flight around at its current progress, so a rapid click sends
+    /// the genie back where it came from instead of waiting for it to land.
+    pub fn reverse(&mut self, gfx: &Gfx, now: Instant) {
+        match &self.phase {
+            Phase::Flying {
+                start,
+                from,
+                to,
+                duration,
+                ..
+            } => {
+                let elapsed = now.saturating_duration_since(*start);
+                let fraction = (elapsed.as_secs_f32() / duration.as_secs_f32()).clamp(0.0, 1.0);
+                let progress = from + (to - from) * fraction;
+                // Each click aims for the opposite end of the flight, so any
+                // number of rapid reversals keeps going the right way.
+                let (from, to, duration, restoring) =
+                    reversed_segment(progress, self.restoring, self.seconds);
+                let Phase::Flying { _drive, .. } = &self.phase else {
+                    return;
+                };
+                let drive = _drive.clone();
+                if launch_segment(gfx, &self.genie, &drive, from, to, self.seconds).is_err() {
+                    return;
+                }
+                self.phase = Phase::Flying {
+                    start: now,
+                    from,
+                    to,
+                    duration,
+                    _drive: drive,
+                };
+                // Rapid reversals must not trip the stalled-flight timeout.
+                self.created_at = now;
+                self.restoring = restoring;
+                self.restore_pending = restoring;
+                if self.restoring {
+                    // A minimize captured the foreground before the app
+                    // changed it; a reversed restore belongs to this click.
+                    self.foreground = tracker::foreground_window();
+                }
+            }
+            Phase::Standing { .. } | Phase::Handover { .. } => {
+                // The strips have not left the window's place yet: hand the
+                // real window straight back rather than ignoring the click.
+                let thumbnail = match self.phase {
+                    Phase::Standing { thumbnail, .. } | Phase::Handover { thumbnail, .. } => {
+                        thumbnail
+                    }
+                    _ => unreachable!(),
+                };
+                // SAFETY: `thumbnail` came from DwmRegisterThumbnail and is
+                // released once here (the new phase does not own it).
+                unsafe {
+                    let _ = DwmUnregisterThumbnail(thumbnail);
+                }
+                if let Some(stand) = self.stand.take() {
+                    stand.end();
+                }
+                self.captured = None;
+                self.packing = None;
+                self.snapshot = None;
+                self.created_at = now;
+                self.restore_pending = true;
+                self.phase = Phase::Settling {
+                    until: now + SETTLE,
+                };
+            }
+            Phase::Settling { .. } => {}
+        }
     }
 
     /// Flies a minimized window out of its dock slot (`slot`, a screen
@@ -878,7 +963,7 @@ impl Flight {
     pub fn restore(
         gfx: &Gfx,
         hwnd: isize,
-        snapshot: &Snapshot,
+        snapshot: &Arc<Snapshot>,
         slot: RECT,
         placement: Placement,
         seconds: f32,
@@ -909,9 +994,11 @@ impl Flight {
             .and_then(|()| cut(gfx, &root, image, height))
             .and_then(|pieces| {
                 let _ = gfx.flush_released_drawings();
-                bind(gfx, &genie, &pieces, size, true)
+                bind(gfx, &genie, &pieces, size, 1.0)
             })
-            .and_then(|drive| launch(gfx, &genie, &drive, true, seconds).map(|()| drive));
+            .and_then(|drive| {
+                launch_segment(gfx, &genie, &drive, 1.0, 0.0, seconds).map(|()| drive)
+            });
         let Ok(drive) = drive else {
             // SAFETY: Our own window, destroyed once.
             unsafe {
@@ -935,6 +1022,9 @@ impl Flight {
             aimed: true,
             phase: Phase::Flying {
                 start: Instant::now(),
+                from: 1.0,
+                to: 0.0,
+                duration: segment_duration(1.0, 0.0, seconds),
                 _drive: drive,
             },
             restoring: true,
@@ -942,6 +1032,7 @@ impl Flight {
             captured: None,
             packing: None,
             unpacking: snapshot.sharp.clone().and_then(sharp::unpack_later),
+            snapshot: Some(Arc::clone(snapshot)),
         };
         show_overlay(flight.overlay, behind).ok()?;
         Some(flight)
@@ -1026,7 +1117,7 @@ impl Flight {
                 if let Some(stand) = self.stand.take() {
                     stand.end();
                 }
-                let Ok(()) = launch(gfx, &self.genie, drive, false, self.seconds) else {
+                let Ok(()) = launch_segment(gfx, &self.genie, drive, 0.0, 1.0, self.seconds) else {
                     return false;
                 };
                 let drive = drive.clone();
@@ -1034,14 +1125,18 @@ impl Flight {
                 // the animation.
                 self.phase = Phase::Flying {
                     start: Instant::now(),
+                    from: 0.0,
+                    to: 1.0,
+                    duration: segment_duration(0.0, 1.0, self.seconds),
                     _drive: drive,
                 };
                 true
             }
             // The compositor is flying the strips; only the end is ours.
-            Phase::Flying { start, .. } => {
-                let t = now.saturating_duration_since(*start).as_secs_f32() / self.seconds;
-                if t < 1.0 {
+            Phase::Flying {
+                start, duration, ..
+            } => {
+                if now.saturating_duration_since(*start) < *duration {
                     return true;
                 }
                 if !self.restoring {
@@ -1123,33 +1218,43 @@ impl Flight {
 
     /// The snapshot of a window that has just been minimized, to restore it
     /// with the genie later.
-    pub fn take_snapshot_for_restore(&mut self) -> Option<Snapshot> {
+    pub fn take_snapshot_for_restore(&mut self) -> Option<Arc<Snapshot>> {
+        if let Some(snapshot) = self.snapshot.take() {
+            return Some(snapshot);
+        }
         let edge = self.turn.edge;
         let sharp = self
             .packing
             .take()
             .and_then(|packing| packing.try_recv().ok().flatten());
-        self.captured.take().map(|(image, window)| Snapshot {
-            image,
-            window,
-            edge,
-            sharp,
+        self.captured.take().map(|(image, window)| {
+            Arc::new(Snapshot {
+                image,
+                window,
+                edge,
+                sharp,
+            })
         })
     }
 
     /// Opacity (0..=255) of the dock's own thumbnail for this window: it
     /// fades in as the genie lands, and out as it takes off.
     pub fn landing_opacity(&self, now: Instant) -> u8 {
-        let Phase::Flying { start, .. } = &self.phase else {
+        let Phase::Flying {
+            start,
+            from,
+            to,
+            duration,
+            ..
+        } = &self.phase
+        else {
             return 0;
         };
-        let elapsed = now.saturating_duration_since(*start).as_secs_f32() / self.seconds;
-        let t = if self.restoring {
-            1.0 - elapsed
-        } else {
-            elapsed
-        };
-        (((t - LANDING_START) / (1.0 - LANDING_START)).clamp(0.0, 1.0) * 255.0) as u8
+        let fraction = (now.saturating_duration_since(*start).as_secs_f32()
+            / duration.as_secs_f32())
+        .clamp(0.0, 1.0);
+        let progress = from + (to - from) * fraction;
+        landing_opacity_at(progress)
     }
 
     /// Puts the full-resolution copy over the strips once it is unpacked, at
@@ -1193,7 +1298,7 @@ impl Flight {
     }
 
     /// Cuts the copy of the window (`image`) into stationary `t = 0` strips
-    /// over the stand-in and binds the genie curves, ready for [`launch`].
+    /// over the stand-in and binds the genie curves, ready for [`launch_segment`].
     fn prepare_take_off(
         &mut self,
         gfx: &Gfx,
@@ -1203,7 +1308,7 @@ impl Flight {
         let window = self.source;
         let pieces = cut(gfx, &self.root, &image, image.height)?;
         let size = (image.width as f32, image.height as f32);
-        let drive = bind(gfx, &self.genie, &pieces, size, false)?;
+        let drive = bind(gfx, &self.genie, &pieces, size, 0.0)?;
         let _ = gfx.flush_released_drawings();
         self.captured = Some((restore, window));
         Ok(drive)
@@ -1239,6 +1344,32 @@ fn handover_complete(
         Some(true) => min_elapsed && post_commit_frames >= HANDOVER_POST_COMMIT_FRAMES,
         Some(false) => now >= commit_deadline,
     }
+}
+
+/// Opacity (0..=255) of the dock's own thumbnail at a genie progress.
+fn landing_opacity_at(progress: f32) -> u8 {
+    (((progress - LANDING_START) / (1.0 - LANDING_START)).clamp(0.0, 1.0) * 255.0) as u8
+}
+
+/// Progress the genie aims at when a click reverses its current direction.
+fn reverse_target(restoring: bool) -> f32 {
+    if restoring { 1.0 } else { 0.0 }
+}
+
+/// Duration of a flight segment, proportional to the distance it travels.
+fn segment_duration(from: f32, to: f32, seconds: f32) -> Duration {
+    Duration::from_secs_f32(((to - from).abs() * seconds).max(0.016))
+}
+
+/// The next flying segment when the genie turns around at `progress`.
+fn reversed_segment(progress: f32, restoring: bool, seconds: f32) -> (f32, f32, Duration, bool) {
+    let target = reverse_target(restoring);
+    (
+        progress,
+        target,
+        segment_duration(progress, target, seconds),
+        !restoring,
+    )
 }
 
 fn activation_is_current(
@@ -1662,5 +1793,46 @@ mod native_tests {
             assert!(!unsafe { IsWindow(Some(stand)) }.as_bool());
         }
         Ok(())
+    }
+
+    #[test]
+    fn rapid_reversals_keep_aiming_at_the_opposite_end() {
+        let seconds = 0.5;
+        // A minimize interrupted at 40% heads back to the window in 40% of
+        // the time, and needs the real window restored at the end.
+        let (from, to, duration, restoring) = reversed_segment(0.4, false, seconds);
+        assert_eq!((from, to, restoring), (0.4, 0.0, true));
+        assert_eq!(duration, Duration::from_secs_f32(0.2));
+        // A second click while coming back at 20% heads into the dock.
+        let (from, to, duration, restoring) = reversed_segment(0.2, restoring, seconds);
+        assert_eq!((from, to, restoring), (0.2, 1.0, false));
+        assert_eq!(duration, Duration::from_secs_f32(0.4));
+        // A third click at 70% heads back out again.
+        let (from, to, duration, restoring) = reversed_segment(0.7, restoring, seconds);
+        assert_eq!((from, to, restoring), (0.7, 0.0, true));
+        assert_eq!(duration, Duration::from_secs_f32(0.35));
+    }
+
+    #[test]
+    fn a_reversed_restore_cancels_on_a_foreground_switch_like_any_restore() {
+        // A minimize captured the old foreground; once reversed, its restore
+        // belongs to the click that turned it around.
+        let requested_from = 42;
+        let target = 77;
+        assert!(activation_is_current(false, requested_from, target, 999));
+        assert!(!activation_is_current(true, requested_from, target, 999));
+        assert!(activation_is_current(true, 999, target, 999));
+        assert!(activation_is_current(true, requested_from, target, 0));
+    }
+
+    #[test]
+    fn the_dock_thumbnail_fades_with_the_reversed_progress() {
+        // Past LANDING_START the dock thumbnail is visible, whatever way the
+        // genie is flying; before it, the real window has taken over.
+        assert_eq!(landing_opacity_at(0.0), 0);
+        assert_eq!(landing_opacity_at(LANDING_START), 0);
+        assert_eq!(landing_opacity_at(1.0), 255);
+        assert!(landing_opacity_at(0.5) < landing_opacity_at(0.9));
+        assert!(landing_opacity_at(0.9) < landing_opacity_at(1.0));
     }
 }

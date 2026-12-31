@@ -30,6 +30,16 @@ copia la sección de la versión que se publica a la release de GitHub.
   Datos. Trae cinco accesos directos de IA (ChatGPT, Claude, Gemini, Qwen,
   DeepSeek) y siguen funcionando tus propias IAs y tu reproductor preferido.
 
+## [0.1.62]
+
+### English
+
+- Fixed the Genie animation on rapid repeated clicks: clicking again while the window is flying into or out of the dock now turns the animation around from its current position instead of ignoring the click or skipping the return animation and opening the window normally. Repeated quick clicks always keep reversing until the genie lands, and its dock thumbnail fades in step with the reversal.
+
+### Español
+
+- Corregida la animación del Genio con clics rápidos repetidos: hacer clic de nuevo mientras la ventana vuela hacia o desde el dock ahora invierte la animación desde su posición actual, en lugar de ignorar el clic o saltarse la animación de regreso y abrir la ventana normalmente. Los clics rápidos consecutivos siguen invirtiéndola hasta que el genio aterriza, y la miniatura del dock se desvanece al mismo ritmo.
+
 ## [0.1.61]
 
 ### English

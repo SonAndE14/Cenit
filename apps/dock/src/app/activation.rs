@@ -584,6 +584,10 @@ impl App {
     /// returns with the system's restore animation (the next `sync` turns
     /// them off again).
     pub(crate) fn activating(&mut self, windows: Vec<isize>) -> Option<Outside> {
+        if self.reverse_flight(&windows) {
+            // A rapid click turns the genie around mid-flight.
+            return None;
+        }
         if self.start_restore_flight(&windows) {
             // `tick` restores the window when the genie reaches full size.
             return None;
@@ -595,6 +599,25 @@ impl App {
             }
         }
         Some(Outside::Activate(windows))
+    }
+
+    /// Turns around any genie in motion for `windows`, so repeated quick
+    /// clicks reverse the animation instead of waiting for it to finish and
+    /// then opening the window normally.
+    pub(super) fn reverse_flight(&mut self, windows: &[isize]) -> bool {
+        if !self.config.genie || !animations_enabled() {
+            return false;
+        }
+        let now = Instant::now();
+        let gfx = &self.gfx;
+        let mut found = false;
+        for flight in &mut self.flights {
+            if !flight.is_settling() && windows.contains(&flight.hwnd) {
+                flight.reverse(gfx, now);
+                found = true;
+            }
+        }
+        found
     }
 
     /// Flies out of the dock the window that activating `windows` would
