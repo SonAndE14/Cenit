@@ -346,25 +346,29 @@ jobs:
         run: |
           $nsis = 'target/release/bundle/nsis'
           $setup = "Cenit_${env:VERSION}_x64-setup.exe"
-          $signature = Get-Content "$nsis/$setup.sig" -Raw
-          $repo = "https://github.com/$env:GITHUB_REPOSITORY"
-          $manifest = [ordered]@{
-            version   = $env:VERSION
-            notes     = "$repo/releases/tag/$env:GITHUB_REF_NAME"
-            pub_date  = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
-            platforms = [ordered]@{
-              'windows-x86_64' = [ordered]@{
-                signature = $signature.Trim()
-                url       = "$repo/releases/download/$env:GITHUB_REF_NAME/$setup"
-              }
-            }
-          }
+          $signaturePath = "$nsis/$setup.sig"
           New-Item -ItemType Directory -Force upload | Out-Null
-          $manifest | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8NoBOM upload/latest.json
           Copy-Item "$nsis/$setup" upload/
-          Copy-Item "$nsis/$setup.sig" upload/
           Copy-Item "$nsis/$setup" upload/Cenit-Setup.exe
           Copy-Item sbom/sbom.cdx.json "upload/Cenit_${env:VERSION}_sbom.cdx.json"
+          # Unsigned lane has no updater key, so no .sig or latest.json.
+          if (Test-Path -LiteralPath $signaturePath) {
+            $signature = Get-Content $signaturePath -Raw
+            $repo = "https://github.com/$env:GITHUB_REPOSITORY"
+            $manifest = [ordered]@{
+              version   = $env:VERSION
+              notes     = "$repo/releases/tag/$env:GITHUB_REF_NAME"
+              pub_date  = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+              platforms = [ordered]@{
+                'windows-x86_64' = [ordered]@{
+                  signature = $signature.Trim()
+                  url       = "$repo/releases/download/$env:GITHUB_REF_NAME/$setup"
+                }
+              }
+            }
+            $manifest | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8NoBOM upload/latest.json
+            Copy-Item $signaturePath upload/
+          }
 
           # The release text is this version's section of CHANGELOG.md (English
           # and Spanish), between its heading and the next one.
@@ -398,5 +402,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create $env:GITHUB_REF_NAME (Get-ChildItem upload).FullName `
-            --draft --notes-file notes.md --title "Cenit $env:GITHUB_REF_NAME"
+          $files = (Get-ChildItem upload).FullName
+          $existing = gh release view $env:GITHUB_REF_NAME --json id --jq .id 2>$null
+          if ($LASTEXITCODE -eq 0 -and $existing) {
+            gh release upload $env:GITHUB_REF_NAME $files --clobber
+          } elseif ($env:SIGNING_MODE -eq 'Unsigned') {
+            gh release create $env:GITHUB_REF_NAME $files `
+              --notes-file notes.md --title "Cenit $env:GITHUB_REF_NAME"
+          } else {
+            gh release create $env:GITHUB_REF_NAME $files `
+              --draft --notes-file notes.md --title "Cenit $env:GITHUB_REF_NAME"
+          }
