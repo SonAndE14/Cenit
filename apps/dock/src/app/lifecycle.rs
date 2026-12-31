@@ -59,7 +59,7 @@ use crate::{assets::Visuals, drop::DropTarget, gfx::Gfx, strings, thumbnails::Th
 use super::{
     APP, APPBAR_CALLBACK, ASSETS_READY, App, BIN_CHANGED, CLOAK_HOOK, CONFIG_CHANGED, DROP_WINDOW,
     FOREGROUND_HOOK, GUARD_READY_WAIT, HOVER_OMEGA, LAST_FRONT, LAUNCH_BOUNCE_LIMIT, LOCATION_HOOK,
-    MAIN_WINDOW, MAX_SNAPSHOTS, MENU_BAR_START, MINIMIZE_HOOK, MOVESIZE_HOOK, Outside,
+    MAIN_WINDOW, MENU_BAR_START, MINIMIZE_HOOK, MOVESIZE_HOOK, Outside,
     PINS_CHANGED, PreviewOrder, SHELL_HOOK, SHOW_HOOK, STRIP_HELD, STRIP_MAX_REPAIRS,
     SYNC_DELAY_MS, SYNC_TIMER, TASKBAR_CREATED, TASKBAR_DELAY_MS, TASKBAR_MAX_ATTEMPTS,
     TASKBAR_PREFS_CHANGED, TASKBAR_TAKEN, TASKBAR_TIMER, UPDATE_AFTER_START, UPDATE_EVERY,
@@ -675,15 +675,22 @@ impl App {
         let flying = self.flights.len();
         let gfx = &self.gfx;
         let snapshots = &mut self.snapshots;
-        let mut restore = None;
+        let mut restores = Vec::new();
         let foreground = tracker::foreground_window();
+        let self_restored = self
+            .flights
+            .iter()
+            .any(|flight| flight.hwnd == foreground && !flight.has_pending_restore());
         // The Alt+Tab switcher can briefly have no foreground HWND. Cancel
         // before a deferred restore gets a chance to fight the keyboard.
         let switching = unsafe {
             GetAsyncKeyState(i32::from(VK_MENU.0)) < 0 && GetAsyncKeyState(i32::from(VK_TAB.0)) < 0
         };
         self.flights.retain_mut(|flight| {
-            if switching || !flight.is_current(foreground) {
+            if switching || (!self_restored && !flight.is_current(foreground)) {
+                if let Some(snapshot) = flight.take_cancelled_snapshot() {
+                    super::activation::push_snapshot(snapshots, flight.hwnd, snapshot);
+                }
                 return false;
             }
             let going = flight.step(gfx, now);
@@ -692,13 +699,10 @@ impl App {
                 // back to the real window so apps that reset the attribute
                 // (e.g. Firefox) do not play Windows' restore zoom over genie.
                 cenit_shell::system::set_window_transitions(flight.hwnd, false);
-                restore = Some(flight.hwnd);
+                restores.push(flight.hwnd);
             }
             if !going && let Some(snapshot) = flight.take_snapshot_for_restore() {
-                if snapshots.len() >= MAX_SNAPSHOTS {
-                    snapshots.remove(0);
-                }
-                snapshots.push((flight.hwnd, snapshot));
+                super::activation::push_snapshot(snapshots, flight.hwnd, snapshot);
             }
             going
         });
@@ -725,7 +729,11 @@ impl App {
             elapsed < until
         });
         self.render()?;
-        Ok(restore.map(|hwnd| Outside::Activate(vec![hwnd])))
+        Ok(match restores.len() {
+            0 => None,
+            1 => Some(Outside::Activate(restores)),
+            _ => Some(Outside::ActivateEach(restores)),
+        })
     }
 
     /// Startup's last step, once the dock's first frame is on screen: the

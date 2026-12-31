@@ -35,6 +35,18 @@ use super::{
     window_id, window_of,
 };
 
+pub(super) fn push_snapshot(
+    snapshots: &mut Vec<(isize, std::sync::Arc<crate::flight::Snapshot>)>,
+    hwnd: isize,
+    snapshot: std::sync::Arc<crate::flight::Snapshot>,
+) {
+    snapshots.retain(|(owner, _)| *owner != hwnd);
+    if snapshots.len() >= super::MAX_SNAPSHOTS {
+        snapshots.remove(0);
+    }
+    snapshots.push((hwnd, snapshot));
+}
+
 /// How long a dock that came out for a minimize stays after the genie has
 /// landed, so the window is seen arriving in it.
 const MINIMIZE_PEEK_HOLD: f32 = 0.8;
@@ -401,10 +413,14 @@ impl App {
     /// for the minimize itself (`on_minimize_start`), which can still be
     /// called off.
     pub(super) fn on_pre_minimize(&mut self, hwnd: isize) -> Result<()> {
-        if self.minimized.contains(&hwnd) || !self.windows.iter().any(|window| window.hwnd == hwnd)
+        if !self.windows.iter().any(|window| window.hwnd == hwnd)
+            || unsafe { IsIconic(HWND(hwnd as *mut _)).as_bool() }
         {
             return Ok(());
         }
+        // A window restored outside a sync batch can still be listed in
+        // `self.minimized`; clear the stale entry so the minimize still flies.
+        self.minimized.retain(|&id| id != hwnd);
         self.show_stand_ins(&[hwnd]);
         if self.flights.iter().any(|flight| flight.hwnd == hwnd) {
             // SAFETY: Waits for the next composition; returns at once on error.
@@ -417,8 +433,12 @@ impl App {
 
     /// A window starts minimizing: put it in the dock right away and fly it there.
     pub(super) fn on_minimize_start(&mut self, hwnd: isize) -> Result<()> {
-        if self.minimized.contains(&hwnd) || !self.windows.iter().any(|window| window.hwnd == hwnd)
-        {
+        let already_minimized = self.minimized.contains(&hwnd)
+            && self
+                .windows
+                .iter()
+                .any(|window| window.hwnd == hwnd && window.minimized);
+        if already_minimized || !self.windows.iter().any(|window| window.hwnd == hwnd) {
             return Ok(());
         }
         // One still noted from its last minimize may be topmost only for that.
@@ -428,7 +448,9 @@ impl App {
         // The window has already vanished (its system transition is off):
         // the stand-in goes up before anything else, or the desktop shows.
         self.show_stand_ins(&[hwnd]);
-        self.minimized.push(hwnd);
+        if !self.minimized.contains(&hwnd) {
+            self.minimized.push(hwnd);
+        }
         // The dock alone: a minimize changes nothing on the menu bar (its
         // app name follows the foreground change), and redrawing the bar
         // here held the genie on its stand-in (issue #120).
@@ -633,20 +655,23 @@ impl App {
     /// restore. `false` if the genie does not apply and the caller must
     /// restore it directly.
     pub(super) fn start_restore_flight(&mut self, windows: &[isize]) -> bool {
-        if !self.config.genie
-            || !animations_enabled()
-            || self.flights.iter().any(|flight| !flight.is_settling())
-        {
+        if !self.config.genie || !animations_enabled() {
             return false;
-        }
-        if !self.flights.is_empty() {
-            self.flights.clear();
         }
         // Activation restores a window only when all of them are minimized,
         // and then only the first.
         let Some(&hwnd) = windows.first() else {
             return false;
         };
+        if self
+            .flights
+            .iter()
+            .any(|flight| flight.hwnd == hwnd && !flight.is_settling())
+        {
+            return false;
+        }
+        self.flights
+            .retain(|flight| !(flight.hwnd == hwnd && flight.is_settling()));
         // The tracker can lag behind a rapid restore/minimize. Never play an
         // old snapshot over a window that is already visible again.
         if !windows.iter().all(|window| unsafe {
@@ -728,13 +753,7 @@ impl App {
 
     pub(super) fn show_stand_ins(&mut self, windows: &[isize]) {
         // Respect "Animation effects" being turned off in Windows settings.
-        // One genie at a time: minimizing everything at once (Win+D) would
-        // otherwise take a screen snapshot per window.
-        if windows.is_empty()
-            || !self.config.genie
-            || !animations_enabled()
-            || self.flights.iter().any(|flight| !flight.is_settling())
-        {
+        if windows.is_empty() || !self.config.genie || !animations_enabled() {
             return;
         }
         let Some(primary_screen) = self.stage.as_ref().map(|stage| stage.key.screen) else {
@@ -748,6 +767,13 @@ impl App {
             power::set_thread_efficiency(false);
         }
         for &hwnd in windows {
+            if self
+                .flights
+                .iter()
+                .any(|flight| flight.hwnd == hwnd && !flight.is_settling())
+            {
+                continue;
+            }
             let last_seen = self.last_rects.get(&hwnd).copied();
             let Some((from, frame)) = tracker::rect_before_minimize(hwnd, last_seen) else {
                 continue;
@@ -774,7 +800,8 @@ impl App {
                 },
                 self.config.genie_speed.seconds(),
             ) {
-                self.flights.retain(|existing| !existing.is_settling());
+                self.flights
+                    .retain(|existing| !(existing.hwnd == hwnd && existing.is_settling()));
                 self.flights.push(flight);
                 self.last_frame = Instant::now();
                 break;
@@ -1082,6 +1109,20 @@ impl App {
             .map(|window| window.hwnd)
             .collect();
         let attention_changed = self.read_windows();
+        let minimized_before = self.minimized.len();
+        let windows = &self.windows;
+        let flights = &self.flights;
+        self.minimized.retain(|hwnd| {
+            windows
+                .iter()
+                .any(|window| window.hwnd == *hwnd && window.minimized)
+                || flights.iter().any(|flight| flight.hwnd == *hwnd)
+        });
+        if self.minimized.len() != minimized_before {
+            let minimized = &self.minimized;
+            self.snapshots.retain(|(hwnd, _)| minimized.contains(hwnd));
+            self.sync_thumbnails();
+        }
         // Windows announces a Store app's window about half a second before
         // showing it: wait for it, or the app would never bounce (issue #341).
         self.pending_created = still_opening(&created, &self.windows, tracker::is_app_frame);
@@ -1225,7 +1266,20 @@ impl App {
             foreground as *mut _,
         )));
         let identity_changed = self.tracker.refresh_browser(foreground);
-        self.flights.retain(|flight| flight.is_current(foreground));
+        let self_restored = self
+            .flights
+            .iter()
+            .any(|flight| flight.hwnd == foreground && !flight.has_pending_restore());
+        if !self_restored {
+            let snapshots = &mut self.snapshots;
+            self.flights.retain_mut(|flight| {
+                let keep = flight.is_current(foreground);
+                if !keep && let Some(snapshot) = flight.take_cancelled_snapshot() {
+                    push_snapshot(snapshots, flight.hwnd, snapshot);
+                }
+                keep
+            });
+        }
         if identity_changed {
             // A late browser/PWA identity changes grouping, not only z-order.
             // Reuse normal roster reconciliation instead of waiting for a new window.
@@ -1235,6 +1289,20 @@ impl App {
         // Refresh their order so the next dock activation selects the actual
         // most recently used window rather than a stale group leader.
         let attention_changed = self.read_windows();
+        let minimized_before = self.minimized.len();
+        let windows = &self.windows;
+        let flights = &self.flights;
+        self.minimized.retain(|hwnd| {
+            windows
+                .iter()
+                .any(|window| window.hwnd == *hwnd && window.minimized)
+                || flights.iter().any(|flight| flight.hwnd == *hwnd)
+        });
+        if self.minimized.len() != minimized_before {
+            let minimized = &self.minimized;
+            self.snapshots.retain(|(hwnd, _)| minimized.contains(hwnd));
+            self.sync_thumbnails();
+        }
         self.calm_window(foreground);
         #[cfg(feature = "recover-browser-z-order")]
         tracker::recover_browser_z_order(&self.windows, foreground);

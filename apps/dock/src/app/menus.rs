@@ -50,6 +50,11 @@ pub(super) fn run_outside(outside: Outside) {
         Outside::ShowDesktop => launcher::show_desktop(),
         Outside::OpenLaunchpad => crate::search_worker::open_launchpad(),
         Outside::Activate(windows) => launcher::activate(&windows),
+        Outside::ActivateEach(windows) => {
+            for hwnd in windows {
+                launcher::activate(&[hwnd]);
+            }
+        }
         Outside::Minimize(windows) => launcher::minimize(&windows),
         Outside::Reveal(path) => submit(ShellAction::Reveal { path }),
         Outside::OpenWith(app, files) => submit(ShellAction::OpenWith { app, files }),

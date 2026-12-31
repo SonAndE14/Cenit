@@ -30,6 +30,38 @@ copia la sección de la versión que se publica a la release de GitHub.
   Datos. Trae cinco accesos directos de IA (ChatGPT, Claude, Gemini, Qwen,
   DeepSeek) y siguen funcionando tus propias IAs y tu reproductor preferido.
 
+## [0.1.65]
+
+### English
+
+- **Genie animation reliability**: Fixed skipped Genie minimize and restore
+  animations during rapid clicks, multi-app switching, and out-of-sync window
+  restores:
+  - Kept `self.minimized` synchronized on foreground changes and checked live
+    `IsIconic` state in `on_pre_minimize` / `on_minimize_start` so a restored
+    window never skips its next minimize Genie (and snapshot).
+  - Allowed concurrent Genie flights for different windows instead of blocking
+    new animations while another window is in flight, and preserved restore
+    snapshots when an in-progress restore is cancelled before completion.
+  - Removed the redundant `on_pre_minimize` call before asynchronous dock
+    minimize requests (`input.rs`) while keeping mid-flight reversal on rapid
+    repeated clicks.
+
+### Español
+
+- **Fiabilidad de la animación Genio**: Se corrigió la omisión aleatoria de la
+  animación Genio al minimizar y abrir desde el dock durante clics rápidos,
+  cambios entre varias apps o restauraciones fuera de sincronía:
+  - Se sincroniza `self.minimized` al cambiar el foco y se verifica el estado
+    real (`IsIconic`) en `on_pre_minimize` / `on_minimize_start` para que una
+    ventana restaurada no pierda su siguiente animación ni su snapshot.
+  - Se permiten vuelos Genio concurrentes para distintas ventanas en lugar de
+    bloquear nuevas animaciones mientras otra sigue volando, y se conservan los
+    snapshots si una restauración se cancela antes de terminar.
+  - Se eliminó la llamada redundante a `on_pre_minimize` previa a minimizar de
+    forma asíncrona desde el dock (`input.rs`), manteniendo la reversión a
+    mitad de vuelo ante clics rápidos repetidos.
+
 ## [0.1.62]
 
 ### English

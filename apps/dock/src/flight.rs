@@ -1209,6 +1209,21 @@ impl Flight {
         matches!(self.phase, Phase::Settling { .. })
     }
 
+    #[must_use]
+    pub fn has_pending_restore(&self) -> bool {
+        self.restore_pending
+    }
+
+    /// Returns the original snapshot if a restore flight was cancelled before
+    /// handing back to the real window, so the next click can still animate.
+    pub fn take_cancelled_snapshot(&mut self) -> Option<Arc<Snapshot>> {
+        if self.restoring && self.restore_pending {
+            self.snapshot.take()
+        } else {
+            None
+        }
+    }
+
     /// `true`, once, when the real window has to be restored: the restore
     /// animation has reached full size, or has ended early.
     pub fn take_restore(&mut self, finished: bool) -> bool {
