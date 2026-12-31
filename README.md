@@ -1,6 +1,5 @@
 <div align="center">
   
-<img width="50%" height="617" alt="Cenit" src="https://github.com/user-attachments/assets/8c715a53-a0df-4780-9dd4-09ce3ccd9043" />
 
 ### A lightweight, macOS-inspired dock for Windows 10 and 11
 
