@@ -84,8 +84,18 @@ try {
             throw "$name must exclude the test lane."
         }
     }
-    if ($workflow -notmatch "- name: Sign the final production installer for the updater\r?\n        if: env.SIGNING_MODE == 'Production'") {
-        throw 'Test lane must never generate an updater signature.'
+    # Cenit signs the updater artifact with its own minisign key on every real
+    # release lane (Authenticode stays unsigned without SignPath); the isolated
+    # Test lane must never produce an updater signature or a release.
+    if ($workflow -notmatch "- name: Sign the final installer for the updater\r?\n        if: env.SIGNING_MODE != 'Test'") {
+        throw 'Every release lane except Test must create the Cenit updater signature.'
+    }
+    if ($workflow -notmatch 'TAURI_SIGNING_PRIVATE_KEY: \$\{\{ secrets\.TAURI_SIGNING_PRIVATE_KEY \}\}' -or
+        $workflow -notmatch 'TAURI_SIGNING_PRIVATE_KEY_PASSWORD: \$\{\{ secrets\.TAURI_SIGNING_PRIVATE_KEY_PASSWORD \}\}') {
+        throw 'The updater signature must use the Cenit-owned signing key secrets.'
+    }
+    if ($workflow -notmatch 'pnpm tauri signer sign --app-version \$env:VERSION') {
+        throw 'The updater signature must cover the released version.'
     }
     Write-Host 'PASS: tests cannot prepare release files, updater signatures or draft releases'
     # A native verification call can wait on Windows UI or certificate services.

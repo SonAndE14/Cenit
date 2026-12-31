@@ -1219,7 +1219,13 @@ impl Flight {
     /// The snapshot of a window that has just been minimized, to restore it
     /// with the genie later.
     pub fn take_snapshot_for_restore(&mut self) -> Option<Arc<Snapshot>> {
-        if let Some(snapshot) = self.snapshot.take() {
+        // A restore flight carries the snapshot it flew out of the dock with.
+        // It goes back into the dock's list only when a click turned that
+        // restore around and the genie lands minimized again; a completed
+        // restore must not leave a stale snapshot behind.
+        if !self.restoring
+            && let Some(snapshot) = self.snapshot.take()
+        {
             return Some(snapshot);
         }
         let edge = self.turn.edge;
