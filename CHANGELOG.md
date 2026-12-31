@@ -34,7 +34,8 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
-Merges the current Muelle improvements into Cenit while keeping Cenit's island
+Cenit 0.1.60 brings shelf automation, Vietnamese, background AI usage, tray
+and click fixes, and reliability improvements, while keeping Cenit's island
 (island as top bar, integrated AI assistants and island shelf) intact.
 
 - **The shelf fills itself**: new screenshots (`Pictures\Screenshots`) and new images
@@ -78,8 +79,10 @@ Merges the current Muelle improvements into Cenit while keeping Cenit's island
 
 ### Español
 
-Integra las mejoras actuales de Muelle en Cenit manteniendo intacta la isla de
-Cenit (isla como barra superior, asistentes de IA integrados y estantería en la isla).
+Cenit 0.1.60 incorpora estantería automática, vietnamita, uso de IA en segundo
+plano, correcciones de bandeja y clics, y mejoras de fiabilidad, manteniendo
+intacta la isla de Cenit (isla como barra superior, asistentes de IA integrados
+y estantería en la isla).
 
 - **La estantería se llena sola**: las capturas nuevas (`Imágenes\Capturas de
   pantalla`) y las imágenes nuevas de Descargas se pueden añadir automáticamente.
