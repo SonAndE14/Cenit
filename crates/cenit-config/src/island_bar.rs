@@ -26,6 +26,7 @@ pub fn island_language_code(language: Language) -> &'static str {
         Language::Ko => "ko",
         Language::Fa => "fa",
         Language::Tr => "tr",
+        Language::Vi => "vi",
         Language::It => "it",
         Language::Auto => "system",
     }
@@ -326,6 +327,7 @@ mod tests {
             (Language::Ko, "ko"),
             (Language::Fa, "fa"),
             (Language::Tr, "tr"),
+            (Language::Vi, "vi"),
         ] {
             assert_eq!(island_language_code(language), code);
         }

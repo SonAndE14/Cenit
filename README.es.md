@@ -76,12 +76,15 @@ superior, reuniendo tus asistentes de IA, la música y la estantería en un solo
   Claude usa la sesión de Code, con respaldo local de Desktop si se verifican
   la cuenta y la organización y la muestra no supera los 20 minutos.
   No se lee la sesión del navegador ni se descifran credenciales de Desktop.
-- App de Ajustes con cambios en vivo y efecto genio configurable. Doce idiomas:
-  español, inglés, francés, alemán, chino simplificado, hindi, árabe, bengalí,
-  portugués, ruso, coreano y persa.
+- App de Ajustes con cambios en vivo y efecto genio configurable. Dieciséis
+  idiomas: español, inglés, francés, alemán, chino simplificado, chino
+  tradicional, hindi, árabe, bengalí, portugués, ruso, coreano, persa, turco,
+  italiano y vietnamita.
 - Una estantería en la isla: suelta archivos sobre la barra superior para
   guardar una copia y arrástralos después a cualquier aplicación. Hasta 512 MB
-  por archivo; se vacía al salir de Cenit.
+  por archivo; se vacía al salir de Cenit. Las capturas y las imágenes nuevas
+  de Descargas se pueden añadir automáticamente (ambas opciones desactivadas
+  por defecto), con un aviso breve en la isla.
   Elige uno en el desplegable o sigue automáticamente el idioma de Windows.
 
 El efecto genio está **activado por defecto** y se puede desactivar en Ajustes →

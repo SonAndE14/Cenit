@@ -9,7 +9,7 @@
 
   Linux support is under development. Read [our letter to Linux users](https://github.com/SonAndE14/Cenit/blob/linux-port/LINUX.md).
 
-  **English** · [Español](README.es.md) · [Français](README.fr.md) · [فارسی](README.fa.md) · [Deutsch](README.de.md)
+  **English** · [Español](README.es.md) · [Français](README.fr.md) · [فارسی](README.fa.md) · [Deutsch](README.de.md) · [Tiếng Việt](README.vi.md)
 
 </div>
 
@@ -108,9 +108,11 @@ assistants, music and shelf together in one place.
   A web-only sign-in is not read.
 - A shelf on the island: drop files on the menu bar to keep a copy, then drag
   them into any app. Up to 512 MB per file; it empties when Cenit quits.
+  New screenshots and new images in Downloads can be added automatically
+  (both options off by default), with a short notice on the island.
 - Separate Settings app with live changes and a configurable Genie animation.
-  Fifteen languages: English, Spanish, French, German, Simplified Chinese, Traditional Chinese, Hindi,
-  Arabic, Bengali, Portuguese, Russian, Korean, Persian, Turkish and Italian. Pick a language or follow Windows automatically.
+  Sixteen languages: English, Spanish, French, German, Simplified Chinese, Traditional Chinese, Hindi,
+  Arabic, Bengali, Portuguese, Russian, Korean, Persian, Turkish, Italian and Vietnamese. Pick a language or follow Windows automatically.
 
 The Genie effect is **on by default** and can be turned off in Settings → Windows.
 While enabled, Cenit temporarily disables Windows window transitions for
