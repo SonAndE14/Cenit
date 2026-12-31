@@ -10,6 +10,7 @@ mod programs;
 mod switching;
 mod tooltip;
 
+pub use flyouts::dismiss_open_panel;
 pub use focus::{PanelFocus, take_focus_from_panel};
 pub use hidden_icons::{
     close_hidden_icons, follow_hidden_icons, hidden_icons_lost_focus, hidden_icons_open,
@@ -117,6 +118,12 @@ fn tap(keys: &[VIRTUAL_KEY]) {
 pub fn open_start_menu_from(anchor: StartAnchor) {
     panels::arm_start(anchor);
     open_start_menu();
+}
+
+/// Moves an already-shown Start window so it clears a bottom dock on its
+/// display (e.g. when opened directly by the Windows key, issue #293).
+pub fn position_open_start(window: HWND, anchor: StartAnchor) {
+    panels::position_open_start(window, anchor);
 }
 
 /// Whether `window` is Start's own window, which Windows shows (uncloaks)

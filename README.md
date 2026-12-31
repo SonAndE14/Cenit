@@ -1,6 +1,6 @@
 <div align="center">
   
-<img width="50%" height="617" alt="77b5777d-673c-4f5a-86d0-add3f9eb9087" src="https://github.com/user-attachments/assets/f35f4e8a-b0e3-404a-9f08-52dc8670ccde" />
+<img width="50%" height="617" alt="Cenit" src="https://github.com/user-attachments/assets/8c715a53-a0df-4780-9dd4-09ce3ccd9043" />
 
 ### A lightweight, macOS-inspired dock for Windows 10 and 11
 
@@ -22,6 +22,16 @@
 | ![GIF showing mascot the Dock and Menu Bar](https://github.com/user-attachments/assets/580b235e-6141-493a-a333-8f2b96f3acca) | ![GIF showing a window minimizing into the Dock with the Genie effect](https://github.com/user-attachments/assets/878503a8-7286-445d-826b-41c18da013bc) |
 | **Dock** | **Example** |
 | ![GIF showing the Dock](https://github.com/user-attachments/assets/124bb072-f94f-45c0-bbf5-9be6dae15068) | ![GIF showing a Example](https://github.com/user-attachments/assets/cc7eb56d-1d88-449e-9f50-741d2a905d90) |
+
+## The island
+
+Cenit's curved island hangs from the menu bar with AI usage limits, music and a
+file shelf. You can also run the island as the top bar itself, bringing your AI
+assistants, music and shelf together in one place.
+
+| AI usage island (illustration) | Island as top bar (illustration) |
+| :---: | :---: |
+| ![Cenit's AI usage island, closed and expanded](assets/island/island-usage.svg) | ![Cenit's island as top bar with AI assistants, music and file shelf](assets/island/island-bar.svg) |
 
 ## Features
 

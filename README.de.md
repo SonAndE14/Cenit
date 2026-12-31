@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="50%" height="617" alt="Cenit" src="https://github.com/user-attachments/assets/f35f4e8a-b0e3-404a-9f08-52dc8670ccde" />
+<img width="50%" height="617" alt="Cenit" src="https://github.com/user-attachments/assets/8c715a53-a0df-4780-9dd4-09ce3ccd9043" />
 
 ### Ein schlankes, von macOS inspiriertes Dock für Windows 10 und 11
 
@@ -20,6 +20,16 @@
 | ![GIF mit Maskottchen, Dock und Menüleiste](https://github.com/user-attachments/assets/580b235e-6141-493a-a333-8f2b96f3acca) | ![GIF eines Fensters, das mit dem Genie-Effekt ins Dock minimiert wird](https://github.com/user-attachments/assets/878503a8-7286-445d-826b-41c18da013bc) |
 | **Vorschau der Bedienung** | **Bedienung im Detail** |
 | ![Dock und Menüleiste werden automatisch ausgeblendet und wieder eingeblendet](https://github.com/user-attachments/assets/60a8f7c0-20fc-429b-977f-d5b4b7d97d88) | ![Fenster wird mit dem Genie-Effekt ins Dock minimiert](https://github.com/user-attachments/assets/fbf21cf6-c1c0-4173-9d68-ae883f0d2a45) |
+
+## Die Insel
+
+Cenits gebogene Insel hängt an der Menüleiste und zeigt KI-Nutzungsgrenzen,
+Musik und eine Ablage für Dateien. Du kannst die Insel auch selbst als obere
+Leiste nutzen, mit KI-Assistenten, Musik und Ablage an einem Ort.
+
+| KI-Nutzungsinfel (Illustration) | Insel als obere Leiste (Illustration) |
+| :---: | :---: |
+| ![Cenits KI-Nutzungsinfel, geschlossen und geöffnet](assets/island/island-usage.svg) | ![Cenits Insel als obere Leiste mit KI-Assistenten, Musik und Ablage](assets/island/island-bar.svg) |
 
 ## Funktionen
 

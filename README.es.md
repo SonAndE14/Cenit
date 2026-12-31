@@ -15,6 +15,16 @@ en desarrollo activo.
 
 <img width="1919" height="1008" alt="Cenit en Windows 11" src="https://github.com/user-attachments/assets/b6c44203-c425-43fb-adf5-e2edd2f02257" />
 
+## La isla
+
+La isla curva de Cenit cuelga de la barra superior con los límites de uso de IA,
+la música y una estantería de archivos. También puedes usar la isla como barra
+superior, reuniendo tus asistentes de IA, la música y la estantería en un solo lugar.
+
+| Isla de uso de IA (ilustración) | Isla como barra superior (ilustración) |
+| :---: | :---: |
+| ![Isla de uso de IA de Cenit, cerrada y abierta](assets/island/island-usage.svg) | ![Isla de Cenit como barra superior con asistentes de IA, música y estantería](assets/island/island-bar.svg) |
+
 ## Funciones
 
 - Dock de cristal con ampliación suave de los iconos bajo el cursor.

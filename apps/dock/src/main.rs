@@ -56,6 +56,7 @@ mod recovery;
 mod scene;
 mod search_worker;
 mod shelf;
+mod shelf_watch;
 mod shell_work;
 mod strings;
 mod thumbnails;
@@ -203,6 +204,9 @@ fn run_dock(recovered: bool) -> Result<()> {
     cenit_shell::desktop_icons::recover();
     cenit_shell::desktop_icons::remember();
     let result = initialize_dock();
+    // An update waits for this exit: the log tells what held it up.
+    let closing = std::time::Instant::now();
+    cenit_shell::log::line("cierre: interfaz terminada");
     if let Err(error) = &result {
         recovery::graphics_error(error);
         cenit_shell::log::line(&format!(
@@ -216,6 +220,10 @@ fn run_dock(recovered: bool) -> Result<()> {
     // the process, and the thread putting them back, end.
     cenit_shell::desktop_icons::finish();
     cenit_shell::desktop_icons::forget();
+    cenit_shell::log::line(&format!(
+        "cierre: escritorio devuelto en {} ms",
+        closing.elapsed().as_millis()
+    ));
     cenit_shell::log::flush();
     result
 }

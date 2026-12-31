@@ -30,6 +30,98 @@ copia la sección de la versión que se publica a la release de GitHub.
   Datos. Trae cinco accesos directos de IA (ChatGPT, Claude, Gemini, Qwen,
   DeepSeek) y siguen funcionando tus propias IAs y tu reproductor preferido.
 
+## [0.1.60]
+
+### English
+
+Merges the current Muelle improvements into Cenit while keeping Cenit's island
+(island as top bar, integrated AI assistants and island shelf) intact.
+
+- **The shelf fills itself**: new screenshots (`Pictures\Screenshots`) and new images
+  in Downloads can be added to the shelf automatically. Both options are off by
+  default. When one arrives, the island shows a short notice with a button that
+  opens the shelf, and the shelf capsule pulses. The newest file appears first, and
+  on a full shelf the oldest auto-added image makes room, never a dropped file.
+- **Vietnamese language** across the Dock, menu bar, Settings, weather, postcards
+  and date formatting; Vietnamese is also documented in `README.vi.md`.
+- **AI usage for background apps**: new *Include background apps* option (off by
+  default) keeps AI usage indicators visible while a supported app runs without
+  an open window.
+- **Save up to 8 custom mascots**: Settings keeps multiple custom mascot designs
+  instead of replacing the previous one. Mascot gallery links scroll straight to
+  the Mascot section.
+- **Windows 10 tray and hidden icons**: the menu bar arrow opens the hidden tray
+  icons at once and under the arrow again; live tray icons keep updating when
+  Windows brings its own taskbar forward.
+- **Clicks beside notices and popups**: apps beside a Claude Code notice, the
+  island or an open menu bar popup receive clicks again. Claude Code notices no
+  longer block the island or the volume, and a new notice waits until your popup
+  closes.
+- **Tray apps and strip repairs**: apps that stay in the notification area keep
+  their dot in the Dock, and a hidden Windows taskbar strip taken back after
+  waking with two displays is noticed and freed.
+- **Drag and drop and Recycle Bin**: a file dragged over the Dock or the menu bar
+  stays visible under the pointer, and the Dock's Recycle Bin shows at once when a
+  desktop file is deleted or the bin is emptied.
+- **Window previews, Genie and desktop icons**: previews no longer flicker between
+  the Dock icon and the screen edge; with Genie a window that used to be maximized
+  no longer stretches on minimize/restore; desktop icons return to their display
+  without mixing places up when an unreadable name is present, and Intelligent mode
+  also keeps them clear with Windows' *Auto arrange icons* off.
+- **Reliability**: a Dock stuck mid-action or growing out of control restarts by
+  itself; a non-responding network driver no longer freezes the system monitor;
+  "Copy diagnostics" includes recent freezes and the failing library in the log;
+  packaged (`shell:AppsFolder`) icons switch with Windows light/dark mode, and
+  Claude Desktop and similar packaged apps get their own Dock icon; Christmas
+  theme also removes the winter frost from the glass; Genie, dock height and
+  Win+1…Win+9 fixes; update and WinGet install improvements.
+
+### Español
+
+Integra las mejoras actuales de Muelle en Cenit manteniendo intacta la isla de
+Cenit (isla como barra superior, asistentes de IA integrados y estantería en la isla).
+
+- **La estantería se llena sola**: las capturas nuevas (`Imágenes\Capturas de
+  pantalla`) y las imágenes nuevas de Descargas se pueden añadir automáticamente.
+  Ambas opciones vienen desactivadas. Al llegar una, la isla lo avisa un momento
+  con un botón que abre la estantería y la cápsula late. El archivo más nuevo
+  aparece primero y, con la estantería llena, deja sitio la imagen más antigua
+  añadida así, nunca un archivo que hayas soltado tú.
+- **Idioma vietnamita** en el Dock, la barra superior, Ajustes, el clima, las
+  postales y el formato de fecha; también se documenta en `README.vi.md`.
+- **Uso de IA en segundo plano**: nueva opción *Incluir apps en segundo plano*
+  (desactivada por defecto) para mantener visibles los indicadores de uso de IA
+  mientras una app compatible sigue ejecutándose sin ventana abierta.
+- **Guarda hasta 8 mascotas personalizadas**: Ajustes conserva varios diseños en
+  lugar de reemplazar el anterior. Los enlaces de la galería de mascotas llevan
+  directo a la sección Mascota.
+- **Bandeja e iconos ocultos en Windows 10**: la flecha de la barra superior abre
+  los iconos ocultos al instante y debajo de ella; los iconos en vivo siguen
+  actualizándose cuando Windows pone delante su propia barra de tareas.
+- **Clics junto a avisos y popups**: las apps junto a un aviso de Claude Code, la
+  isla o un popup abierto vuelven a recibir clics. Los avisos de Claude Code ya
+  no estorban a la isla ni al volumen, y uno nuevo espera a que cierres el panel.
+- **Apps de bandeja y reparación de la franja**: las apps que siguen en el área de
+  notificación conservan su punto en el Dock, y si la barra oculta de Windows
+  recupera su franja al despertar con dos pantallas, Cenit lo detecta y la libera.
+- **Arrastrar y soltar y Papelera**: un archivo arrastrado sobre el Dock o la
+  barra superior sigue visible bajo el puntero, y la Papelera del Dock muestra al
+  momento cuando se tira un archivo del escritorio o se vacía.
+- **Vistas previas, efecto genio e iconos del escritorio**: las vistas previas ya
+  no parpadean entre el icono y el borde de la pantalla; con el genio, una ventana
+  que antes estuvo maximizada ya no se estira al minimizarla o recuperarla; los
+  iconos del escritorio vuelven a su pantalla sin mezclarse aunque haya un nombre
+  ilegible, y el modo Inteligente también los deja libres con *Organizar iconos
+  automáticamente* desactivado.
+- **Fiabilidad**: un Dock atascado a medias o con memoria descontrolada se reinicia
+  solo; un controlador de red que no responde ya no congela el monitor del sistema;
+  «Copiar diagnóstico» incluye los bloqueos recientes y la librería fallida en el
+  registro; los iconos empaquetados (`shell:AppsFolder`) siguen el modo claro y
+  oscuro de Windows, y Claude Desktop y otras apps empaquetadas tienen su propio
+  icono; el tema de Navidad también quita la escarcha invernal del cristal;
+  correcciones del efecto genio, la altura del Dock y Win+1…Win+9; mejoras en la
+  actualización y la instalación con WinGet.
+
 ## [0.1.56]
 
 ### English

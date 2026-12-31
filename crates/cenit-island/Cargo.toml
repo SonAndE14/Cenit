@@ -1,6 +1,6 @@
 [package]
 name = "cenit-island"
-version = "0.1.55"
+version.workspace = true
 edition = "2024"
 
 [dependencies]

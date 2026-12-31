@@ -32,6 +32,7 @@ pub enum Language {
     Ko,
     Fa,
     Tr,
+    Vi,
     It,
     /// Follow the Windows display language. Also what a language added by a
     /// newer version reads as, so the file stays valid for older versions
@@ -155,6 +156,9 @@ pub struct Config {
     pub menu_bar_weather: bool,
     /// Show supported AI providers' plan usage in the menu bar.
     pub ai_usage: bool,
+    /// Keep showing AI usage indicators when a supported app continues running
+    /// in the background without a visible window (issue #473). Off by default.
+    pub ai_usage_background: bool,
     /// Show what is playing (title, controls) in the menu bar. With this and
     /// `ai_usage` off there is no island at all (issue #28).
     pub menu_bar_music: bool,
@@ -243,8 +247,6 @@ pub struct Config {
     /// Which phrase shows: its place in the list, counted on from the hour or
     /// the day while they change by themselves (see the Dock's `quote`).
     pub quote_offset: u8,
-    /// The notch grows into its popup, as one piece.
-    pub menu_bar_island_merged: bool,
     /// The grown notch takes the colour of what is playing, as a solid shape,
     /// instead of the theme's material.
     pub menu_bar_island_cover_tint: bool,
@@ -260,6 +262,12 @@ pub struct Config {
     /// be dragged into another app later. Emptied when the dock quits. Off by
     /// default: it shows nothing until it is enabled and a file is dropped.
     pub menu_bar_shelf: bool,
+    /// New captures saved in `Pictures\Screenshots` go to the shelf by
+    /// themselves. Off by default; only while the shelf takes files.
+    pub shelf_auto_screenshots: bool,
+    /// New images saved in Downloads go to the shelf by themselves. Off by
+    /// default; only while the shelf takes files.
+    pub shelf_auto_downloads: bool,
     /// Opt-in peripheral monitoring. Off means no accessory reader or queries.
     pub accessory_battery: bool,
     /// Weather card; enabled by default.
@@ -326,8 +334,7 @@ pub struct Config {
     pub bounce_on_open: bool,
     /// The soft highlight that sweeps across the Dock's glass. On by default.
     pub dock_shimmer: bool,
-    /// The Santa hat and the snow on the Dock. Without them the frost on its
-    /// glass and the cold mist stay. Off by default.
+    /// The Santa hat, snow, glass frost and mist on the Dock. Off by default.
     pub holiday_theme: bool,
     /// The day, the date and the time on the desktop.
     pub desktop_date: crate::DesktopDate,
@@ -338,9 +345,13 @@ pub struct Config {
     /// Which one: Claude's crab by default, the cat, the fox, the capybara,
     /// the mochi or the girl.
     pub mascot_character: MascotCharacter,
-    /// The mascot the user made with an AI, kept while another one is chosen.
+    /// The active mascot the user made with an AI, kept while another one is chosen.
     #[serde(deserialize_with = "crate::mascot_design::saved")]
     pub mascot_design: Option<MascotDesign>,
+    /// Saved custom mascots so creating or importing another does not overwrite
+    /// earlier ones (issue #441), bounded by `MAX_CUSTOM_MASCOTS`.
+    #[serde(default, deserialize_with = "crate::mascot_design::saved_list")]
+    pub mascot_designs: Vec<MascotDesign>,
     /// Keep a lively companion on the visible Dock between events, visiting
     /// the menu bar now and then. On by default; does not prevent automatic
     /// hiding or animate in energy saver.
@@ -392,6 +403,17 @@ impl Config {
     #[must_use]
     pub fn shelf(&self) -> bool {
         (self.menu_bar && self.menu_bar_shelf) || self.dock_shelf
+    }
+
+    /// Which folders feed the shelf by themselves: new captures, new
+    /// downloaded images. Neither while nothing takes files for it.
+    #[must_use]
+    pub fn shelf_auto(&self) -> (bool, bool) {
+        let shelf = self.shelf();
+        (
+            shelf && self.shelf_auto_screenshots,
+            shelf && self.shelf_auto_downloads,
+        )
     }
 
     /// The cards shown at the Dock's end, in their saved order. A card the
@@ -609,6 +631,8 @@ impl Config {
             .map(|file| file.trim().to_owned())
             .filter(|file| !file.is_empty());
         self.search = self.search.sanitized();
+        self.mascot_designs =
+            crate::mascot_design::sanitize_list(self.mascot_designs, self.mascot_design.as_ref());
         self.desktop_date = self.desktop_date.sanitized();
         self.desktop_date_place = self.desktop_date_place.sanitized();
         self.weather_location = self.weather_location.filter(|location| location.valid());
@@ -743,6 +767,7 @@ impl Default for Config {
             menu_bar_smart_hide: false,
             menu_bar_weather: false,
             ai_usage: true,
+            ai_usage_background: false,
             menu_bar_music: true,
             menu_bar_music_visualizer: true,
             menu_bar_local_music: true,
@@ -774,12 +799,13 @@ impl Default for Config {
             quotes: Vec::new(),
             quote_change: QuoteChange::Never,
             quote_offset: 0,
-            menu_bar_island_merged: true,
             menu_bar_island_cover_tint: false,
             menu_bar_island_dark_popups: true,
             menu_bar_island_ai_notices: true,
             menu_bar_island_ai_notices_sound: false,
             menu_bar_shelf: false,
+            shelf_auto_screenshots: false,
+            shelf_auto_downloads: false,
             menu_bar_clock_target: None,
             menu_bar_circle: true,
             menu_bar_circle_menu: true,
@@ -816,6 +842,7 @@ impl Default for Config {
             mascot: true,
             mascot_character: MascotCharacter::Santa,
             mascot_design: None,
+            mascot_designs: Vec::new(),
             mascot_always_visible: true,
             mascot_break_reminder: false,
             check_updates: true,

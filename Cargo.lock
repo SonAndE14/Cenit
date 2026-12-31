@@ -475,53 +475,52 @@ dependencies = [
 
 [[package]]
 name = "cenit"
-version = "0.1.56"
+version = "0.1.60"
 dependencies = [
  "anyhow",
+ "chrono",
  "cenit-config",
  "cenit-core",
- "cenit-island",
  "cenit-search",
  "cenit-shell",
  "cenit-weather",
- "chrono",
  "png",
  "reqwest",
  "serde",
  "serde_json",
- "windows 0.62.2",
- "windows-collections 0.3.2",
- "windows-core 0.62.2",
- "windows-future 0.3.2",
- "windows-numerics 0.3.1",
+ "windows",
+ "windows-collections",
+ "windows-core",
+ "windows-future",
+ "windows-numerics",
  "winresource",
+ "cenit-island",
 ]
 
 [[package]]
 name = "cenit-config"
-version = "0.1.56"
+version = "0.1.60"
 dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.21",
- "toml 1.2.3+spec-1.1.0",
 ]
 
 [[package]]
 name = "cenit-core"
-version = "0.1.56"
+version = "0.1.60"
 
 [[package]]
 name = "cenit-hook"
-version = "0.1.56"
+version = "0.1.60"
 dependencies = [
- "windows 0.62.2",
+ "windows",
  "winresource",
 ]
 
 [[package]]
 name = "cenit-island"
-version = "0.1.55"
+version = "0.1.60"
 dependencies = [
  "cenit-config",
  "serde",
@@ -533,21 +532,20 @@ dependencies = [
 
 [[package]]
 name = "cenit-search"
-version = "0.1.56"
+version = "0.1.60"
 dependencies = [
  "cenit-config",
  "cenit-shell",
- "windows 0.62.2",
- "windows-numerics 0.3.1",
+ "windows",
+ "windows-numerics",
 ]
 
 [[package]]
 name = "cenit-settings"
-version = "0.1.56"
+version = "0.1.60"
 dependencies = [
  "base64 0.23.1",
  "cenit-config",
- "cenit-island",
  "cenit-shell",
  "png",
  "reqwest",
@@ -559,27 +557,27 @@ dependencies = [
  "tauri-plugin-single-instance",
  "tauri-plugin-updater",
  "webview2-com",
- "windows 0.101.0",
- "windows 0.62.2",
- "windows-core 0.62.2",
- "windows-future 0.3.2",
+ "windows",
+ "windows-core",
+ "windows-future",
+ "cenit-island",
 ]
 
 [[package]]
 name = "cenit-shell"
-version = "0.1.56"
+version = "0.1.60"
 dependencies = [
  "cenit-config",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
- "windows 0.62.2",
- "windows-core 0.62.2",
+ "windows",
+ "windows-core",
 ]
 
 [[package]]
 name = "cenit-weather"
-version = "0.1.56"
+version = "0.1.60"
 dependencies = [
  "chrono",
  "chrono-tz",

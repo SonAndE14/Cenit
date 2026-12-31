@@ -132,8 +132,8 @@ pub use events::{
     menu_bar_monitor_tick, menu_bar_music_char, menu_bar_music_focus_lost, menu_bar_music_key,
     menu_bar_music_levels_changed, menu_bar_pointer_moved, menu_bar_progress_tick,
     menu_bar_registry_changed, menu_bar_scrolled, menu_bar_seconds_tick, menu_bar_shelf_changed,
-    menu_bar_slider_press, menu_bar_slider_release, menu_bar_tick, menu_bar_tray_changed,
-    menu_bar_tray_context, menu_bar_volume_flush, multi_window_view_dismiss,
+    menu_bar_shelf_notice_tick, menu_bar_slider_press, menu_bar_slider_release, menu_bar_tick,
+    menu_bar_tray_changed, menu_bar_tray_context, menu_bar_volume_flush, multi_window_view_dismiss,
     multi_window_view_middle_click, multi_window_view_press, multi_window_view_release,
     multi_window_view_scroll, multi_window_view_tick, postcard_event, shelf_drag,
 };
@@ -168,6 +168,8 @@ const WINDOW_CLASS: PCWSTR = cenit_shell::dock_link::DOCK_WINDOW_CLASS;
 const VISUAL_WINDOW_CLASS: PCWSTR = w!("CenitVisualWindow");
 const APPBAR_CALLBACK: u32 = WM_APP + 1;
 const TASKBAR_TAKEN: u32 = WM_APP + 2;
+/// An invisible taskbar holds a strip of the screen (see `STRIP_TIMER`).
+const STRIP_HELD: u32 = WM_APP + 73;
 const BIN_CHANGED: u32 = WM_APP + 3;
 /// Result of checking the recycle bin in the background (`wParam` = 1 if non-empty).
 const BIN_STATE: u32 = WM_APP + 4;
@@ -180,6 +182,9 @@ const DROP_RUN: u32 = WM_APP + 6;
 /// Posted when apps are pinned to or unpinned from the Windows taskbar.
 const APPS_CHANGED: u32 = WM_APP + 71;
 const APPS_TIMER: usize = 73;
+/// A pinned app with no window turned out to be open in the notification area,
+/// or no longer is (see `tray::open_apps`).
+const TRAY_APPS_CHANGED: u32 = WM_APP + 72;
 const PINS_CHANGED: u32 = WM_APP + 7;
 /// They were read, in the background (see `pin_sync`).
 const PINS_READ: u32 = WM_APP + 18;
@@ -258,6 +263,13 @@ const MAX_SNAPSHOTS: usize = 4;
 const TASKBAR_TIMER: usize = 3;
 const TASKBAR_DELAY_MS: u32 = 600;
 const TASKBAR_MAX_ATTEMPTS: u8 = 50;
+/// The work area changed: once it settles, whether an invisible taskbar holds
+/// a strip of the screen again (#462).
+const STRIP_TIMER: usize = 38;
+const STRIP_DELAY_MS: u32 = 3000;
+/// Times the strip is taken back before leaving it, until the PC wakes or
+/// Explorer starts again: each may bring Explorer's own notice.
+const STRIP_MAX_REPAIRS: u8 = 3;
 /// How long one attempt to hide the taskbar waits for the guard to start.
 /// Just after sign-in, antivirus can hold its launch for several seconds.
 const GUARD_READY_WAIT: std::time::Duration = std::time::Duration::from_secs(15);
@@ -953,6 +965,8 @@ pub(crate) struct App {
     taskbar_attempts: u8,
     /// When a taskbar showing on screen last made the dock hide it again.
     taskbar_repaired: Option<Instant>,
+    /// Times the strip was taken back (see `STRIP_MAX_REPAIRS`).
+    strip_repairs: u8,
     /// Whether the dock may reserve its strip: once the Windows taskbar has
     /// left the edge, or the dock stopped waiting for it. Reserved beside a
     /// taskbar still showing, the two strips stacked and the work area lost
@@ -1000,6 +1014,9 @@ pub(crate) struct App {
     /// Reads the badges apps keep in Windows' notification platform (issue
     /// #74), while Windows shows taskbar badges.
     app_badges: Option<cenit_shell::app_badges::Watch>,
+    /// Pinned apps open with only their notification icon, while the dock
+    /// shows which apps are open.
+    tray_apps: Option<crate::tray::open_apps::Watch>,
     /// Whether Windows holds notifications back, while a bell is shown or
     /// Claude Code's notices sound.
     quiet: Option<cenit_shell::quiet::Watch>,
@@ -1223,6 +1240,15 @@ fn place(hwnd: HWND, zone: &RECT, visible: bool) -> Result<()> {
     Ok(())
 }
 
+/// Counts the actions run on the app, for [`busy_with`].
+static ACTIONS: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+
+/// The action in progress, as a number that is never 0 and changes with the
+/// next one: the guard tells a dock stuck in one from a dock at work.
+pub(super) fn busy_with() -> u32 {
+    ACTIONS.load(Ordering::Relaxed) | 1 << 31
+}
+
 /// Whether the app is in the middle of handling another message: a message
 /// arriving now was sent by Windows during one of the app's own calls.
 pub(crate) fn app_busy() -> bool {
@@ -1254,6 +1280,7 @@ pub(crate) fn with_app_then(
             ));
             return None;
         };
+        ACTIONS.fetch_add(1, Ordering::Relaxed);
         match app.as_mut().map(action) {
             Some(Ok(outside)) => outside,
             Some(Err(error)) => {

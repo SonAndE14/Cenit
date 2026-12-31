@@ -18,13 +18,14 @@
 //!
 //! An Intelligent menu bar or Dock shows over the desktop but reserves nothing,
 //! so windows can use the whole screen. [`keep_clear`] has Explorer lay the
-//! icons out beside them all the same, on a desktop that arranges itself. Icons
-//! the user places by hand are never touched.
+//! icons out beside them all the same, on a desktop that arranges itself. Where
+//! the user places them by hand, only those they cover move: see [`aside`].
 //!
 //! Only the documented Shell view interfaces are used (`IShellWindows`,
 //! `IFolderView`), nothing runs inside Explorer, and nothing runs between
 //! changes.
 
+mod aside;
 mod memory;
 
 use std::{
@@ -306,6 +307,8 @@ struct Fit {
     due: Option<(Instant, Step)>,
     /// Where the icons were left by the last layout.
     left_at: Vec<Icon>,
+    /// The icons placed by hand that stepped aside.
+    moved: Vec<aside::Moved>,
     /// The thread that does the steps is running.
     running: bool,
 }
@@ -323,6 +326,7 @@ static FIT: Mutex<Fit> = Mutex::new(Fit {
     strips: Vec::new(),
     due: None,
     left_at: Vec::new(),
+    moved: Vec::new(),
     running: false,
 });
 /// Held for a whole layout, so that the last one asked for is the last one done.
@@ -377,7 +381,14 @@ pub fn release() {
     }
     let _turn = LAYOUT.lock();
     recover();
-    if ask(Desktop::arranges_itself) == Some(true) {
+    let arranges = ask(|desktop| {
+        let arranges = desktop.arranges_itself();
+        if !arranges {
+            desktop.step_aside(&[]);
+        }
+        arranges
+    });
+    if arranges == Some(true) {
         lay_out(&[]);
     }
 }
@@ -448,10 +459,7 @@ fn take_step(step: Step, strips: &[RECT], left_at: Vec<Icon>) -> Vec<Icon> {
     let Some(desktop) = Desktop::open() else {
         return left_at;
     };
-    // Icons placed by hand stay where the user put them, covered or not.
-    if !desktop.arranges_itself() {
-        return left_at;
-    }
+    let arranges = desktop.arranges_itself();
     if step != Step::LayOut {
         let icons = desktop.icons();
         // On a visit, icons still where the last layout left them have no more
@@ -466,6 +474,10 @@ fn take_step(step: Step, strips: &[RECT], left_at: Vec<Icon>) -> Vec<Icon> {
         // `release` or a change may have come meanwhile: theirs is the last.
         if !FIT.lock().is_ok_and(|fit| fit.strips == strips) {
             return Vec::new();
+        }
+        if !arranges {
+            desktop.step_aside(strips);
+            return desktop.icons();
         }
         lay_out(strips);
     }
@@ -840,11 +852,9 @@ impl Desktop {
 
     /// Whether any of `icons` is under one of `strips`.
     fn covered(&self, icons: &[Icon], strips: &[RECT]) -> bool {
-        let mut spacing = POINT::default();
-        // SAFETY: `spacing` is a valid output for the synchronous call.
-        if unsafe { self.view.GetSpacing(&mut spacing) }.is_err() {
+        let Some((spacing, _)) = self.grid() else {
             return false;
-        }
+        };
         icons
             .iter()
             .any(|icon| strips.iter().any(|strip| under(icon.at, spacing, *strip)))
@@ -891,7 +901,7 @@ impl Desktop {
             return;
         }
         let screens = screens(&displays());
-        let icons = named(&self.icons());
+        let icons: Vec<_> = named(&self.icons()).into_iter().flatten().collect();
         // Explorer moves the icons before a display change is announced.
         if icons.is_empty() || screens != self::screens(&displays()) || !quiet() {
             return;
@@ -917,37 +927,17 @@ impl Desktop {
                     .map(|memory| memory.wanted(&screens(&displays)))
                     .unwrap_or_default();
                 let now = self.icons();
-                let before: Vec<Icon> = now
-                    .iter()
-                    .zip(named(&now))
-                    .filter_map(|(icon, (name, _))| {
-                        let (_, at) = wanted.iter().find(|(known, _)| *known == name)?;
-                        Some(Icon {
-                            id: icon.id.clone(),
-                            at: *at,
-                        })
-                    })
-                    .collect();
-                self.put_back(&before)
+                self.put_back(&remembered(&now, &named(&now), &wanted))
             }
         }
     }
 
     fn put_back(&self, before: &[Icon]) -> Outcome {
-        // SAFETY: Synchronous COM query on this thread's apartment.
-        let Ok(flags) = (unsafe { self.view.GetCurrentFolderFlags() }) else {
+        let Some((spacing, flags)) = self.grid() else {
             return Outcome::Unknown;
         };
         if flags & FWF_AUTOARRANGE.0 as u32 != 0 {
             return Outcome::Arranged;
-        }
-        let mut spacing = POINT::default();
-        // SAFETY: `spacing` is a valid output for the synchronous call.
-        if unsafe { self.view.GetSpacing(&mut spacing) }.is_err()
-            || spacing.x <= 0
-            || spacing.y <= 0
-        {
-            return Outcome::Unknown;
         }
         let displays = displays();
         let now = self.icons();
@@ -956,6 +946,33 @@ impl Desktop {
         if moves.is_empty() {
             return Outcome::InPlace;
         }
+        if let Err(error) = self.place(&now, &moves) {
+            crate::log::line(&format!(
+                "no se pudieron devolver los iconos del escritorio: {error}"
+            ));
+            return Outcome::Unknown;
+        }
+        crate::log::line(&format!(
+            "iconos del escritorio devueltos a su pantalla: {}",
+            moves.len()
+        ));
+        Outcome::Moved
+    }
+
+    /// The main display's cell size, and the view's flags.
+    fn grid(&self) -> Option<(POINT, u32)> {
+        let mut spacing = POINT::default();
+        // SAFETY: Synchronous COM queries on this thread's apartment;
+        // `spacing` is a valid output.
+        let flags = unsafe {
+            self.view.GetSpacing(&mut spacing).ok()?;
+            self.view.GetCurrentFolderFlags().ok()?
+        };
+        (spacing.x > 0 && spacing.y > 0).then_some((spacing, flags))
+    }
+
+    /// Moves icons, as indexes into `now` with their new screen position.
+    fn place(&self, now: &[Icon], moves: &[(usize, POINT)]) -> windows::core::Result<()> {
         // All in one call: one at a time, Explorer took 3.4 s for 120 icons,
         // longer than quitting waits.
         let items: Vec<*const ITEMIDLIST> = moves
@@ -968,25 +985,14 @@ impl Desktop {
             .collect();
         // SAFETY: Both arrays have `items.len()` elements, and the ID lists
         // they point at live in `now` through the synchronous call.
-        let placed = unsafe {
+        unsafe {
             self.view.SelectAndPositionItems(
                 items.len() as u32,
                 items.as_ptr(),
                 Some(targets.as_ptr()),
                 SVSI_POSITIONITEM.0 as u32,
             )
-        };
-        if let Err(error) = placed {
-            crate::log::line(&format!(
-                "no se pudieron devolver los iconos del escritorio: {error}"
-            ));
-            return Outcome::Unknown;
         }
-        crate::log::line(&format!(
-            "iconos del escritorio devueltos a su pantalla: {}",
-            moves.len()
-        ));
-        Outcome::Moved
     }
 
     fn icons(&self) -> Vec<Icon> {
@@ -1053,8 +1059,29 @@ fn desktop_list() -> Option<HWND> {
     }
 }
 
-/// The icons by name. Names are worked out here, not in Explorer.
-fn named(icons: &[Icon]) -> Vec<memory::Named> {
+/// Where the icons that have a place in `wanted` belong. `names` has one entry
+/// for each of `now`, in the same order.
+fn remembered(
+    now: &[Icon],
+    names: &[Option<memory::Named>],
+    wanted: &[memory::Named],
+) -> Vec<Icon> {
+    now.iter()
+        .zip(names)
+        .filter_map(|(icon, named)| {
+            let (name, _) = named.as_ref()?;
+            let (_, at) = wanted.iter().find(|(known, _)| known == name)?;
+            Some(Icon {
+                id: icon.id.clone(),
+                at: *at,
+            })
+        })
+        .collect()
+}
+
+/// The icons by name, one entry for each: `None` where Windows gives no name.
+/// Empty without a desktop folder. Names are worked out here, not in Explorer.
+fn named(icons: &[Icon]) -> Vec<Option<memory::Named>> {
     // SAFETY: Each ID list lives in `icons` through its synchronous calls,
     // and `StrRetToStrW` frees what `GetDisplayNameOf` returned.
     unsafe {
@@ -1063,7 +1090,7 @@ fn named(icons: &[Icon]) -> Vec<memory::Named> {
         };
         icons
             .iter()
-            .filter_map(|icon| {
+            .map(|icon| {
                 let id = icon.id.as_ptr().cast::<ITEMIDLIST>();
                 let mut name = STRRET::default();
                 folder
@@ -1148,11 +1175,7 @@ fn plan(
             spacing
         };
         let work = displays[home].work;
-        let free = |spot: &POINT| {
-            taken.iter().all(|other| {
-                (other.x - spot.x).abs() >= cell.x / 2 || (other.y - spot.y).abs() >= cell.y / 2
-            })
-        };
+        let free = |spot: &POINT| free(&taken, index, *spot, cell);
         let same = (!snaps)
             .then(|| POINT {
                 x: old.at.x.min(work.right - cell.x).max(work.left),
@@ -1169,6 +1192,13 @@ fn plan(
         }
     }
     moves
+}
+
+/// Whether no icon but the one at `index` is at `spot`.
+fn free(taken: &[POINT], index: usize, spot: POINT, cell: POINT) -> bool {
+    taken.iter().enumerate().all(|(other, at)| {
+        other == index || (at.x - spot.x).abs() >= cell.x / 2 || (at.y - spot.y).abs() >= cell.y / 2
+    })
 }
 
 /// The grid's cell size on one display, from the icons on it: each display

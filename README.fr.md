@@ -23,6 +23,16 @@ Agrandissement fluide, aperçus des fenêtres en direct et effet génie facultat
 | **Aperçu de l'utilisation** | **Détail de l'utilisation** |
 | ![GIF montrant le dock et la barre de menus qui se masquent et réapparaissent automatiquement](https://github.com/user-attachments/assets/60a8f7c0-20fc-429b-977f-d5b4b7d97d88) | ![GIF montrant une fenêtre réduite dans le dock avec l'effet génie](https://github.com/user-attachments/assets/fbf21cf6-c1c0-4173-9d68-ae883f0d2a45) |
 
+## L'île
+
+L'île courbe de Cenit pend de la barre de menus avec les limites d'utilisation
+de l'IA, la musique et une étagère à fichiers. Vous pouvez aussi utiliser l'île
+comme barre supérieure, réunissant vos assistants IA, la musique et l'étagère.
+
+| Île d'utilisation de l'IA (illustration) | Île comme barre supérieure (illustration) |
+| :---: | :---: |
+| ![Île d'utilisation de l'IA de Cenit, fermée et ouverte](assets/island/island-usage.svg) | ![Île de Cenit comme barre supérieure avec assistants IA, musique et étagère](assets/island/island-bar.svg) |
+
 ## Fonctionnalités
 
 - Dock effet verre, avec un agrandissement fluide des icônes sous le pointeur.

@@ -1,6 +1,6 @@
 <div align="center">
   
-<img width="50%" height="617" alt="77b5777d-673c-4f5a-86d0-add3f9eb9087" src="https://github.com/user-attachments/assets/f35f4e8a-b0e3-404a-9f08-52dc8670ccde" />
+<img width="50%" height="617" alt="Cenit" src="https://github.com/user-attachments/assets/8c715a53-a0df-4780-9dd4-09ce3ccd9043" />
 
 ### داکی سبک و الهام‌گرفته از macOS برای Windows 10 و 11
 
@@ -20,6 +20,16 @@
 | ![GIF نمایش‌دهندهٔ شخصیت همراه، داک و منوبار](https://github.com/user-attachments/assets/580b235e-6141-493a-a333-8f2b96f3acca) | ![GIF نمایش‌دهندهٔ پنجره‌ای که با جلوهٔ Genie در داک کمینه می‌شود](https://github.com/user-attachments/assets/878503a8-7286-445d-826b-41c18da013bc) |
 | **پیش‌نمایش میزان استفاده** | **جزئیات میزان استفاده** |
 | ![GIF نمایش‌دهندهٔ پنهان‌شدن و دوباره پدیدار شدن خودکار داک و منوبار](https://github.com/user-attachments/assets/60a8f7c0-20fc-429b-977f-d5b4b7d97d88) | ![GIF نمایش‌دهندهٔ پنجره‌ای که با جلوهٔ Genie در داک کمینه می‌شود](https://github.com/user-attachments/assets/fbf21cf6-c1c0-4173-9d68-ae883f0d2a45) |
+
+## جزیره
+
+جزیرهٔ خمیدهٔ Cenit از منوبار آویزان است و محدودیت‌های استفادهٔ هوش مصنوعی،
+موسیقی و یک قفسهٔ پرونده را نشان می‌دهد. می‌توانید جزیره را خود به‌عنوان
+نوار بالا هم به کار ببرید تا دستیاران هوش مصنوعی، موسیقی و قفسه در یک جا باشند.
+
+| جزیرهٔ مصرف هوش مصنوعی (تصویر شماتیک) | جزیره به‌عنوان نوار بالا (تصویر شماتیک) |
+| :---: | :---: |
+| ![جزیرهٔ مصرف هوش مصنوعی Cenit در حالت بسته و باز](assets/island/island-usage.svg) | ![جزیرهٔ Cenit به‌عنوان نوار بالا با دستیاران هوش مصنوعی، موسیقی و قفسه](assets/island/island-bar.svg) |
 
 ## ویژگی‌ها
 
