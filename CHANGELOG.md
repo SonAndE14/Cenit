@@ -30,6 +30,16 @@ copia la sección de la versión que se publica a la release de GitHub.
   Datos. Trae cinco accesos directos de IA (ChatGPT, Claude, Gemini, Qwen,
   DeepSeek) y siguen funcionando tus propias IAs y tu reproductor preferido.
 
+## [0.1.61]
+
+### English
+
+- Fixed Settings failing to start because the updater plugin required a public key in the Tauri configuration. Unsigned builds now report no update instead of exiting on launch.
+
+### Español
+
+- Corregido el fallo que impedía abrir Ajustes: el plugin de actualizaciones exigía una clave pública en la configuración de Tauri. Las compilaciones sin firma ahora informan de que no hay actualización en lugar de cerrarse al arrancar.
+
 ## [0.1.60]
 
 ### English

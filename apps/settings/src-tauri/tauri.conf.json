@@ -44,6 +44,7 @@
       }
     },
     "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDdEODcxQkMyNzdGRUZFNkUKUldSOWh4dkNkLzcrYnVmRDJ0eWRGckFGWFlIR0V5cUxqSHpNUGxKbXdtczJmYUVMVkV0TkppcmYK",
       "endpoints": [
         "https://github.com/SonAndE14/Cenit/releases/latest/download/latest.json"
       ],
