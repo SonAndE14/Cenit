@@ -608,6 +608,15 @@ impl App {
         if !self.config.genie || !animations_enabled() {
             return false;
         }
+        // A click only turns a genie around while the window it belongs to is
+        // still minimized: a visible window must take its normal action (for
+        // example, minimize it with the genie), not get its click eaten.
+        if !windows
+            .iter()
+            .all(|window| unsafe { IsIconic(HWND(*window as *mut _)).as_bool() })
+        {
+            return false;
+        }
         let now = Instant::now();
         let gfx = &self.gfx;
         let mut found = false;

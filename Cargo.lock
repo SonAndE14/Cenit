@@ -475,7 +475,7 @@ dependencies = [
 
 [[package]]
 name = "cenit"
-version = "0.1.62"
+version = "0.1.63"
 dependencies = [
  "anyhow",
  "cenit-config",
@@ -499,7 +499,7 @@ dependencies = [
 
 [[package]]
 name = "cenit-config"
-version = "0.1.62"
+version = "0.1.63"
 dependencies = [
  "serde",
  "serde_json",
@@ -509,11 +509,11 @@ dependencies = [
 
 [[package]]
 name = "cenit-core"
-version = "0.1.62"
+version = "0.1.63"
 
 [[package]]
 name = "cenit-hook"
-version = "0.1.62"
+version = "0.1.63"
 dependencies = [
  "windows 0.62.2",
  "winresource",
@@ -521,7 +521,7 @@ dependencies = [
 
 [[package]]
 name = "cenit-island"
-version = "0.1.62"
+version = "0.1.63"
 dependencies = [
  "cenit-config",
  "serde",
@@ -533,7 +533,7 @@ dependencies = [
 
 [[package]]
 name = "cenit-search"
-version = "0.1.62"
+version = "0.1.63"
 dependencies = [
  "cenit-config",
  "cenit-shell",
@@ -543,7 +543,7 @@ dependencies = [
 
 [[package]]
 name = "cenit-settings"
-version = "0.1.62"
+version = "0.1.63"
 dependencies = [
  "base64 0.23.1",
  "cenit-config",
@@ -567,7 +567,7 @@ dependencies = [
 
 [[package]]
 name = "cenit-shell"
-version = "0.1.62"
+version = "0.1.63"
 dependencies = [
  "cenit-config",
  "serde",
@@ -579,7 +579,7 @@ dependencies = [
 
 [[package]]
 name = "cenit-weather"
-version = "0.1.62"
+version = "0.1.63"
 dependencies = [
  "chrono",
  "chrono-tz",

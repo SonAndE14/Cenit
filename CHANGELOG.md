@@ -40,6 +40,23 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - Corregida la animación del Genio con clics rápidos repetidos: hacer clic de nuevo mientras la ventana vuela hacia o desde el dock ahora invierte la animación desde su posición actual, en lugar de ignorar el clic o saltarse la animación de regreso y abrir la ventana normalmente. Los clics rápidos consecutivos siguen invirtiéndola hasta que el genio aterriza, y la miniatura del dock se desvanece al mismo ritmo.
 
+## [0.1.63]
+
+### English
+
+- Fixed the Genie on single clicks after a launch: a click on a visible window is
+  no longer swallowed by the rapid-click reversal, so minimizing a visible
+  window shows the Genie again; rapid clicks while a window is minimized still
+  reverse the Genie mid-flight.
+
+### Español
+
+- Corregido el Genio en clics simples después de una lanza: un clic sobre una
+  ventana visible ya no se come por la inversión de clics rápidos, de modo que
+  minimizar una ventana visible vuelve a mostrar el Genio; los clics rápidos
+  mientras una ventana está minimizada siguen invirtiendo el Genio a mitad de
+  vuelo.
+
 ## [0.1.61]
 
 ### English
