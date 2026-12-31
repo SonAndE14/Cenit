@@ -214,17 +214,12 @@ async fn check_update(
     app: tauri::AppHandle,
     pending: State<'_, PendingUpdate>,
 ) -> Result<Option<UpdateInfo>, String> {
-    // Unsigned releases: an update check that cannot verify a signature is
-    // simply "no update", not an error in Settings.
-    let update = match app
+    let update = app
         .updater()
         .map_err(|error| error.to_string())?
         .check()
         .await
-    {
-        Ok(found) => found,
-        Err(_) => return Ok(None),
-    };
+        .map_err(|error| error.to_string())?;
     let info = update.as_ref().map(|update| UpdateInfo {
         version: update.version.clone(),
         notes: update.body.clone().filter(|notes| is_release_page(notes)),

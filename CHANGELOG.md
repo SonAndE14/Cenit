@@ -34,11 +34,11 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
-- Fixed Settings failing to start because the updater plugin required a public key in the Tauri configuration. Unsigned builds now report no update instead of exiting on launch.
+- Fixed Settings failing to start because the updater plugin required a public key in the Tauri configuration. Cenit now uses its own updater signing key and publishes `latest.json`, so automatic updates work again without any key from other projects.
 
 ### Español
 
-- Corregido el fallo que impedía abrir Ajustes: el plugin de actualizaciones exigía una clave pública en la configuración de Tauri. Las compilaciones sin firma ahora informan de que no hay actualización en lugar de cerrarse al arrancar.
+- Corregido el fallo que impedía abrir Ajustes: el plugin de actualizaciones exigía una clave pública en la configuración de Tauri. Cenit usa ahora su propia clave de firma y publica `latest.json`, de modo que las actualizaciones automáticas vuelven a funcionar sin claves de otros proyectos.
 
 ## [0.1.60]
 

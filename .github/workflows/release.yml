@@ -247,13 +247,18 @@ jobs:
           ./scripts/Assert-Authenticode.ps1 -Mode $env:SIGNING_MODE `
             -ProductionThumbprint $env:PRODUCTION_THUMBPRINT -ReportDirectory sign/verification-installer -Path $setup
 
-      - name: Sign the final production installer for the updater
-        if: env.SIGNING_MODE == 'Production'
+      # Every published release carries a Cenit updater signature so the
+      # in-app updater can verify and install it, even on the unsigned lane.
+      - name: Sign the final installer for the updater
+        if: env.SIGNING_MODE != 'Test'
         shell: pwsh
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: |
+          if (-not $env:TAURI_SIGNING_PRIVATE_KEY) {
+            throw 'Configure TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD to publish updates.'
+          }
           $setup = (Resolve-Path "target/release/bundle/nsis").Path + "/Cenit_${env:VERSION}_x64-setup.exe"
           Push-Location apps/settings
           pnpm tauri signer sign --app-version $env:VERSION $setup
@@ -351,7 +356,7 @@ jobs:
           Copy-Item "$nsis/$setup" upload/
           Copy-Item "$nsis/$setup" upload/Cenit-Setup.exe
           Copy-Item sbom/sbom.cdx.json "upload/Cenit_${env:VERSION}_sbom.cdx.json"
-          # Unsigned lane has no updater key, so no .sig or latest.json.
+          # Publish latest.json and the .sig only when the installer was signed.
           if (Test-Path -LiteralPath $signaturePath) {
             $signature = Get-Content $signaturePath -Raw
             $repo = "https://github.com/$env:GITHUB_REPOSITORY"
