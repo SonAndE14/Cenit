@@ -436,7 +436,16 @@ impl App {
                 // Windows are ordered front to back, so raising the one at the
                 // back walks through all of them, one click at a time.
                 Some(back) => self.activating(vec![back]),
-                None => Some(Outside::Minimize(windows)),
+                None => {
+                    // A click on a visible window's dock icon asks for a
+                    // minimize. The pre-minimize hook only sees ShowWindow
+                    // calls from the app's own thread, so put the stand-in
+                    // and flight up here first (as the hook would).
+                    for &hwnd in &windows {
+                        let _ = self.on_pre_minimize(hwnd);
+                    }
+                    Some(Outside::Minimize(windows))
+                }
             }
         } else {
             self.activating(windows)

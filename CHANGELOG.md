@@ -40,6 +40,22 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - Corregida la animación del Genio con clics rápidos repetidos: hacer clic de nuevo mientras la ventana vuela hacia o desde el dock ahora invierte la animación desde su posición actual, en lugar de ignorar el clic o saltarse la animación de regreso y abrir la ventana normalmente. Los clics rápidos consecutivos siguen invirtiéndola hasta que el genio aterriza, y la miniatura del dock se desvanece al mismo ritmo.
 
+## [0.1.64]
+
+### English
+
+- Fixed the Genie on minimize from the Dock icon: a click on a visible
+  window's Dock icon now puts the stand-in and flight up first (as the
+  pre-minimize hook does for app-initiated minimizes), instead of only
+  hiding the window.
+
+### Español
+
+- Corregido el Genio al minimizar desde el icono del Dock: un clic en el
+  icono de una ventana visible ahora pone el stand-in y el vuelo primero
+  (como hace el hook de pre-minimizar para minimizaciones iniciadas por la
+  app), en lugar de solo ocultar la ventana.
+
 ## [0.1.63]
 
 ### English
