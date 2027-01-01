@@ -404,3 +404,9 @@ Couldn't change power mode	Impossible de changer le mode d'alimentation
 Low battery	Batterie faible
 On battery	Sur batterie
 Power efficiency	Efficacité énergétique
+15m	15m
+1h	1h
+30m	30m
+Folder	Dossier
+Local	Local
+Random	Aléatoire

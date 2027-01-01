@@ -397,3 +397,9 @@ Couldn't change power mode	تعذر تغيير وضع الطاقة
 Low battery	البطارية منخفضة
 On battery	على البطارية
 Power efficiency	كفاءة الطاقة
+15m	15m
+1h	1h
+30m	30m
+Folder	مجلد
+Local	محلي
+Random	عشوائي

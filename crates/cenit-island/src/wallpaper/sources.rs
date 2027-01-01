@@ -34,11 +34,12 @@ pub enum Section {
     Minimal,
     Today,
     Photos,
+    Local,
 }
 
 /// Every section with its name in config.toml and on its chip (English:
 /// `tr` where shown).
-pub const SECTIONS: [(Section, &str, &str); 9] = [
+pub const SECTIONS: [(Section, &str, &str); 10] = [
     (Section::Calm, "calm", k!("Calm")),
     (Section::Anime, "anime", k!("Anime")),
     (Section::Ghibli, "ghibli", k!("Ghibli")),
@@ -48,6 +49,7 @@ pub const SECTIONS: [(Section, &str, &str); 9] = [
     (Section::Minimal, "minimal", k!("Minimal")),
     (Section::Today, "today", k!("Today")),
     (Section::Photos, "photos", k!("Photos")),
+    (Section::Local, "local", k!("Local")),
 ];
 
 impl Section {
@@ -73,7 +75,7 @@ impl Section {
             Section::Space => Some(("100", "space -women")),
             Section::City => Some(("100", "cityscape -women")),
             Section::Minimal => Some(("100", "minimalism -women")),
-            Section::Today | Section::Photos => None,
+            Section::Today | Section::Photos | Section::Local => None,
         }
     }
 

@@ -401,3 +401,9 @@ Couldn't change power mode	Impossibile cambiare la modalità di alimentazione
 Low battery	Batteria scarica
 On battery	A batteria
 Power efficiency	Efficienza energetica
+15m	15m
+1h	1h
+30m	30m
+Folder	Cartella
+Local	Locale
+Random	Casuale

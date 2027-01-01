@@ -529,13 +529,31 @@ pub enum VerticalAlign {
     Top,
 }
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Default)]
+#[derive(Clone, Debug, PartialEq, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct WallpapersCfg {
-    /// Put a new picture on the desktop every day by itself.
+    /// Put a new picture on the desktop automatically.
     pub daily: bool,
     /// The section of the Wallpapers tab it comes from.
     pub from: Section,
+    /// Local folder path when `from == Section::Local`.
+    pub folder: String,
+    /// Rotation interval in minutes (1440 = Daily).
+    pub interval_minutes: u32,
+    /// Pick randomly from already-cached images across any category.
+    pub random_any: bool,
+}
+
+impl Default for WallpapersCfg {
+    fn default() -> Self {
+        Self {
+            daily: false,
+            from: Section::default(),
+            folder: String::new(),
+            interval_minutes: 1440,
+            random_any: false,
+        }
+    }
 }
 
 impl WallpapersCfg {

@@ -397,3 +397,9 @@ Couldn't change power mode	تغییر حالت مصرف انرژی ممکن نش
 Low battery	باتری کم است
 On battery	روی باتری
 Power efficiency	بهره‌وری انرژی
+15m	15m
+1h	1h
+30m	30m
+Folder	پوشه
+Local	محلی
+Random	تصادفی

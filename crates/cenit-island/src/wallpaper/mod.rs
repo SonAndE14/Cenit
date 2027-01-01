@@ -75,6 +75,8 @@ pub enum News {
     Changed(Result<(), String>),
     /// The picture of the day is up, or why not.
     Daily(Result<(), String>),
+    /// A local folder was chosen for wallpapers.
+    Folder(String),
 }
 
 /// Kept between runs.
@@ -337,13 +339,136 @@ fn small_file(id: &str) -> PathBuf {
     dir().join("small").join(format!("{id}.jpg"))
 }
 
+const LOCAL_PREFIX: &str = "local:";
+const IMAGE_EXTS: [&str; 5] = ["jpg", "jpeg", "png", "webp", "bmp"];
+
+fn local_path(id: &str) -> Option<&Path> {
+    id.strip_prefix(LOCAL_PREFIX).map(Path::new)
+}
+
+fn is_image_file(path: &Path) -> bool {
+    path.is_file()
+        && path
+            .extension()
+            .and_then(|e| e.to_str())
+            .is_some_and(|e| IMAGE_EXTS.iter().any(|ext| e.eq_ignore_ascii_case(ext)))
+}
+
+fn local_pictures(folder: &str) -> Vec<Picture> {
+    let folder = folder.trim();
+    if folder.is_empty() {
+        return Vec::new();
+    }
+    let Ok(entries) = std::fs::read_dir(folder) else {
+        return Vec::new();
+    };
+    let mut out: Vec<Picture> = entries
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| is_image_file(p))
+        .map(|p| {
+            let title = p
+                .file_stem()
+                .and_then(|s| s.to_str())
+                .unwrap_or("")
+                .to_string();
+            Picture {
+                id: format!("{LOCAL_PREFIX}{}", p.to_string_lossy()),
+                title,
+            }
+        })
+        .collect();
+    out.sort_by(|a, b| a.title.cmp(&b.title));
+    out
+}
+
+fn pick_random_index(len: usize) -> usize {
+    if len <= 1 {
+        return 0;
+    }
+    let seed = unsafe { windows::Win32::System::SystemInformation::GetTickCount64() } as usize;
+    seed % len
+}
+
+pub fn pick_folder(tx: EventSender) {
+    static UP: AtomicBool = AtomicBool::new(false);
+    if UP.swap(true, Ordering::Relaxed) {
+        return;
+    }
+    let spawned = std::thread::Builder::new()
+        .name("wall-folder".into())
+        .spawn(move || {
+            use windows::Win32::System::Com::{
+                CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx,
+                CoTaskMemFree, CoUninitialize,
+            };
+            use windows::Win32::UI::Shell::{
+                FOS_FORCEFILESYSTEM, FOS_PICKFOLDERS, FileOpenDialog, IFileOpenDialog,
+                SIGDN_FILESYSPATH,
+            };
+            unsafe {
+                let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
+                let picked: Option<String> = (|| -> windows::core::Result<String> {
+                    let dialog: IFileOpenDialog =
+                        CoCreateInstance(&FileOpenDialog, None, CLSCTX_INPROC_SERVER)?;
+                    dialog
+                        .SetOptions(dialog.GetOptions()? | FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM)?;
+                    dialog.Show(None)?;
+                    let item = dialog.GetResult()?;
+                    let p = item.GetDisplayName(SIGDN_FILESYSPATH)?;
+                    let s = p.to_string().unwrap_or_default();
+                    CoTaskMemFree(Some(p.0 as *const _));
+                    Ok(s)
+                })()
+                .ok()
+                .filter(|s| !s.trim().is_empty());
+                CoUninitialize();
+                if let Some(folder) = picked {
+                    let escaped = folder.replace('\\', "\\\\").replace('"', "\\\"");
+                    let _ = crate::config::edit::save_key(
+                        "wallpapers",
+                        "folder",
+                        &format!("\"{escaped}\""),
+                    );
+                    let _ = crate::config::edit::save_key("wallpapers", "from", "\"local\"");
+                    tx.send(AppEvent::ConfigChanged);
+                    send(&tx, News::Folder(folder));
+                }
+            }
+            UP.store(false, Ordering::Relaxed);
+        });
+    if spawned.is_err() {
+        UP.store(false, Ordering::Relaxed);
+    }
+}
+
 /// Fills a section: what is kept at once, then (with `refresh`) what is new.
 /// `open` says whether the tab still is: pictures are only read for an open
 /// one, and not before it has been open for a moment.
-pub fn look(tx: EventSender, section: Section, refresh: bool, open: Arc<AtomicBool>) {
+pub fn look(
+    tx: EventSender,
+    section: Section,
+    folder: String,
+    refresh: bool,
+    open: Arc<AtomicBool>,
+) {
     net::spawn("wallpapers", move || {
         std::thread::sleep(OPEN_FIRST);
         if !refresh && !open.load(Ordering::Relaxed) {
+            return;
+        }
+        if section == Section::Local {
+            let pics = local_pictures(&folder);
+            send(&tx, News::Pictures(section, pics.clone()));
+            let slots = desk::now().unwrap_or_default();
+            let now = current(&slots, &dir());
+            send(&tx, News::Current(now));
+            for p in pics.iter().take_while(|_| open.load(Ordering::Relaxed)) {
+                if let Some(path) = local_path(&p.id) {
+                    send_thumb(&tx, Pick::Picture(p.id.clone()), path);
+                }
+            }
+            send(&tx, News::Looked(section, Ok(())));
             return;
         }
         let known: Listed = read_json(&list_file(section));
@@ -461,6 +586,10 @@ fn desk_now() -> Vec<Slot> {
 /// Puts picture `id` on every screen, keeping the user's own first.
 fn put_up(net: &Net, id: &str, size: (u32, u32)) -> Result<Kept, String> {
     let file = full_file(net, id, size)?;
+    put_up_file(&file)
+}
+
+fn put_up_file(file: &Path) -> Result<Kept, String> {
     let slots = desk::now().map_err(|_| NOT_SET)?;
     let kept = keep_yours(&slots, &read_kept()?).map_err(|e| {
         log::debug(&format!("keeping the old wallpaper failed: {e}"));
@@ -473,7 +602,7 @@ fn put_up(net: &Net, id: &str, size: (u32, u32)) -> Result<Kept, String> {
         ));
         NOT_SET
     })?;
-    settled(|s| all_show(s, &file), desk_now, SETTLE)
+    settled(|s| all_show(s, file), desk_now, SETTLE)
         .then_some(kept)
         .ok_or(NOT_SET.into())
 }
@@ -549,9 +678,15 @@ pub fn choose(tx: EventSender, pick: Pick, size: (u32, u32)) {
         let _one = JOB.lock().unwrap_or_else(|e| e.into_inner());
         let done = match &pick {
             Pick::Yours => put_back(),
-            Pick::Picture(id) => Net::new()
-                .map_err(|_| OFFLINE.to_string())
-                .and_then(|net| put_up(&net, id, size).map(|_| ())),
+            Pick::Picture(id) => {
+                if let Some(path) = local_path(id) {
+                    put_up_file(path).map(|_| ())
+                } else {
+                    Net::new()
+                        .map_err(|_| OFFLINE.to_string())
+                        .and_then(|net| put_up(&net, id, size).map(|_| ()))
+                }
+            }
         };
         if done.is_ok() {
             after_change(&tx);
@@ -560,16 +695,79 @@ pub fn choose(tx: EventSender, pick: Pick, size: (u32, u32)) {
     });
 }
 
-/// Puts the section's picture of the day up if it hasn't been yet.
-pub fn daily(tx: EventSender, section: Section, size: (u32, u32)) {
+/// Puts the next automatic wallpaper up (local folder, random cached, or daily).
+pub fn daily(
+    tx: EventSender,
+    section: Section,
+    folder: String,
+    interval_minutes: u32,
+    random_any: bool,
+    size: (u32, u32),
+) {
     net::spawn("wallpaper", move || {
         let _one = JOB.lock().unwrap_or_else(|e| e.into_inner());
-        let done = put_up_todays(section, size).inspect_err(|e| log::debug(e));
+        let done = put_up_auto(section, &folder, interval_minutes, random_any, size)
+            .inspect_err(|e| log::debug(e));
         if done == Ok(true) {
             after_change(&tx);
         }
         send(&tx, News::Daily(done.map(|_| ())));
     });
+}
+
+fn save_daily_kept(kept: Kept, id: String) -> Result<bool, String> {
+    write_json("kept.json", &Kept { daily: id, ..kept }).map_err(|e| e.to_string())?;
+    Ok(true)
+}
+
+fn put_up_auto(
+    section: Section,
+    folder: &str,
+    interval_minutes: u32,
+    random_any: bool,
+    size: (u32, u32),
+) -> Result<bool, String> {
+    let last_id = read_kept()?.daily;
+    if section == Section::Local {
+        let mut pics = local_pictures(folder);
+        if pics.is_empty() {
+            return Ok(false);
+        }
+        if pics.len() > 1 {
+            pics.retain(|p| p.id != last_id);
+        }
+        let chosen = &pics[pick_random_index(pics.len())];
+        let path = local_path(&chosen.id).ok_or(NOT_SET)?;
+        let kept = put_up_file(path)?;
+        return save_daily_kept(kept, chosen.id.clone());
+    }
+    if random_any || interval_minutes < 1440 {
+        // Pick randomly from already-cached section lists to avoid repeated API hits / IP bans.
+        let mut pool: Vec<Picture> = if random_any {
+            SECTIONS
+                .iter()
+                .filter(|(s, _, _)| *s != Section::Local)
+                .flat_map(|(s, _, _)| read_json::<Listed>(&list_file(*s)).pictures)
+                .collect()
+        } else {
+            read_json::<Listed>(&list_file(section)).pictures
+        };
+        if pool.is_empty() {
+            let net = Net::new().map_err(|_| OFFLINE)?;
+            pool = todays(&net, section, size)?.pictures;
+        }
+        if pool.is_empty() {
+            return Ok(false);
+        }
+        if pool.len() > 1 {
+            pool.retain(|p| p.id != last_id);
+        }
+        let chosen = &pool[pick_random_index(pool.len())];
+        let net = Net::new().map_err(|_| OFFLINE)?;
+        let kept = put_up(&net, &chosen.id, size)?;
+        return save_daily_kept(kept, chosen.id.clone());
+    }
+    put_up_todays(section, size)
 }
 
 fn put_up_todays(section: Section, size: (u32, u32)) -> Result<bool, String> {

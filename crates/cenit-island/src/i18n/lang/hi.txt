@@ -404,3 +404,9 @@ Couldn't change power mode	पावर मोड बदला नहीं ज�
 Low battery	बैटरी कम है
 On battery	बैटरी पर
 Power efficiency	ऊर्जा दक्षता
+15m	15m
+1h	1h
+30m	30m
+Folder	फ़ोल्डर
+Local	स्थानीय
+Random	रैंडम

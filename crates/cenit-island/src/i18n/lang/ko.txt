@@ -404,3 +404,9 @@ Couldn't change power mode	전원 모드를 변경할 수 없습니다
 Low battery	배터리 부족
 On battery	배터리 사용 중
 Power efficiency	전원 효율
+15m	15m
+1h	1h
+30m	30m
+Folder	폴더
+Local	로컬
+Random	무작위

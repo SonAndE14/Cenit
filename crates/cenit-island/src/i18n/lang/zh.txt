@@ -404,3 +404,9 @@ Couldn't change power mode	无法更改电源模式
 Low battery	电量低
 On battery	使用电池
 Power efficiency	最佳能效
+15m	15m
+1h	1h
+30m	30m
+Folder	文件夹
+Local	本地
+Random	随机

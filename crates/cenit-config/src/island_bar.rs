@@ -198,6 +198,9 @@ impl Default for IslandNotifications {
 pub struct IslandWallpapers {
     pub daily: bool,
     pub from: String,
+    pub folder: String,
+    pub interval_minutes: u32,
+    pub random_any: bool,
 }
 
 impl Default for IslandWallpapers {
@@ -205,6 +208,9 @@ impl Default for IslandWallpapers {
         Self {
             daily: false,
             from: "calm".into(),
+            folder: String::new(),
+            interval_minutes: 1440,
+            random_any: false,
         }
     }
 }

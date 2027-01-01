@@ -404,3 +404,9 @@ Couldn't change power mode	Не удалось изменить режим пи�
 Low battery	Низкий заряд
 On battery	От батареи
 Power efficiency	Энергоэффективность
+15m	15m
+1h	1h
+30m	30m
+Folder	Папка
+Local	Локально
+Random	Случайно

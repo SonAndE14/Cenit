@@ -1,5 +1,8 @@
 +{} background
 0 min
+15m
+1h
+30m
 7 days
 AI
 AI apps on this PC, a website, or any program
@@ -90,6 +93,7 @@ Fetched from LRCLIB using only the song title and artist
 File shelf
 Floating
 Floating shape only
+Folder
 Follow mouse
 Forest
 From the section you switch "Daily" on for in the Wallpapers tab
@@ -132,6 +136,7 @@ LibreOffice took too long
 Light
 Live captions
 Loading controls…
+Local
 Looking for apps on this PC…
 Looking…
 Looking… Windows may ask for your location first
@@ -247,6 +252,7 @@ Power efficiency
 Project
 Quick Controls
 Quit
+Random
 Ready to paste; each one is saved in your Screenshots folder too
 Reminder
 Restart

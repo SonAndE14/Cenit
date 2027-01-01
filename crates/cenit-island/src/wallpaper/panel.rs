@@ -9,7 +9,7 @@ use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
 use windows::Win32::System::SystemInformation::GetTickCount64;
 
 use super::sources::{Picture, SECTIONS, Section};
-use super::{News, Pick, choose, daily, look, screen_size};
+use super::{News, Pick, choose, daily, look, pick_folder, screen_size};
 use crate::config::edit::save_key;
 use crate::config::{Rgba, Theme};
 use crate::dates::Day;
@@ -53,6 +53,9 @@ pub enum WallAction {
     Section(Section),
     Choose(Pick),
     ToggleDaily,
+    CycleInterval,
+    ToggleRandom,
+    PickFolder,
     Retry,
 }
 
@@ -111,8 +114,11 @@ pub struct WallPanel {
     /// The picture of the day: when it was last seen to, and for what.
     daily_at: Option<(u64, i64, Section)>,
     daily_running: bool,
-    /// The section a new picture comes from every day, if that is on.
+    /// The section a new picture comes from automatically, if that is on.
     daily: Option<Section>,
+    folder: String,
+    interval_minutes: u32,
+    random_any: bool,
     size: (u32, u32),
     /// One for each time it opens, so the reading for an earlier one stops.
     open: Arc<AtomicBool>,
@@ -128,9 +134,22 @@ fn stale(last: Option<(u64, i64, bool)>, now: u64, today: i64) -> bool {
     })
 }
 
-fn daily_due(last: Option<(u64, i64, Section)>, now: u64, today: i64, section: Section) -> bool {
+fn daily_due(
+    last: Option<(u64, i64, Section)>,
+    now: u64,
+    today: i64,
+    section: Section,
+    interval_minutes: u32,
+) -> bool {
     last.is_none_or(|(at, day, s)| {
-        day != today || s != section || now.saturating_sub(at) >= FRESH_MS
+        if s != section {
+            return true;
+        }
+        if interval_minutes < 1440 {
+            now.saturating_sub(at) >= (interval_minutes as u64).max(1) * 60_000
+        } else {
+            day != today || now.saturating_sub(at) >= FRESH_MS
+        }
     })
 }
 
@@ -221,24 +240,70 @@ impl WallPanel {
             align: Align::Right,
             ..TextStyle::default()
         };
-        let daily = tr("Daily");
-        let dw = p.text_width(daily, &label).ceil().max(36.0);
+        let interval_text = match self.interval_minutes {
+            15 => tr("15m"),
+            30 => tr("30m"),
+            60 => tr("1h"),
+            _ => tr("Daily"),
+        };
+        let dw = p.text_width(interval_text, &label).ceil().max(32.0);
         let words = RectF {
             x: track.x - dw - 6.0,
             w: dw,
             ..r
         };
-        p.text(daily, words, &label);
-        let both = RectF {
-            x: words.x,
-            w: r.x + r.w - words.x,
-            ..r
-        };
+        p.text(interval_text, words, &label);
         hits.push(HitRegion {
-            rect: both,
+            rect: track,
             action: Action::Wall(WallAction::ToggleDaily),
             drag: false,
         });
+        hits.push(HitRegion {
+            rect: words,
+            action: Action::Wall(WallAction::CycleInterval),
+            drag: false,
+        });
+
+        let mut right_edge = words.x - 6.0;
+        let extra_label = if self.section == Section::Local {
+            Some((
+                tr("Folder"),
+                WallAction::PickFolder,
+                !self.folder.is_empty(),
+            ))
+        } else {
+            Some((tr("Random"), WallAction::ToggleRandom, self.random_any))
+        };
+        if let Some((text, action, active)) = extra_label {
+            let est = TextStyle {
+                size: 10.5,
+                weight: 600,
+                color: if active { theme.text } else { theme.subtext },
+                align: Align::Center,
+                ..TextStyle::default()
+            };
+            let ew = p.text_width(text, &est).ceil() + 14.0;
+            let epill = RectF {
+                x: right_edge - ew,
+                y: r.y + (r.h - CHIP_H) / 2.0,
+                w: ew,
+                h: CHIP_H,
+            };
+            if active {
+                p.round_rect(
+                    epill,
+                    CHIP_H / 2.0,
+                    Rgba(theme.text.0, theme.text.1, theme.text.2, 0x24),
+                );
+            }
+            p.text(text, epill, &est);
+            hits.push(HitRegion {
+                rect: epill,
+                action: Action::Wall(action),
+                drag: false,
+            });
+            right_edge = epill.x - 6.0;
+        }
 
         let st = TextStyle {
             size: CHIP_TEXT,
@@ -251,7 +316,7 @@ impl WallPanel {
             .iter()
             .map(|(_, _, name)| p.text_width(tr(name), &st) + 1.0)
             .sum();
-        let (pad, size) = chip_fit(names, SECTIONS.len(), words.x - r.x);
+        let (pad, size) = chip_fit(names, SECTIONS.len(), right_edge - r.x);
         let st = TextStyle { size, ..st };
         let mut x = r.x;
         for (section, _, name) in SECTIONS {
@@ -441,10 +506,19 @@ impl WallPanel {
         let shelf = self.shelf();
         let refresh = !shelf.looking && stale(shelf.looked, now_ms(), today);
         shelf.looking |= refresh;
-        look(ctx.tx.clone(), self.section, refresh, self.open.clone());
+        look(
+            ctx.tx.clone(),
+            self.section,
+            self.folder.clone(),
+            refresh,
+            self.open.clone(),
+        );
     }
 
     fn see_to_daily(&mut self, ctx: &Ctx) {
+        self.folder = ctx.cfg.wallpapers.folder.clone();
+        self.interval_minutes = ctx.cfg.wallpapers.interval_minutes;
+        self.random_any = ctx.cfg.wallpapers.random_any;
         let Some(section) = ctx.cfg.wallpapers.section() else {
             return;
         };
@@ -453,12 +527,56 @@ impl WallPanel {
 
     fn start_daily(&mut self, ctx: &Ctx, section: Section) {
         let today = Day::today().number();
-        if self.daily_running || !daily_due(self.daily_at, now_ms(), today, section) {
+        if self.daily_running
+            || !daily_due(
+                self.daily_at,
+                now_ms(),
+                today,
+                section,
+                self.interval_minutes,
+            )
+        {
             return;
         }
         self.daily_running = true;
         self.daily_at = Some((now_ms(), today, section));
-        daily(ctx.tx.clone(), section, screen_size());
+        daily(
+            ctx.tx.clone(),
+            section,
+            self.folder.clone(),
+            self.interval_minutes,
+            self.random_any,
+            screen_size(),
+        );
+    }
+
+    fn cycle_interval(&mut self, ctx: &Ctx) {
+        let next = match self.interval_minutes {
+            15 => 30,
+            30 => 60,
+            60 => 1440,
+            _ => 15,
+        };
+        self.interval_minutes = next;
+        let _ = save_key("wallpapers", "interval_minutes", &next.to_string());
+        if let Some(s) = self.daily {
+            self.daily_at = None;
+            self.start_daily(ctx, s);
+        }
+    }
+
+    fn toggle_random(&mut self, ctx: &Ctx) {
+        let next = !self.random_any;
+        self.random_any = next;
+        let _ = save_key(
+            "wallpapers",
+            "random_any",
+            if next { "true" } else { "false" },
+        );
+        if let Some(s) = self.daily {
+            self.daily_at = None;
+            self.start_daily(ctx, s);
+        }
     }
 
     /// The switch: this section gives a new picture every day, or none does.
@@ -515,6 +633,13 @@ impl WallPanel {
                     self.trouble = Some(e.clone());
                 }
             }
+            News::Folder(folder) => {
+                self.folder = folder.clone();
+                self.section = Section::Local;
+                self.section_picked = true;
+                self.shelves.entry(Section::Local).or_default().looked = None;
+                self.look(ctx);
+            }
         }
     }
 }
@@ -527,6 +652,9 @@ impl Panel for WallPanel {
     fn on_open(&mut self, ctx: &mut Ctx) {
         self.open = Arc::new(AtomicBool::new(true));
         self.daily = ctx.cfg.wallpapers.section();
+        self.folder = ctx.cfg.wallpapers.folder.clone();
+        self.interval_minutes = ctx.cfg.wallpapers.interval_minutes;
+        self.random_any = ctx.cfg.wallpapers.random_any;
         if !self.section_picked {
             self.section = ctx.cfg.wallpapers.from;
         }
@@ -618,6 +746,9 @@ impl Panel for WallPanel {
                 }
             }
             WallAction::ToggleDaily => self.toggle_daily(ctx),
+            WallAction::CycleInterval => self.cycle_interval(ctx),
+            WallAction::ToggleRandom => self.toggle_random(ctx),
+            WallAction::PickFolder => pick_folder(ctx.tx.clone()),
             WallAction::Retry => {
                 self.shelf().looked = None;
                 self.trouble = None;
@@ -748,8 +879,14 @@ mod tests {
     #[test]
     fn the_daily_picture_is_due_once_a_day_and_when_its_section_changes() {
         let last = Some((0, 7, Section::Calm));
-        assert!(daily_due(None, 0, 7, Section::Calm) && !daily_due(last, 1, 7, Section::Calm));
-        assert!(daily_due(last, 1, 8, Section::Calm) && daily_due(last, 1, 7, Section::Space));
+        assert!(
+            daily_due(None, 0, 7, Section::Calm, 1440)
+                && !daily_due(last, 1, 7, Section::Calm, 1440)
+        );
+        assert!(
+            daily_due(last, 1, 8, Section::Calm, 1440)
+                && daily_due(last, 1, 7, Section::Space, 1440)
+        );
     }
 
     #[test]

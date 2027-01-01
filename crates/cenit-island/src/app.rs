@@ -993,7 +993,12 @@ impl App {
         self.daily_from = from;
         unsafe {
             if from.is_some() {
-                SetTimer(Some(self.hwnd()), TIMER_DAILY, DAILY_MS, None);
+                let ms = if self.cfg.current.wallpapers.interval_minutes < 1440 {
+                    60_000
+                } else {
+                    DAILY_MS
+                };
+                SetTimer(Some(self.hwnd()), TIMER_DAILY, ms, None);
                 self.tx.send(AppEvent::DailyWallpaper);
             } else {
                 let _ = KillTimer(Some(self.hwnd()), TIMER_DAILY);

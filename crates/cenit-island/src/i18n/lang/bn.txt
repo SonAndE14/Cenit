@@ -397,3 +397,9 @@ Couldn't change power mode	পাওয়ার মোড পরিবর্ত
 Low battery	ব্যাটারি কম
 On battery	ব্যাটারিতে
 Power efficiency	শক্তি দক্ষতা
+15m	15m
+1h	1h
+30m	30m
+Folder	ফোল্ডার
+Local	স্থানীয়
+Random	এলোমেলো

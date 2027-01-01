@@ -404,3 +404,9 @@ Couldn't change power mode	No se pudo cambiar el modo de energía
 Low battery	Batería baja
 On battery	Con batería
 Power efficiency	Eficiencia energética
+15m	15m
+1h	1h
+30m	30m
+Folder	Carpeta
+Local	Local
+Random	Aleatorio

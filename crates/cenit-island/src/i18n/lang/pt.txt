@@ -404,3 +404,9 @@ Couldn't change power mode	Não foi possível alterar o modo de energia
 Low battery	Bateria fraca
 On battery	Na bateria
 Power efficiency	Eficiência de energia
+15m	15m
+1h	1h
+30m	30m
+Folder	Pasta
+Local	Local
+Random	Aleatório
