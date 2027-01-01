@@ -397,3 +397,10 @@ Write something down…	Anote algo…
 Yesterday	Ontem
 You're all caught up	Você está em dia
 Yours	Seu
+Balanced	Equilibrado
+Best performance	Melhor desempenho
+Charging	Carregando
+Couldn't change power mode	Não foi possível alterar o modo de energia
+Low battery	Bateria fraca
+On battery	Na bateria
+Power efficiency	Eficiência de energia

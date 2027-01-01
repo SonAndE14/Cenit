@@ -390,3 +390,10 @@ Write something down…	Write something down…
 Yesterday	Yesterday
 You're all caught up	You're all caught up
 Yours	Yours
+Balanced	متوازن
+Best performance	أفضل أداء
+Charging	جارٍ الشحن
+Couldn't change power mode	تعذر تغيير وضع الطاقة
+Low battery	البطارية منخفضة
+On battery	على البطارية
+Power efficiency	كفاءة الطاقة

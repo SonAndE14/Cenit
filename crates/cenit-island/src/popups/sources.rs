@@ -317,6 +317,13 @@ pub fn unregister_brightness(h: HPOWERNOTIFY) {
     }
 }
 
+/// From `WM_POWERBROADCAST`: whether Windows signalled a power status change
+/// (charger plugged/unplugged, battery saver, or low-battery threshold).
+pub fn battery_from_broadcast(wparam: WPARAM) -> bool {
+    const PBT_APMPOWERSTATUSCHANGE: usize = 0x000A;
+    wparam.0 == PBT_APMPOWERSTATUSCHANGE
+}
+
 /// From `WM_POWERBROADCAST`: the new brightness percentage, if that's what it is.
 pub fn brightness_from_broadcast(wparam: WPARAM, lparam: LPARAM) -> Option<u8> {
     if wparam.0 as u32 != PBT_POWERSETTINGCHANGE {

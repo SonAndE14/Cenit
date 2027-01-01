@@ -62,6 +62,7 @@ pub enum CtlAction {
     /// The tile's › part, or a tile that opens something.
     More(TileId),
     Page(usize),
+    CyclePowerMode,
     Settings,
     /// Back from an in-island page to the tiles.
     Back,
@@ -1228,6 +1229,56 @@ impl ControlsPanel {
             );
             x += 74.0;
         }
+        if let Some(active) = st.power_mode {
+            let (glyph, label) = match active {
+                Some(super::system::PowerMode::Efficiency) => ('\u{EC0A}', tr("Power efficiency")),
+                Some(super::system::PowerMode::Performance) => ('\u{E945}', tr("Best performance")),
+                _ => ('\u{E7F4}', tr("Balanced")),
+            };
+            let t = TextStyle {
+                size: 11.0,
+                weight: 500,
+                color: theme.subtext,
+                ..TextStyle::default()
+            };
+            let label_w = p.text_width(label, &t).ceil();
+            let max_w = (r.x + r.w - 34.0 - x).max(0.0);
+            let pill_w = (26.0 + label_w + 10.0).min(max_w);
+            if pill_w >= 48.0 {
+                let pill = RectF {
+                    x,
+                    y: r.y + 3.0,
+                    w: pill_w,
+                    h: (r.h - 6.0).max(18.0),
+                };
+                p.round_rect(pill, 6.0, fade(theme.text, 0x16));
+                p.icon(
+                    glyph,
+                    RectF {
+                        x: pill.x + 6.0,
+                        w: 14.0,
+                        ..pill
+                    },
+                    12.0,
+                    theme.text,
+                );
+                p.text(
+                    label,
+                    RectF {
+                        x: pill.x + 22.0,
+                        w: (pill.w - 28.0).max(0.0),
+                        ..pill
+                    },
+                    &t,
+                );
+                hits.push(HitRegion {
+                    rect: pill,
+                    action: Action::Ctl(CtlAction::CyclePowerMode),
+                    drag: false,
+                });
+                x += pill_w + 8.0;
+            }
+        }
         if let Some(e) = &st.error {
             let t = TextStyle {
                 size: 11.0,
@@ -2171,6 +2222,18 @@ impl Panel for ControlsPanel {
             CtlAction::Page(i) => {
                 self.page = *i;
                 self.page_scroll = None;
+                true
+            }
+            CtlAction::CyclePowerMode => {
+                let next = self
+                    .state
+                    .as_ref()
+                    .and_then(|st| st.power_mode.flatten())
+                    .map_or(super::system::PowerMode::Balanced, |m| m.next());
+                if let Some(st) = &mut self.state {
+                    st.power_mode = Some(Some(next));
+                }
+                self.act(ControlAction::SetPowerMode(next));
                 true
             }
             CtlAction::Settings => {

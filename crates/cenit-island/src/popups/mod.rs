@@ -36,6 +36,11 @@ pub enum PopupKind {
         name: String,
         connected: bool,
     },
+    Battery {
+        percent: u8,
+        charging: bool,
+        low: bool,
+    },
     Error(String),
     /// `aumid`: the app it came from, opened by a click (empty: unknown).
     Notification {
@@ -63,6 +68,7 @@ impl PopupKind {
             PopupKind::Bluetooth { .. }
             | PopupKind::BluetoothGone { .. }
             | PopupKind::Wifi { .. }
+            | PopupKind::Battery { .. }
             | PopupKind::Notification { .. }
             | PopupKind::Note { .. } => LONG_MS,
             _ => configured,
@@ -79,6 +85,7 @@ impl PopupKind {
             PopupKind::Bluetooth { .. }
             | PopupKind::BluetoothGone { .. }
             | PopupKind::Wifi { .. }
+            | PopupKind::Battery { .. }
             | PopupKind::Error(_)
             | PopupKind::Notification { .. }
             | PopupKind::Note { .. } => SizeClass::Popup,
@@ -227,6 +234,21 @@ pub fn popup_content(k: &PopupKind) -> PopupContent {
                 tr("Disconnected")
             };
             ('\u{E701}', name.clone(), word.into(), None)
+        }
+        PopupKind::Battery {
+            percent,
+            charging,
+            low,
+        } => {
+            let glyph = crate::controls::panel::battery_glyph(*percent, *charging);
+            let title = if *charging {
+                tr("Charging")
+            } else if *low {
+                tr("Low battery")
+            } else {
+                tr("On battery")
+            };
+            (glyph, title.into(), format!("{percent}%"), None)
         }
         PopupKind::Error(msg) => ('\u{E783}', tr("Settings error").into(), msg.clone(), None),
         PopupKind::Notification {

@@ -6,10 +6,13 @@ use std::ffi::c_void;
 use std::sync::Once;
 use std::sync::atomic::{AtomicI32, Ordering};
 
-use windows::Win32::Foundation::{HANDLE, HWND, LPARAM, WPARAM};
+use windows::Win32::Foundation::{HANDLE, HLOCAL, HWND, LPARAM, LocalFree, WPARAM};
+use windows::Win32::System::LibraryLoader::{
+    GetProcAddress, LOAD_LIBRARY_SEARCH_SYSTEM32, LoadLibraryExW,
+};
 use windows::Win32::System::Power::{
     DEVICE_NOTIFY_SUBSCRIBE_PARAMETERS, GetSystemPowerStatus, POWERBROADCAST_SETTING,
-    PowerSettingRegisterNotification, SYSTEM_POWER_STATUS,
+    PowerGetActiveScheme, PowerSettingRegisterNotification, SYSTEM_POWER_STATUS,
 };
 use windows::Win32::System::Registry::{HKEY_CURRENT_USER, RRF_RT_REG_DWORD, RegGetValueW};
 use windows::Win32::System::SystemInformation::GetSystemDirectoryW;
@@ -23,7 +26,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     GetWindowThreadProcessId, IsWindowVisible, PBT_POWERSETTINGCHANGE, PostMessageW, SW_SHOWNORMAL,
     WM_CLOSE,
 };
-use windows::core::{BOOL, GUID, HSTRING, w};
+use windows::core::{BOOL, GUID, HSTRING, s, w};
 
 use crate::i18n::trf;
 use crate::shell::proc::ProcReader;
@@ -99,6 +102,90 @@ pub fn battery() -> Option<(u8, bool)> {
     let mut s = SYSTEM_POWER_STATUS::default();
     unsafe { GetSystemPowerStatus(&mut s) }.ok()?;
     battery_from(s.BatteryFlag, s.BatteryLifePercent, s.ACLineStatus)
+}
+
+const BALANCED_PLAN: GUID = GUID::from_u128(0x381b4222_f694_41f0_9685_ff5bb260df2e);
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PowerMode {
+    Efficiency,
+    Balanced,
+    Performance,
+}
+
+impl PowerMode {
+    pub const ALL: [Self; 3] = [Self::Efficiency, Self::Balanced, Self::Performance];
+
+    const fn overlay(self) -> GUID {
+        match self {
+            Self::Efficiency => GUID::from_u128(0x961cc777_2547_4f9d_8174_7d86181b8a7a),
+            Self::Balanced => GUID::zeroed(),
+            Self::Performance => GUID::from_u128(0xded574b5_45a0_4f42_8737_46345c09c238),
+        }
+    }
+
+    pub const fn next(self) -> Self {
+        match self {
+            Self::Efficiency => Self::Balanced,
+            Self::Balanced => Self::Performance,
+            Self::Performance => Self::Efficiency,
+        }
+    }
+
+    fn from_overlay(overlay: GUID) -> Option<Self> {
+        Self::ALL.into_iter().find(|mode| mode.overlay() == overlay)
+    }
+}
+
+type GetOverlay = unsafe extern "system" fn(*mut GUID) -> u32;
+type SetOverlay = unsafe extern "system" fn(GUID) -> u32;
+
+struct PowerOverlay {
+    get: GetOverlay,
+    set: SetOverlay,
+}
+
+fn power_overlay() -> Option<&'static PowerOverlay> {
+    static CALLS: std::sync::OnceLock<Option<PowerOverlay>> = std::sync::OnceLock::new();
+    CALLS
+        .get_or_init(|| unsafe {
+            let module =
+                LoadLibraryExW(w!("powrprof.dll"), None, LOAD_LIBRARY_SEARCH_SYSTEM32).ok()?;
+            let get = GetProcAddress(module, s!("PowerGetEffectiveOverlayScheme"))?;
+            let set = GetProcAddress(module, s!("PowerSetActiveOverlayScheme"))?;
+            Some(PowerOverlay {
+                get: std::mem::transmute::<unsafe extern "system" fn() -> isize, GetOverlay>(get),
+                set: std::mem::transmute::<unsafe extern "system" fn() -> isize, SetOverlay>(set),
+            })
+        })
+        .as_ref()
+}
+
+pub fn power_mode() -> Option<Option<PowerMode>> {
+    let calls = power_overlay()?;
+    let mut plan: *mut GUID = std::ptr::null_mut();
+    let balanced = unsafe {
+        if PowerGetActiveScheme(None, &raw mut plan).is_err() || plan.is_null() {
+            return None;
+        }
+        let scheme = *plan;
+        let _ = LocalFree(Some(HLOCAL(plan.cast())));
+        scheme == BALANCED_PLAN
+    };
+    if !balanced {
+        return None;
+    }
+    let mut effective = GUID::zeroed();
+    let read = unsafe { (calls.get)(&raw mut effective) };
+    Some(
+        (read == 0)
+            .then(|| PowerMode::from_overlay(effective))
+            .flatten(),
+    )
+}
+
+pub fn set_power_mode(mode: PowerMode) -> bool {
+    power_overlay().is_some_and(|calls| unsafe { (calls.set)(mode.overlay()) } == 0)
 }
 
 /// GUID_ENERGY_SAVER_STATUS: 0 off, 1 standard, 2 high savings.

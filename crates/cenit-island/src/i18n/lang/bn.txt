@@ -390,3 +390,10 @@ Write something down…	Write something down…
 Yesterday	Yesterday
 You're all caught up	You're all caught up
 Yours	Yours
+Balanced	সুষম
+Best performance	সর্বোত্তম কর্মক্ষমতা
+Charging	চার্জ হচ্ছে
+Couldn't change power mode	পাওয়ার মোড পরিবর্তন করা যায়নি
+Low battery	ব্যাটারি কম
+On battery	ব্যাটারিতে
+Power efficiency	শক্তি দক্ষতা

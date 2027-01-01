@@ -437,6 +437,7 @@ pub struct PopupsCfg {
     /// A Wi-Fi network joined or left (#74). Off at first: waking from sleep
     /// leaves and joins it again.
     pub wifi: bool,
+    pub battery: bool,
     pub duration_ms: u32,
 }
 
@@ -451,6 +452,7 @@ impl Default for PopupsCfg {
             bluetooth_gone: false,
             notifications: true,
             wifi: false,
+            battery: true,
             duration_ms: 1500,
         }
     }

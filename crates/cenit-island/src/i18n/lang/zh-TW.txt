@@ -390,3 +390,10 @@ Write something down…	写点什么…
 Yesterday	昨天
 You're all caught up	已全部查看
 Yours	你的
+Balanced	平衡
+Best performance	最佳效能
+Charging	正在充電
+Couldn't change power mode	無法變更電源模式
+Low battery	電量偏低
+On battery	使用電池
+Power efficiency	最佳電源效率

@@ -73,6 +73,12 @@ pub enum AppEvent {
         name: String,
         connected: bool,
     },
+    /// Laptop battery charger state changed or crossed a low threshold.
+    Battery {
+        percent: u8,
+        charging: bool,
+        low: bool,
+    },
     /// The default audio device changed; re-bind volume watchers.
     AudioDeviceChanged,
     /// The media session to show changed (None: nothing is playing anywhere).

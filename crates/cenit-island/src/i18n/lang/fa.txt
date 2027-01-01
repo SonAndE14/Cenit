@@ -390,3 +390,10 @@ Write something down…	Write something down…
 Yesterday	Yesterday
 You're all caught up	You're all caught up
 Yours	Yours
+Balanced	متعادل
+Best performance	بهترین عملکرد
+Charging	در حال شارژ
+Couldn't change power mode	تغییر حالت مصرف انرژی ممکن نشد
+Low battery	باتری کم است
+On battery	روی باتری
+Power efficiency	بهره‌وری انرژی

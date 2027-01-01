@@ -233,6 +233,10 @@ pub struct App {
     brightness: Option<windows::Win32::System::Power::HPOWERNOTIFY>,
     /// The first brightness broadcast after registering is the current value.
     brightness_primed: bool,
+    /// Last laptop battery reading `(percent, charging)` (`None` on desktops).
+    last_battery: Option<(u8, bool)>,
+    /// Lowest battery warning threshold already shown (`0`, `20`, or `10`).
+    battery_low_warned: u8,
     caps_registered: bool,
     hotkeys: Hotkeys,
     refused: Refused,
@@ -713,6 +717,8 @@ impl App {
             held_until: None,
             brightness: None,
             brightness_primed: false,
+            last_battery: crate::controls::system::battery(),
+            battery_low_warned: 0,
             caps_registered: false,
             hotkeys: Hotkeys::default(),
             refused: Refused::default(),
@@ -2012,6 +2018,17 @@ impl App {
             AppEvent::WifiChanged { name, connected } if self.cfg.current.popups.wifi => {
                 self.push_popup(PopupKind::Wifi { name, connected });
             }
+            AppEvent::Battery {
+                percent,
+                charging,
+                low,
+            } if self.cfg.current.popups.battery => {
+                self.push_popup(PopupKind::Battery {
+                    percent,
+                    charging,
+                    low,
+                });
+            }
             AppEvent::Media(_)
             | AppEvent::Lyrics { .. }
             | AppEvent::Wallpaper(_)
@@ -2026,6 +2043,7 @@ impl App {
             | AppEvent::BluetoothConnected { .. }
             | AppEvent::BluetoothDisconnected { .. }
             | AppEvent::WifiChanged { .. }
+            | AppEvent::Battery { .. }
             | AppEvent::TrayChanged => {}
         }
     }
@@ -2282,9 +2300,51 @@ impl App {
         self.apply_visibility();
     }
 
+    fn check_battery(&mut self) {
+        let Some((percent, charging)) = crate::controls::system::battery() else {
+            self.last_battery = None;
+            return;
+        };
+        let prev = self.last_battery.replace((percent, charging));
+        let prev_charging = prev.map(|(_, c)| c);
+        if prev_charging != Some(charging) {
+            if charging || percent > 20 {
+                self.battery_low_warned = 0;
+            }
+            if prev.is_some() {
+                self.on_event(AppEvent::Battery {
+                    percent,
+                    charging,
+                    low: false,
+                });
+            }
+            return;
+        }
+        if !charging {
+            if percent <= 10 && self.battery_low_warned != 10 {
+                self.battery_low_warned = 10;
+                self.on_event(AppEvent::Battery {
+                    percent,
+                    charging: false,
+                    low: true,
+                });
+            } else if percent <= 20 && self.battery_low_warned == 0 {
+                self.battery_low_warned = 20;
+                self.on_event(AppEvent::Battery {
+                    percent,
+                    charging: false,
+                    low: true,
+                });
+            }
+        } else if percent > 20 {
+            self.battery_low_warned = 0;
+        }
+    }
+
     /// Cursor poll: hover dwell opens the island; follows the cursor across
     /// monitors while closed; collapses if the cursor left without a leave event.
     fn on_poll(&mut self) {
+        self.check_battery();
         let mut pt = POINT::default();
         if unsafe { GetCursorPos(&mut pt) }.is_err() {
             return;
@@ -2918,6 +2978,8 @@ impl App {
                         self.on_event(AppEvent::Brightness(b));
                     }
                     self.brightness_primed = true;
+                } else if sources::battery_from_broadcast(wparam) {
+                    self.check_battery();
                 }
                 Some(LRESULT(1))
             }
@@ -3269,6 +3331,7 @@ mod tests {
             bluetooth_gone: false,
             notifications: false,
             wifi: false,
+            battery: false,
             duration_ms: 1500,
         };
         println!("at first: {}", memory());

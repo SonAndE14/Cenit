@@ -143,6 +143,7 @@ pub struct IslandPopups {
     pub bluetooth_gone: bool,
     pub notifications: bool,
     pub wifi: bool,
+    pub battery: bool,
     pub duration_ms: u32,
 }
 
@@ -157,6 +158,7 @@ impl Default for IslandPopups {
             bluetooth_gone: false,
             notifications: true,
             wifi: false,
+            battery: true,
             duration_ms: 1500,
         }
     }

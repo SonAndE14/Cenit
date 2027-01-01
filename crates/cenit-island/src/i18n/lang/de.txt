@@ -397,3 +397,10 @@ Write something down…	Etwas notieren…
 Yesterday	Gestern
 You're all caught up	Alles erledigt
 Yours	Eigener
+Balanced	Ausbalanciert
+Best performance	Beste Leistung
+Charging	Lädt
+Couldn't change power mode	Energiemodus konnte nicht geändert werden
+Low battery	Akku schwach
+On battery	Akkubetrieb
+Power efficiency	Energieeffizienz

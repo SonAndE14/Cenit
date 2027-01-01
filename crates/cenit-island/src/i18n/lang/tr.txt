@@ -397,3 +397,10 @@ Write something down…	Bir şeyler yazın…
 Yesterday	Dün
 You're all caught up	Yeni bildirim yok
 Yours	Sizinki
+Balanced	Dengeli
+Best performance	En iyi performans
+Charging	Şarj oluyor
+Couldn't change power mode	Güç modu değiştirilemedi
+Low battery	Düşük pil
+On battery	Pilde
+Power efficiency	Güç verimliliği

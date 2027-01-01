@@ -397,3 +397,10 @@ Write something down…	Escribe algo…
 Yesterday	Ayer
 You're all caught up	Estás al día
 Yours	Tuyo
+Balanced	Equilibrado
+Best performance	Mejor rendimiento
+Charging	Cargando
+Couldn't change power mode	No se pudo cambiar el modo de energía
+Low battery	Batería baja
+On battery	Con batería
+Power efficiency	Eficiencia energética

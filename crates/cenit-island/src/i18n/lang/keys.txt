@@ -17,7 +17,9 @@ Apps show up here once they play something.
 Area
 Assistants
 Automatic
+Balanced
 Behaviour
+Best performance
 Black
 Bluetooth
 Bluetooth devices
@@ -32,6 +34,7 @@ Caps Lock
 Cast
 Cenit Settings
 Changing…
+Charging
 Choose files
 City
 Clear
@@ -60,6 +63,7 @@ Converted
 Copied, and kept in the Tools tab
 Copy
 Copy screenshots
+Couldn't change power mode
 Couldn't keep a copy of your own wallpaper, so nothing was changed
 Couldn't save the picture
 Couldn't save the picture: {}
@@ -131,6 +135,7 @@ Loading controls…
 Looking for apps on this PC…
 Looking…
 Looking… Windows may ask for your location first
+Low battery
 Lower shows more of what is behind the island and the dock
 Lyrics and colours while something plays
 Lyrics on closed island
@@ -208,6 +213,7 @@ Office couldn't be started
 Office couldn't convert that file
 Office took too long
 On
+On battery
 On the closed island, between the cover and the bars
 Only icons on the buttons
 Opacity
@@ -237,6 +243,7 @@ Point at the closed island, or click it
 Pop up when Windows' banners are off
 Popup time
 Popups
+Power efficiency
 Project
 Quick Controls
 Quit

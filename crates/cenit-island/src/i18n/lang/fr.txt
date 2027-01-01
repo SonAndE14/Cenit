@@ -397,3 +397,10 @@ Write something down…	Notez quelque chose…
 Yesterday	Hier
 You're all caught up	Vous êtes à jour
 Yours	Le vôtre
+Balanced	Équilibré
+Best performance	Performances optimales
+Charging	En charge
+Couldn't change power mode	Impossible de changer le mode d'alimentation
+Low battery	Batterie faible
+On battery	Sur batterie
+Power efficiency	Efficacité énergétique

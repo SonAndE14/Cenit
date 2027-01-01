@@ -394,3 +394,10 @@ Write something down…	Scrivi qualcosa.
 Yesterday	Ieri
 You're all caught up	Sei in pari con tutto
 Yours	Tuoi
+Balanced	Bilanciato
+Best performance	Prestazioni migliori
+Charging	In carica
+Couldn't change power mode	Impossibile cambiare la modalità di alimentazione
+Low battery	Batteria scarica
+On battery	A batteria
+Power efficiency	Efficienza energetica

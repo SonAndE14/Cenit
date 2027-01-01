@@ -397,3 +397,10 @@ Write something down…	कुछ लिखें…
 Yesterday	बीता कल
 You're all caught up	आपने सब देख लिया
 Yours	आपका
+Balanced	संतुलित
+Best performance	सर्वश्रेष्ठ प्रदर्शन
+Charging	चार्ज हो रहा है
+Couldn't change power mode	पावर मोड बदला नहीं जा सका
+Low battery	बैटरी कम है
+On battery	बैटरी पर
+Power efficiency	ऊर्जा दक्षता

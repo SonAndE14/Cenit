@@ -397,3 +397,10 @@ Write something down…	Запишите что-нибудь…
 Yesterday	Вчера
 You're all caught up	Новых уведомлений нет
 Yours	Ваши
+Balanced	Сбалансированный
+Best performance	Максимальная производительность
+Charging	Заряжается
+Couldn't change power mode	Не удалось изменить режим питания
+Low battery	Низкий заряд
+On battery	От батареи
+Power efficiency	Энергоэффективность

@@ -58,6 +58,7 @@ pub enum ControlAction {
     BtConnect(String, bool),
     Access(AccessItem, bool),
     Project(ProjectMode),
+    SetPowerMode(super::system::PowerMode),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -95,6 +96,8 @@ pub struct ControlsState {
     pub nearby: Option<bool>,
     /// (percent, charging); None on a PC without a battery.
     pub battery: Option<(u8, bool)>,
+    /// Windows power mode overlay on Balanced plan (`None` when unavailable).
+    pub power_mode: Option<Option<super::system::PowerMode>>,
     /// The open list's rows (empty while no list is open).
     pub networks: Vec<WifiNet>,
     pub bt_devices: Vec<BtDevice>,
@@ -602,6 +605,13 @@ fn apply(d: &mut Devices, a: &ControlAction) -> Result<(), String> {
             d.refresh_list(false);
             r
         }
+        ControlAction::SetPowerMode(mode) => {
+            if super::system::set_power_mode(*mode) {
+                Ok(())
+            } else {
+                Err(tr("Couldn't change power mode").into())
+            }
+        }
     }
 }
 
@@ -673,6 +683,7 @@ fn read(d: &mut Devices, answered: u64, error: Option<String>) -> ControlsState 
         hotspot: network::hotspot(),
         nearby: system::nearby(),
         battery: system::battery(),
+        power_mode: system::power_mode(),
         networks: d.networks.clone(),
         bt_devices: d.bt.clone(),
         access: d.access.clone(),
