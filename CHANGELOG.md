@@ -30,6 +30,39 @@ copia la sección de la versión que se publica a la release de GitHub.
   Datos. Trae cinco accesos directos de IA (ChatGPT, Claude, Gemini, Qwen,
   DeepSeek) y siguen funcionando tus propias IAs y tu reproductor preferido.
 
+## [0.1.66]
+
+### English
+
+- **Dynamic Island battery & power mode**:
+  - Added laptop battery notifications in the Dynamic Island on charger
+    connect/disconnect (`Charging` / `On battery`) and low-battery thresholds
+    (`<= 20%` and `<= 10%`).
+  - Added a clickable Windows power mode selector (`Power efficiency`,
+    `Balanced`, `Best performance`) in the Quick Controls footer.
+- **Dynamic Island wallpapers**:
+  - Added a `Local` category with a `Folder` picker to rotate wallpapers from
+    any local folder without network requests.
+  - Added configurable rotation intervals (`15m`, `30m`, `1h`, `Daily`) and a
+    `Random` mode that cycles through already-cached wallpapers across all
+    categories without repeated API downloads.
+
+### Español
+
+- **Batería y modo de rendimiento en la Isla Dinámica**:
+  - Se agregaron avisos de batería para laptops al conectar o desconectar el
+    cargador (`Cargando` / `Con batería`) y al cruzar umbrales de batería baja
+    (`<= 20%` y `<= 10%`).
+  - Se agregó un selector interactivo del modo de energía de Windows
+    (`Eficiencia energética`, `Equilibrado`, `Mejor rendimiento`) en el pie de
+    Controles rápidos.
+- **Fondos de pantalla en la Isla Dinámica**:
+  - Se agregó la categoría `Local` con selector de `Carpeta` para rotar fondos
+    desde una carpeta local sin descargas.
+  - Se agregaron intervalos configurables (`15m`, `30m`, `1h`, `Diario`) y el
+    modo `Aleatorio` que elige entre las imágenes ya cacheadas de todas las
+    categorías sin repetir descargas ni arriesgar bloqueos de IP.
+
 ## [0.1.65]
 
 ### English
